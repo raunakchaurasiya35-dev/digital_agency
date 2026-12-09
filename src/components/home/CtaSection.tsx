@@ -6,10 +6,11 @@ import { motion } from "framer-motion";
 import {
   FiArrowUpRight,
   FiCheck,
-  FiCalendar,
+  FiMessageCircle,
   FiShield,
   FiZap,
   FiClock,
+  FiPhone,
 } from "react-icons/fi";
 
 const serviceOptions = [
@@ -22,7 +23,7 @@ const serviceOptions = [
 
 const guarantees = [
   { icon: FiZap, text: "Free 15-Min Growth Audit" },
-  { icon: FiClock, text: "Custom Proposal in 24 Hours" },
+  { icon: FiClock, text: "Custom Roadmap in 24 Hours" },
   { icon: FiShield, text: "100% Code & Asset Ownership" },
 ];
 
@@ -41,77 +42,82 @@ export default function CtaSection() {
     }, 3500);
   };
 
+  const whatsappUrl =
+    "https://wa.me/918874984672?text=" +
+    encodeURIComponent(
+      `Hi Yash Digital! I want a free growth audit for ${selectedService}.`
+    );
+
   return (
     <section
       id="start-project"
       aria-labelledby="cta-heading"
-      className="relative w-full bg-[#080304] text-white py-20 sm:py-28 px-5 sm:px-8 lg:px-12 overflow-hidden border-t border-white/10"
+      className="relative w-full bg-[#F8FAFC] py-12 sm:py-16 px-4 sm:px-6 lg:px-10 overflow-hidden border-t border-slate-200/80"
     >
       <div className="relative z-10 max-w-[1440px] mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="relative rounded-[2rem] sm:rounded-[2.5rem] border border-white/15 bg-gradient-to-br from-[#180a0c] via-[#0e0506] to-[#080304] overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.75)]"
+          transition={{ duration: 0.55 }}
+          className="relative rounded-[2rem] bg-[#0F172A] text-white overflow-hidden shadow-[0_24px_65px_rgba(15,23,42,0.22)] border border-slate-800"
         >
-          {/* Subtle Architectural Grid + Fiery Orange-Red Spotlight */}
+          {/* Subtle Architectural Grid + Red & Sky-Blue Ambient Glows */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#ffffff06_1px,transparent_1px),linear-gradient(to_bottom,#ffffff06_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_70%_70%_at_50%_50%,#000_60%,transparent_100%)]"
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:44px_44px] [mask-image:radial-gradient(ellipse_80%_75%_at_50%_50%,#000_55%,transparent_100%)]"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-32 -right-24 h-[440px] w-[440px] rounded-full bg-[radial-gradient(circle,rgba(255,77,21,0.28)_0%,rgba(220,38,38,0.08)_45%,transparent_72%)] blur-3xl"
+            className="pointer-events-none absolute -top-28 -left-20 h-[380px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(239,35,38,0.28)_0%,transparent_70%)] blur-3xl"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-32 -left-24 h-[360px] w-[360px] rounded-full bg-[radial-gradient(circle,rgba(255,77,21,0.14)_0%,transparent_70%)] blur-3xl"
+            className="pointer-events-none absolute -bottom-28 -right-20 h-[380px] w-[460px] rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.2)_0%,transparent_70%)] blur-3xl"
           />
 
-          {/* Main 12-Column Content */}
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 p-6 sm:p-10 lg:p-14 items-center">
-            {/* LEFT COLUMN: Editorial Copy & Trust Guarantees */}
+          {/* Main 12-Column Layout */}
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 p-6 sm:p-10 lg:p-12 items-center">
+            {/* LEFT COLUMN: Executive Copy, Guarantees & Direct Actions */}
             <div className="lg:col-span-7 flex flex-col items-start">
-              {/* Live Availability Pill */}
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/15 mb-6">
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm mb-5">
                 <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF4D15] opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#FF4D15]" />
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#EF2326] opacity-80" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#EF2326]" />
                 </span>
-                <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-white/90">
-                  Only 2 Client Slots Left This Month
+                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-white/95">
+                  Limited Monthly Retainer Slots Open
                 </span>
               </div>
 
               <h2
                 id="cta-heading"
-                className="text-3xl sm:text-5xl lg:text-[3.5rem] font-normal tracking-tight leading-[1.06] text-white"
+                className="text-3xl sm:text-4xl lg:text-[3.15rem] font-extrabold tracking-tight leading-[1.08] text-white"
               >
                 Ready to Turn Your Brand Into a{" "}
-                <span className="bg-gradient-to-r from-white via-orange-300 to-[#FF4D15] bg-clip-text text-transparent font-medium">
-                  Growth Machine?
-                </span>
+                <span className="text-[#EF2326]">Growth Machine?</span>
               </h2>
 
-              <p className="mt-5 text-xs sm:text-sm lg:text-base text-white/75 max-w-xl leading-relaxed">
-                Stop juggling multiple freelancers. Partner with{" "}
-                <strong className="text-white font-semibold">Yash Digital</strong>{" "}
+              <p className="mt-4 text-xs sm:text-sm lg:text-base text-slate-300 max-w-xl leading-relaxed">
+                Stop juggling disconnected freelancers. Partner with{" "}
+                <strong className="text-white font-semibold">
+                  Yash Digital Agency
+                </strong>{" "}
                 for high-retention video editing, luxury graphic design, custom
-                Next.js software, and 100% Technical SEO—all engineered to drive
+                Next.js software, and 100% Technical SEO—all built for
                 predictable revenue.
               </p>
 
-              {/* Trust Micro-Guarantees */}
-              <ul className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+              {/* 3 Trust Guarantees */}
+              <ul className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2.5">
                 {guarantees.map((item) => {
                   const Icon = item.icon;
                   return (
                     <li
                       key={item.text}
-                      className="flex items-center gap-2 text-xs sm:text-[13px] text-white/85"
+                      className="flex items-center gap-2 text-xs sm:text-[13px] font-medium text-slate-200"
                     >
-                      <span className="w-6 h-6 rounded-full bg-[#FF4D15]/15 text-[#FF4D15] flex items-center justify-center shrink-0">
+                      <span className="w-6 h-6 rounded-full bg-[#EF2326]/20 border border-[#EF2326]/40 text-[#EF2326] flex items-center justify-center shrink-0">
                         <Icon className="text-xs" />
                       </span>
                       <span>{item.text}</span>
@@ -120,46 +126,57 @@ export default function CtaSection() {
                 })}
               </ul>
 
-              {/* Secondary Direct Action Links */}
-              <div className="mt-8 pt-6 border-t border-white/10 w-full flex flex-wrap items-center gap-4">
+              {/* Direct Action Buttons */}
+              <div className="mt-7 pt-6 border-t border-white/10 w-full flex flex-wrap items-center gap-3">
                 <Link
-                  href="/get-quote"
-                  className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#FF4D15] hover:bg-[#ff5e2b] text-white text-xs sm:text-sm font-semibold transition-all duration-200 shadow-[0_8px_28px_rgba(255,77,21,0.4)] group"
+                  href="/contact"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#EF2326] hover:bg-[#DC2626] text-white text-xs sm:text-sm font-semibold transition-all duration-200 shadow-[0_10px_25px_rgba(239,35,38,0.38)] group"
                 >
-                  <span>Get a Detailed Quote</span>
+                  <span>Book Free Strategy Call</span>
                   <FiArrowUpRight className="text-base group-hover:rotate-45 transition-transform" />
                 </Link>
 
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/[0.04] hover:bg-white hover:text-black border border-white/15 text-white text-xs sm:text-sm font-semibold transition-all duration-200"
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white/10 hover:bg-[#25D366] border border-white/15 hover:border-[#25D366] text-white text-xs sm:text-sm font-semibold transition-all duration-200"
                 >
-                  <FiCalendar className="text-sm" />
-                  <span>Book a 15-Min Call</span>
-                </Link>
+                  <FiMessageCircle className="text-base" />
+                  <span>WhatsApp Direct</span>
+                </a>
+
+                <a
+                  href="tel:+918874984672"
+                  className="inline-flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-colors"
+                >
+                  <FiPhone className="text-[#EF2326]" />
+                  <span>+91 88749 84672</span>
+                </a>
               </div>
             </div>
 
-            {/* RIGHT COLUMN: Interactive Quick-Brief Card */}
+            {/* RIGHT COLUMN: Crisp White High-Contrast Interactive Card */}
             <div className="lg:col-span-5 w-full">
-              <div className="rounded-[1.75rem] border border-white/15 bg-black/70 backdrop-blur-xl p-6 sm:p-7 shadow-[0_16px_50px_rgba(0,0,0,0.65)]">
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  <h3 className="text-base sm:text-lg font-semibold text-white">
+              <div className="rounded-2xl bg-white text-[#0F172A] p-6 sm:p-7 shadow-[0_20px_50px_rgba(0,0,0,0.35)] border border-slate-100">
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <h3 className="text-lg font-extrabold tracking-tight text-[#0F172A]">
                     Fast-Track Your Project
                   </h3>
-                  <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#FF4D15]">
+                  <span className="px-2.5 py-1 rounded-full bg-[#FEF2F2] border border-[#FECACA] text-[10px] font-bold uppercase tracking-wider text-[#EF2326]">
                     Free Audit
                   </span>
                 </div>
 
-                <p className="text-xs text-white/65 leading-relaxed mb-5">
-                  Select what you need and drop your email or WhatsApp number.
-                  Our strategist will reach out with a custom roadmap.
+                <p className="text-xs text-slate-600 leading-relaxed mb-5">
+                  Select your priority service and drop your email or WhatsApp
+                  number—our team will send a tailored growth roadmap within 24
+                  hours.
                 </p>
 
-                {/* Interactive Service Selector Pills */}
+                {/* Interactive Service Pills */}
                 <div className="mb-5">
-                  <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-white/50 mb-2.5">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400 mb-2.5">
                     I&apos;m Interested In:
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -171,10 +188,10 @@ export default function CtaSection() {
                           type="button"
                           aria-pressed={isSelected}
                           onClick={() => setSelectedService(option)}
-                          className={`px-3.5 py-1.5 rounded-full text-[11px] font-medium border transition-all duration-200 ${
+                          className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all duration-200 cursor-pointer ${
                             isSelected
-                              ? "bg-[#FF4D15] text-white border-[#FF4D15] shadow-[0_4px_16px_rgba(255,77,21,0.35)]"
-                              : "bg-white/[0.03] text-white/75 border-white/15 hover:border-white/35 hover:text-white"
+                              ? "bg-[#EF2326] text-white border-[#EF2326] shadow-[0_6px_16px_rgba(239,35,38,0.28)]"
+                              : "bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-400 hover:bg-slate-100"
                           }`}
                         >
                           {option}
@@ -184,7 +201,7 @@ export default function CtaSection() {
                   </div>
                 </div>
 
-                {/* Quick Lead Form */}
+                {/* Quick Lead Capture Form */}
                 <form onSubmit={handleSubmit} className="space-y-3">
                   <div>
                     <label htmlFor="cta-contact-input" className="sr-only">
@@ -202,14 +219,14 @@ export default function CtaSection() {
                           ? "Request received! We'll contact you soon."
                           : "Enter your Email or WhatsApp number"
                       }
-                      className="w-full rounded-xl bg-white/[0.05] border border-white/15 px-4 py-3.5 text-xs sm:text-sm text-white placeholder-white/45 focus:outline-none focus:border-[#FF4D15] transition-colors"
+                      className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3.5 text-xs sm:text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#EF2326] focus:bg-white transition-colors"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={submitted}
-                    className="w-full flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-white hover:bg-[#FF4D15] text-black hover:text-white text-xs sm:text-sm font-bold transition-all duration-200 disabled:opacity-80"
+                    className="w-full flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-[#0F172A] hover:bg-[#EF2326] text-white text-xs sm:text-sm font-bold transition-all duration-200 shadow-md disabled:opacity-80 cursor-pointer"
                   >
                     {submitted ? (
                       <>
@@ -225,8 +242,8 @@ export default function CtaSection() {
                   </button>
                 </form>
 
-                <p className="mt-4 text-[11px] text-white/45 text-center">
-                  No spam. 100% confidential NDA available on request.
+                <p className="mt-3.5 text-[11px] text-slate-500 text-center">
+                  100% confidential. No spam—direct response from Yash Digital.
                 </p>
               </div>
             </div>

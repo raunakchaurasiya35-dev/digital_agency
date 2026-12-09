@@ -1,240 +1,334 @@
 "use client";
 
+import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   FiVideo,
   FiPenTool,
   FiCode,
+  FiSearch,
   FiTrendingUp,
   FiShare2,
+  FiArrowRight,
   FiArrowUpRight,
   FiCheck,
+  FiTarget,
+  FiZap,
+  FiAward,
+  FiLayers,
 } from "react-icons/fi";
 
-const services = [
+type FilterTab = "All" | "Creative" | "Engineering" | "Growth";
+
+interface ServiceItem {
+  id: string;
+  badge: string;
+  filter: Exclude<FilterTab, "All">;
+  title: string;
+  description: string;
+  deliverables: string[];
+  outcome: string;
+  outcomeIcon: React.ElementType;
+  icon: React.ElementType;
+  image: string;
+  alt: string;
+  href: string;
+}
+
+const services: ServiceItem[] = [
   {
     id: "video-editing",
-    number: "01",
-    category: "POST-PRODUCTION",
+    badge: "POST-PRODUCTION",
+    filter: "Creative",
     title: "Video Editing & Motion Graphics",
     description:
-      "High-retention Instagram Reels, YouTube documentaries, commercial ad edits, and cinematic color grading engineered to maximize watch time and conversions.",
+      "High-retention Instagram Reels, YouTube documentaries, and performance video ads engineered with crisp sound design and cinematic pacing to maximize watch time.",
     deliverables: [
-      "Short-Form Reels & Shorts",
-      "YouTube Long-Form & Documentaries",
-      "Sound Design & Motion Graphics",
-      "High-ROAS Performance Video Ads",
+      "Viral 4K Reels & Shorts",
+      "YouTube Long-Form Edits",
+      "Motion Graphics & SFX",
+      "High-ROAS Video Ads",
     ],
-    href: "/services/video-editing",
+    outcome: "72% Avg. Retention",
+    outcomeIcon: FiZap,
     icon: FiVideo,
-    colSpan: "lg:col-span-7",
-    featured: true,
+    image: "/card.png",
+    alt: "High-retention video editing, Reels, and motion graphics services by Yash Digital Agency",
+    href: "/services#video-editing",
   },
   {
     id: "graphic-designing",
-    number: "02",
-    category: "VISUAL IDENTITY",
+    badge: "VISUAL IDENTITY",
+    filter: "Creative",
     title: "Graphic Designing & Branding",
     description:
-      "Scroll-stopping brand identities, high-CTR YouTube thumbnails, ad creatives, and clean UI/UX systems that make your brand look undeniably expensive.",
+      "Scroll-stopping brand identities, high-CTR YouTube thumbnails, and conversion-focused ad creatives that elevate brand trust and lower ad costs.",
     deliverables: [
-      "Complete Brand Identity & Logos",
-      "High-CTR Thumbnails & Carousels",
-      "Performance Ad Creatives",
-      "UI/UX & Pitch Deck Design",
+      "Logo & Brand Systems",
+      "High-CTR Thumbnails",
+      "Meta & Google Creatives",
+      "UI/UX & Pitch Decks",
     ],
-    href: "/services/graphic-designing",
+    outcome: "3.4x Higher Ad CTR",
+    outcomeIcon: FiAward,
     icon: FiPenTool,
-    colSpan: "lg:col-span-5",
-    featured: false,
+    image: "/banner.png",
+    alt: "Luxury graphic designing, branding, and ad creatives by Yash Digital Agency",
+    href: "/services#graphic-designing",
   },
   {
     id: "software-development",
-    number: "03",
-    category: "ENGINEERING",
+    badge: "WEB & SOFTWARE",
+    filter: "Engineering",
     title: "Software & Web Development",
     description:
-      "Lightning-fast Next.js websites, custom MERN stack web apps, and scalable SaaS platforms built for 99/100 Core Web Vitals and zero downtime.",
+      "Lightning-fast Next.js websites, custom MERN stack web apps, and scalable e-commerce platforms built for 99/100 Core Web Vitals and zero downtime.",
     deliverables: [
-      "Custom Next.js & React Websites",
-      "Full-Stack MERN Applications",
-      "E-Commerce & Admin Dashboards",
-      "API & CRM Integrations",
+      "Next.js & React Websites",
+      "Full-Stack MERN Apps",
+      "Admin & CRM Panels",
+      "API & Payment Setup",
     ],
-    href: "/services/software-development",
+    outcome: "99/100 Speed Score",
+    outcomeIcon: FiLayers,
     icon: FiCode,
-    colSpan: "lg:col-span-4",
-    featured: false,
+    image: "/card.png",
+    alt: "Custom Next.js and MERN stack software and web development by Yash Digital Agency",
+    href: "/services#software-development",
   },
   {
-    id: "digital-marketing",
-    number: "04",
-    category: "GROWTH & SEARCH",
-    title: "Digital Marketing & SEO",
+    id: "digital-marketing-seo",
+    badge: "SEARCH & AI",
+    filter: "Growth",
+    title: "SEO & AI Search (AEO)",
     description:
-      "100% On-Page & Technical SEO, Google & Meta ad funnels, and data-driven growth campaigns designed to rank #1 and generate qualified leads daily.",
+      "Dominate Google Page 1 rankings and next-gen AI search visibility with 100% On-Page SEO, JSON-LD schema, and programmatic local search pages.",
     deliverables: [
-      "100% On-Page & Technical SEO",
-      "Meta & Google Performance Ads",
-      "Conversion Rate Optimization",
-      "Programmatic & Local SEO",
+      "Google #1 Rank Focus",
+      "100% Technical SEO",
+      "Local & Map Pack Boost",
+      "AI Overview & AEO Ready",
     ],
-    href: "/services/digital-marketing",
+    outcome: "High-Intent Leads",
+    outcomeIcon: FiTarget,
+    icon: FiSearch,
+    image: "/banner.png",
+    alt: "100% On-Page SEO, Technical SEO, and AI Search Optimization by Yash Digital Agency",
+    href: "/services#digital-marketing",
+  },
+  {
+    id: "paid-advertising",
+    badge: "PAID ADVERTISING",
+    filter: "Growth",
+    title: "Google & Meta Ads (PPC)",
+    description:
+      "Stop wasting ad budgets on vanity clicks. We engineer hyper-targeted Meta and Google PPC campaigns focused on lowest cost-per-lead and predictable ROI.",
+    deliverables: [
+      "ROI-Focused Ad Funnels",
+      "High-Intent Lead Flow",
+      "Advantage+ Meta Setup",
+      "Live ROI Reporting",
+    ],
+    outcome: "Predictable Leads",
+    outcomeIcon: FiTrendingUp,
     icon: FiTrendingUp,
-    colSpan: "lg:col-span-4",
-    featured: false,
+    image: "/card.png",
+    alt: "Google Ads and Meta PPC performance marketing campaigns by Yash Digital Agency",
+    href: "/services#digital-marketing",
   },
   {
     id: "social-media-management",
-    number: "05",
-    category: "ORGANIC SCALE",
+    badge: "VIRAL GROWTH",
+    filter: "Growth",
     title: "Social Media Management",
     description:
-      "End-to-end content strategy, viral hook scripting, consistent multi-platform scheduling, and community management that turns followers into loyal buyers.",
+      "Build brand authority and turn passive followers into inbound clients with viral hook scripting, consistent scheduling, and active community management.",
     deliverables: [
-      "Monthly Content Strategy & Scripts",
-      "Instagram, YouTube & LinkedIn Growth",
-      "Consistent Scheduling & Publishing",
-      "Weekly Analytics & Reporting",
+      "Monthly Content Scripts",
+      "Instagram & YouTube",
+      "Consistent Publishing",
+      "DM-to-Lead Funnels",
     ],
-    href: "/services/social-media-management",
+    outcome: "Brand Authority",
+    outcomeIcon: FiAward,
     icon: FiShare2,
-    colSpan: "lg:col-span-4",
-    featured: false,
+    image: "/banner.png",
+    alt: "End-to-end social media management and organic brand growth by Yash Digital Agency",
+    href: "/services#social-media-management",
   },
 ];
 
+const filterTabs: FilterTab[] = ["All", "Creative", "Engineering", "Growth"];
+
 export default function ServicesSection() {
+  const [activeTab, setActiveTab] = useState<FilterTab>("All");
+
+  const visibleServices =
+    activeTab === "All"
+      ? services
+      : services.filter((item) => item.filter === activeTab);
+
   return (
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="relative w-full bg-[#080304] text-white py-20 sm:py-28 px-5 sm:px-8 lg:px-12 overflow-hidden border-t border-white/10"
+      className="relative w-full bg-[#F8FAFC] text-[#0F172A] py-20 sm:py-28 px-5 sm:px-8 lg:px-12 overflow-hidden"
     >
-      {/* Subtle Ambient Orange-Red Top Glow */}
+      {/* Subtle Ambient Light-Theme Glows */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[320px] w-[720px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,77,21,0.12)_0%,transparent_70%)] blur-3xl"
+        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[340px] w-[780px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(239,35,38,0.06)_0%,rgba(147,197,253,0.08)_45%,transparent_75%)] blur-3xl"
       />
 
       <div className="relative z-10 max-w-[1440px] mx-auto">
-        {/* Section Header */}
+        {/* =====================================================
+            CENTERED EDITORIAL HEADER (Exact Reference Rhythm)
+        ===================================================== */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6 }}
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14"
+          transition={{ duration: 0.55 }}
+          className="text-center max-w-3xl mx-auto mb-12"
         >
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2.5 mb-4">
-              <span className="w-2 h-2 rounded-full bg-[#FF4D15]" />
-              <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#FF4D15] font-semibold">
-                Our Core Services
-              </span>
-            </div>
-
-            <h2
-              id="services-heading"
-              className="text-3xl sm:text-5xl lg:text-[3.5rem] font-normal tracking-tight leading-[1.06] text-white"
-            >
-              Everything You Need to{" "}
-              <span className="text-white/50">Build, Rank &amp; Scale.</span>
-            </h2>
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FEE2E2]/80 border border-[#FECACA] mb-5">
+            <span className="w-2 h-2 rounded-full bg-[#EF2326]" />
+            <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#B91C1C]">
+              High-Impact Digital Services
+            </span>
           </div>
 
-          <div className="flex flex-col items-start lg:items-end gap-4">
-            <p className="text-xs sm:text-sm text-white/70 max-w-sm lg:text-right leading-relaxed">
-              From high-retention video editing to custom software and 100%
-              Technical SEO — every service is engineered for measurable ROI.
-            </p>
-            <Link
-              href="/services"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-white hover:text-[#FF4D15] transition-colors group"
-            >
-              <span>View All Services</span>
-              <FiArrowUpRight className="text-base group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </Link>
+          <h2
+            id="services-heading"
+            className="text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight leading-[1.1] text-[#0F172A]"
+          >
+            Creative &amp; Tech Services Built for{" "}
+            <span className="block mt-1 text-[#EF2326]">
+              Maximum Business Growth
+            </span>
+          </h2>
+
+          <p className="mt-4 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
+            From high-retention video editing and luxury branding to custom
+            Next.js software and 100% Technical SEO — we engineer end-to-end
+            digital systems that scale your revenue.
+          </p>
+
+          {/* Interactive Filter Pills */}
+          <div
+            role="tablist"
+            aria-label="Filter agency services"
+            className="mt-8 inline-flex flex-wrap items-center justify-center gap-2 p-1.5 rounded-full bg-white border border-slate-200/90 shadow-xs"
+          >
+            {filterTabs.map((tab) => {
+              const isActive = activeTab === tab;
+              return (
+                <button
+                  key={tab}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveTab(tab)}
+                  className={`px-5 py-2 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer ${
+                    isActive
+                      ? "bg-[#EF2326] text-white shadow-[0_6px_16px_rgba(239,35,38,0.28)]"
+                      : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+                  }`}
+                >
+                  {tab === "All" ? "All Services (6)" : tab}
+                </button>
+              );
+            })}
           </div>
         </motion.div>
 
-        {/* 12-Column Asymmetric Bento Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          {services.map((service, index) => {
+        {/* =====================================================
+            3-COLUMN PRO SERVICE CARDS GRID (Video Editing #1)
+        ===================================================== */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          {visibleServices.map((service, index) => {
             const Icon = service.icon;
+            const OutcomeIcon = service.outcomeIcon;
+
             return (
               <motion.article
                 key={service.id}
-                initial={{ opacity: 0, y: 28 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.55, delay: index * 0.07 }}
-                className={`${service.colSpan} group relative rounded-[1.75rem] border border-white/10 hover:border-[#FF4D15]/50 bg-gradient-to-b from-[#140a0b] to-[#0b0506] p-6 sm:p-8 flex flex-col justify-between overflow-hidden transition-all duration-300 shadow-[0_12px_40px_rgba(0,0,0,0.45)]`}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.5, delay: index * 0.06 }}
+                className="group bg-white rounded-[1.75rem] border border-slate-200/85 hover:border-[#EF2326]/40 shadow-[0_8px_30px_rgba(15,23,42,0.05)] hover:shadow-[0_22px_50px_rgba(15,23,42,0.11)] hover:-translate-y-1.5 transition-all duration-300 overflow-hidden flex flex-col justify-between"
               >
-                {/* Hover Radial Glow */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -top-24 -right-24 w-56 h-56 rounded-full bg-[#FF4D15]/15 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                />
+                <div>
+                  {/* Top Visual Banner */}
+                  <div className="relative h-52 sm:h-56 w-full overflow-hidden bg-slate-950">
+                    <Image
+                      src={service.image}
+                      alt={service.alt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-950/15 to-transparent"
+                    />
 
-                <div className="relative z-10">
-                  {/* Top Row: Icon + Number/Category */}
-                  <div className="flex items-center justify-between gap-4 mb-7">
-                    <div className="w-12 h-12 rounded-2xl bg-white/[0.04] border border-white/10 group-hover:bg-[#FF4D15] group-hover:border-[#FF4D15] text-[#FF4D15] group-hover:text-white flex items-center justify-center transition-all duration-300">
+                    {/* Top-Left Translucent Category Pill */}
+                    <span className="absolute top-4 left-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-950/75 backdrop-blur-md border border-white/15 text-[10px] font-bold uppercase tracking-[0.14em] text-white">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#EF2326]" />
+                      {service.badge}
+                    </span>
+
+                    {/* Bottom-Right Floating White Icon Box */}
+                    <span className="absolute bottom-4 right-4 w-11 h-11 rounded-xl bg-white shadow-[0_8px_20px_rgba(15,23,42,0.2)] border border-slate-100 text-[#EF2326] group-hover:bg-[#EF2326] group-hover:text-white flex items-center justify-center transition-colors duration-300">
                       <Icon className="text-xl" />
-                    </div>
-
-                    <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.18em] text-white/45 group-hover:text-white/80 transition-colors">
-                      {service.number} / {service.category}
                     </span>
                   </div>
 
-                  {/* Service Heading (SEO H3) & Description */}
-                  <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-white group-hover:text-white transition-colors">
-                    {service.title}
-                  </h3>
+                  {/* Card Body */}
+                  <div className="p-6 sm:p-7 pb-5">
+                    <h3 className="text-xl font-bold tracking-tight text-[#0F172A] group-hover:text-[#EF2326] transition-colors">
+                      <Link href={service.href}>{service.title}</Link>
+                    </h3>
 
-                  <p className="mt-3 text-xs sm:text-sm text-white/70 leading-relaxed">
-                    {service.description}
-                  </p>
+                    <p className="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      {service.description}
+                    </p>
 
-                  {/* Deliverables List */}
-                  <ul
-                    className={`mt-6 pt-5 border-t border-white/10 grid gap-2.5 ${
-                      service.featured ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1"
-                    }`}
-                  >
-                    {service.deliverables.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-center gap-2.5 text-xs sm:text-[13px] text-white/80"
-                      >
-                        <span className="w-4 h-4 rounded-full bg-[#FF4D15]/15 text-[#FF4D15] flex items-center justify-center shrink-0">
-                          <FiCheck className="text-[10px]" />
-                        </span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+                    {/* Inset 2x2 Deliverables Box (Exact Reference Style) */}
+                    <ul className="mt-5 rounded-2xl bg-slate-50 border border-slate-100 p-4 grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-2.5">
+                      {service.deliverables.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-center gap-2 text-xs font-medium text-slate-700"
+                        >
+                          <span className="w-4 h-4 rounded-full bg-[#EF2326] text-white flex items-center justify-center shrink-0">
+                            <FiCheck className="text-[10px] stroke-[3]" />
+                          </span>
+                          <span className="leading-snug">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
 
-                {/* Bottom Card Action Link */}
-                <div className="relative z-10 mt-8 pt-4 border-t border-white/5 flex items-center justify-between">
-                  <Link
-                    href={service.href}
-                    aria-label={`Explore ${service.title} services`}
-                    className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-white/90 group-hover:text-[#FF4D15] transition-colors"
-                  >
-                    <span>Explore {service.title.split(" ")[0]}</span>
-                    <FiArrowUpRight className="text-base group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                  </Link>
+                {/* Card Bottom Action Footer */}
+                <div className="px-6 sm:px-7 pb-6 pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600">
+                    <OutcomeIcon className="text-[#EF2326] text-sm shrink-0" />
+                    <span>{service.outcome}</span>
+                  </span>
 
                   <Link
-                    href="/get-quote"
-                    className="text-[11px] font-medium text-white/45 hover:text-white transition-colors"
+                    href="/contact"
+                    aria-label={`Get quote for ${service.title}`}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0F172A] hover:bg-[#EF2326] text-white text-xs font-semibold transition-all duration-200 shadow-sm group/btn"
                   >
-                    Get Quote
+                    <span>Get Quote</span>
+                    <FiArrowRight className="text-sm group-hover/btn:translate-x-0.5 transition-transform" />
                   </Link>
                 </div>
               </motion.article>
@@ -242,31 +336,18 @@ export default function ServicesSection() {
           })}
         </div>
 
-        {/* Bottom High-Conversion Agency Strip */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.15 }}
-          className="mt-8 rounded-[1.75rem] border border-white/10 bg-gradient-to-r from-[#1a0a0c] via-[#120708] to-[#1a0a0c] p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
-        >
-          <div>
-            <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#FF4D15] font-semibold">
-              Custom Growth Retainer
-            </p>
-            <h3 className="mt-1.5 text-lg sm:text-2xl font-medium text-white">
-              Need Video Editing, Software &amp; Marketing Under One Roof?
-            </h3>
-          </div>
-
+        {/* =====================================================
+            BOTTOM VIEW ALL SERVICES PILL + CUSTOM PACKAGE STRIP
+        ===================================================== */}
+        <div className="mt-12 flex justify-center">
           <Link
-            href="/get-quote"
-            className="inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-[#FF4D15] hover:bg-[#ff5e2b] text-white text-xs sm:text-sm font-semibold transition-all duration-200 shadow-[0_8px_24px_rgba(255,77,21,0.35)] shrink-0 group"
+            href="/services"
+            className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-white hover:bg-[#0F172A] text-[#0F172A] hover:text-white border border-slate-200 hover:border-[#0F172A] text-xs sm:text-sm font-bold shadow-sm transition-all duration-200 group"
           >
-            <span>Build Custom Package</span>
-            <FiArrowUpRight className="text-base group-hover:rotate-45 transition-transform" />
+            <span>View All Services &amp; Details</span>
+            <FiArrowUpRight className="text-base group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </Link>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

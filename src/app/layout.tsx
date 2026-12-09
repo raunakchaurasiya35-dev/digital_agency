@@ -12,11 +12,11 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: "Yash Digital | Building Bold Digital Experiences",
+    default: "Yash Digital | Video Editing, Software Development & SEO Agency",
     template: "%s | Yash Digital",
   },
   description:
-    "A creative studio crafting digital products, high-retention video editing, custom software development, and 100% Technical SEO that drive real growth.",
+    "Yash Digital is a full-service creative and engineering agency delivering high-retention video editing, graphic designing, custom Next.js software, and 100% Technical SEO.",
 };
 
 export default function RootLayout({
@@ -26,7 +26,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${jakarta.className} antialiased bg-[#0a0505] text-white`}>
+      <body
+        className={`${jakarta.className} antialiased bg-[#F8FAFC] text-[#0F172A]`}
+      >
         <Navbar />
         <main>{children}</main>
         <Footer />

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiPlus, FiMinus, FiArrowUpRight } from "react-icons/fi";
+import { FiPlus, FiMinus, FiArrowUpRight, FiMessageCircle } from "react-icons/fi";
 
 interface FaqItem {
   id: string;
@@ -59,9 +59,9 @@ const rightSectionFaqs: FaqItem[] = [
   },
   {
     id: "q8",
-    question: "How does your pricing work — fixed project or monthly retainer?",
+    question: "How do your engagement models work — fixed project or monthly retainer?",
     answer:
-      "We offer both. Websites, software builds, and brand identities are priced as transparent fixed-scope projects, while video editing, SEO, and social media management are available as flexible monthly growth retainers.",
+      "We offer both. Websites, software builds, and brand identities are structured as transparent fixed-scope projects, while video editing, SEO, and social media management are available as flexible monthly growth retainers.",
   },
   {
     id: "q9",
@@ -85,7 +85,7 @@ const rightSectionFaqs: FaqItem[] = [
     id: "q12",
     question: "How do we get started with Yash Digital Agency?",
     answer:
-      "Simply click 'Start Your Project' or drop your email in our hero card. We will schedule a free 15-minute discovery call within 24 hours to audit your goals and share a custom roadmap.",
+      "Simply click 'Claim Free Growth Audit' or message us directly on WhatsApp. We will schedule a free 15-minute discovery call within 24 hours to audit your goals and share a custom roadmap.",
   },
 ];
 
@@ -111,6 +111,12 @@ export default function FaqSection() {
     })),
   };
 
+  const whatsappUrl =
+    "https://wa.me/918874984672?text=" +
+    encodeURIComponent(
+      "Hi Yash Digital! I have a question about your services."
+    );
+
   const renderFaqList = (items: FaqItem[]) => (
     <div className="space-y-3">
       {items.map((faq) => {
@@ -118,32 +124,36 @@ export default function FaqSection() {
         return (
           <div
             key={faq.id}
-            className={`rounded-2xl border transition-colors duration-200 overflow-hidden ${
+            className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
               isOpen
-                ? "border-[#FF4D15]/50 bg-[#140a0b]"
-                : "border-white/10 bg-[#0d0607] hover:border-white/25"
+                ? "border-[#EF2326]/55 bg-white shadow-[0_12px_30px_rgba(239,35,38,0.08)]"
+                : "border-slate-200/90 bg-[#F8FAFC] hover:bg-white hover:border-slate-300"
             }`}
           >
             <button
               type="button"
               onClick={() => toggleFaq(faq.id)}
               aria-expanded={isOpen}
-              className="w-full flex items-center justify-between gap-4 p-5 text-left"
+              className="w-full flex items-center justify-between gap-4 p-4 sm:p-5 text-left cursor-pointer"
             >
-              <span className="text-sm sm:text-[15px] font-medium text-white leading-snug">
+              <span
+                className={`text-sm sm:text-[15px] font-bold leading-snug transition-colors ${
+                  isOpen ? "text-[#EF2326]" : "text-[#0F172A]"
+                }`}
+              >
                 {faq.question}
               </span>
               <span
                 className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-colors ${
                   isOpen
-                    ? "bg-[#FF4D15] text-white"
-                    : "bg-white/[0.05] border border-white/15 text-white/75"
+                    ? "bg-[#EF2326] text-white shadow-xs"
+                    : "bg-white border border-slate-200 text-slate-700"
                 }`}
               >
                 {isOpen ? (
-                  <FiMinus className="text-xs" />
+                  <FiMinus className="text-xs stroke-[2.5]" />
                 ) : (
-                  <FiPlus className="text-xs" />
+                  <FiPlus className="text-xs stroke-[2.5]" />
                 )}
               </span>
             </button>
@@ -154,10 +164,10 @@ export default function FaqSection() {
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: "auto", opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.25, ease: "easeInOut" }}
+                  transition={{ duration: 0.24, ease: "easeInOut" }}
                   className="overflow-hidden"
                 >
-                  <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-white/70 leading-relaxed border-t border-white/10">
+                  <div className="px-4 sm:px-5 pb-4 sm:pb-5 pt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100">
                     {faq.answer}
                   </div>
                 </motion.div>
@@ -173,7 +183,7 @@ export default function FaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="relative w-full bg-[#080304] text-white py-20 sm:py-28 px-5 sm:px-8 lg:px-12 overflow-hidden border-t border-white/10"
+      className="relative w-full bg-white text-[#0F172A] py-12 sm:py-16 px-4 sm:px-6 lg:px-10 overflow-hidden border-t border-slate-200/80"
     >
       {/* FAQPage JSON-LD Schema */}
       <script
@@ -182,62 +192,76 @@ export default function FaqSection() {
       />
 
       <div className="relative z-10 max-w-[1440px] mx-auto">
-        {/* Section Header */}
+        {/* Compact Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.55 }}
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14"
+          transition={{ duration: 0.45 }}
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-9"
         >
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2.5 mb-4">
-              <span className="w-2 h-2 rounded-full bg-[#FF4D15]" />
-              <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#FF4D15] font-semibold">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FEF2F2] border border-[#FECACA] mb-3">
+              <span className="w-2 h-2 rounded-full bg-[#EF2326]" />
+              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#B91C1C]">
                 Frequently Asked Questions
               </span>
             </div>
 
             <h2
               id="faq-heading"
-              className="text-3xl sm:text-5xl lg:text-[3.5rem] font-normal tracking-tight leading-[1.06] text-white"
+              className="text-2xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight leading-[1.1] text-[#0F172A]"
             >
               Everything You Need to{" "}
-              <span className="text-white/50">Know Before Starting.</span>
+              <span className="text-[#EF2326]">Know Before Starting.</span>
             </h2>
           </div>
 
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white/[0.04] hover:bg-[#FF4D15] border border-white/15 hover:border-[#FF4D15] text-xs sm:text-sm font-semibold text-white transition-all duration-200 w-fit"
-          >
-            <span>Still have questions? Talk to us</span>
-            <FiArrowUpRight className="text-base" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-emerald-50 hover:bg-[#25D366] text-emerald-700 hover:text-white border border-emerald-200 hover:border-[#25D366] text-xs sm:text-sm font-semibold transition-all duration-200"
+            >
+              <FiMessageCircle className="text-base" />
+              <span>Ask on WhatsApp</span>
+            </a>
+
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0F172A] hover:bg-[#EF2326] text-white text-xs sm:text-sm font-semibold transition-all duration-200 shadow-xs group"
+            >
+              <span>Talk to Our Team</span>
+              <FiArrowUpRight className="text-base group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </Link>
+          </div>
         </motion.div>
 
-        {/* 2-Section Split FAQ Layout (6 + 6 = 12 FAQs) */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
-          {/* FAQ Section 1 */}
+        {/* 2-Column Split FAQ Grid (6 + 6 = 12 FAQs) */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+          {/* FAQ Column 1 */}
           <div>
-            <div className="flex items-center justify-between mb-5 pb-3 border-b border-white/10">
-              <h3 className="text-sm sm:text-base font-semibold text-white">
-                01. Services, Tech &amp; Delivery
+            <div className="flex items-center justify-between mb-4 pb-2.5 border-b border-slate-200">
+              <h3 className="text-sm sm:text-base font-extrabold text-[#0F172A]">
+                <span className="text-[#EF2326] font-mono mr-1.5">01.</span>
+                Services, Tech &amp; Delivery
               </h3>
-              <span className="text-[11px] font-mono text-white/45">
+              <span className="text-[11px] font-mono font-semibold text-slate-400">
                 6 Questions
               </span>
             </div>
             {renderFaqList(leftSectionFaqs)}
           </div>
 
-          {/* FAQ Section 2 */}
+          {/* FAQ Column 2 */}
           <div>
-            <div className="flex items-center justify-between mb-5 pb-3 border-b border-white/10">
-              <h3 className="text-sm sm:text-base font-semibold text-white">
-                02. Pricing, SEO Results &amp; Support
+            <div className="flex items-center justify-between mb-4 pb-2.5 border-b border-slate-200">
+              <h3 className="text-sm sm:text-base font-extrabold text-[#0F172A]">
+                <span className="text-[#EF2326] font-mono mr-1.5">02.</span>
+                Engagement, SEO Results &amp; Support
               </h3>
-              <span className="text-[11px] font-mono text-white/45">
+              <span className="text-[11px] font-mono font-semibold text-slate-400">
                 6 Questions
               </span>
             </div>

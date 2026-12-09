@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   FiPhone,
@@ -11,23 +12,46 @@ import {
   FiClock,
   FiMessageCircle,
   FiSend,
+  FiShield,
+  FiZap,
 } from "react-icons/fi";
 
 const serviceOptions = [
   "Video Editing & Reels",
   "Graphic Designing",
-  "Software / Web Dev",
-  "Digital Marketing & SEO",
+  "Next.js / Software Dev",
+  "SEO & Paid Ads",
   "Social Media Management",
   "Full Growth Package",
 ];
 
+const nextSteps = [
+  {
+    num: "01",
+    title: "24-Hour Direct Response",
+    desc: "Yash Tripathi or our lead strategist reviews your brief and replies within 1 business day.",
+  },
+  {
+    num: "02",
+    title: "Free 15-Min Discovery Audit",
+    desc: "We pinpoint quick wins across your video retention, website speed, and Technical SEO.",
+  },
+  {
+    num: "03",
+    title: "Clear Execution Roadmap",
+    desc: "You receive a structured scope, delivery timeline, and milestones with zero hidden terms.",
+  },
+];
+
 export default function ContactClient() {
-  const [selectedService, setSelectedService] = useState("Full Growth Package");
+  const [selectedService, setSelectedService] = useState(
+    "Video Editing & Reels"
+  );
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
     email: "",
+    brandUrl: "",
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
@@ -44,238 +68,354 @@ export default function ContactClient() {
     setSubmitted(true);
     setTimeout(() => {
       setSubmitted(false);
-      setFormData({ name: "", phone: "", email: "", message: "" });
+      setFormData({
+        name: "",
+        phone: "",
+        email: "",
+        brandUrl: "",
+        message: "",
+      });
     }, 4500);
   };
 
-  const whatsappText = encodeURIComponent(
-    `Hi Yash Digital! I'm interested in ${selectedService}. Let's discuss my project.`
+  const whatsappDirectText = encodeURIComponent(
+    `Hi Yash Digital!${
+      formData.name ? ` My name is ${formData.name}.` : ""
+    } I'm interested in ${selectedService}.${
+      formData.message ? ` Details: ${formData.message}` : " Let's discuss my project."
+    }`
   );
+  const whatsappUrl = `https://wa.me/918874984672?text=${whatsappDirectText}`;
 
   return (
-    <div className="bg-[#080304] text-white overflow-x-clip">
-      {/* 1. COMPACT EDITORIAL CONTACT HERO (No Extra Top Empty Space) */}
+    <div className="bg-[#F8FAFC] text-[#0F172A] overflow-x-clip">
+      {/* =========================================================
+          1. CINEMATIC DARK PAGE BANNER (Matches About & Services)
+      ========================================================= */}
       <section
         aria-labelledby="contact-hero-heading"
-        className="relative pt-20 sm:pt-24 pb-8 px-5 sm:px-8 lg:px-12 overflow-hidden border-b border-white/10"
+        className="relative pt-28 sm:pt-32 pb-20 sm:pb-24 px-4 sm:px-6 lg:px-10 bg-[#0B0607] text-white overflow-hidden"
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#ffffff06_1px,transparent_1px),linear-gradient(to_bottom,#ffffff06_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_75%_55%_at_50%_20%,#000_65%,transparent_100%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_80%_at_50%_40%,rgba(239,35,38,0.28)_0%,rgba(127,29,29,0.22)_42%,#0B0607_82%)]"
         />
-        <div
+        <svg
           aria-hidden="true"
-          className="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 h-[320px] w-[700px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,77,21,0.2)_0%,transparent_70%)] blur-3xl"
-        />
+          viewBox="0 0 1440 320"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-0 w-full h-full opacity-45"
+        >
+          <path
+            fill="none"
+            stroke="#EF2326"
+            strokeWidth="2.5"
+            strokeOpacity="0.65"
+            d="M-40,260 C220,40 460,300 760,140 C1040,-10 1240,260 1480,70"
+          />
+          <path
+            fill="none"
+            stroke="#F97316"
+            strokeWidth="1.6"
+            strokeOpacity="0.5"
+            d="M-40,180 C280,320 520,20 820,190 C1100,340 1280,80 1480,210"
+          />
+          <path
+            fill="none"
+            stroke="#DC2626"
+            strokeWidth="3.5"
+            strokeOpacity="0.35"
+            d="M-40,90 C260,250 560,270 860,90 C1120,-40 1300,220 1480,140"
+          />
+        </svg>
 
-        <div className="relative z-10 max-w-[1440px] mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
+        <div className="relative z-10 max-w-4xl mx-auto text-center">
+          <motion.h1
+            id="contact-hero-heading"
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="flex flex-col lg:flex-row lg:items-end justify-between gap-6"
+            transition={{ duration: 0.45 }}
+            className="text-3xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight leading-[1.1] text-white"
           >
-            <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/15 mb-4">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF4D15] opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#FF4D15]" />
-                </span>
-                <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-white/90">
-                  Direct Response Within 24 Hours
-                </span>
-              </div>
+            Contact <span className="text-[#EF2326]">Yash Digital</span>
+          </motion.h1>
 
-              <h1
-                id="contact-hero-heading"
-                className="text-3xl sm:text-5xl lg:text-[3.75rem] font-normal tracking-tight leading-[1.06] text-white"
-              >
-                Let&apos;s Build Something{" "}
-                <span className="bg-gradient-to-r from-white via-orange-300 to-[#FF4D15] bg-clip-text text-transparent font-medium">
-                  Unforgettable.
-                </span>
-              </h1>
-            </div>
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.08 }}
+            className="mt-3 text-xs sm:text-sm lg:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed"
+          >
+            Connect directly with{" "}
+            <strong className="text-white font-semibold">Yash Tripathi</strong>{" "}
+            and our core team for high-retention video editing, graphic design,
+            custom Next.js software, and 100% Technical SEO.
+          </motion.p>
 
-            <p className="text-xs sm:text-sm text-white/75 max-w-md leading-relaxed lg:text-right">
-              Connect directly with{" "}
-              <strong className="text-white font-semibold">Yash Tripathi</strong>{" "}
-              and the Yash Digital team for video editing, graphic designing,
-              Next.js software development, or 100% Technical SEO.
-            </p>
-          </motion.div>
+          <motion.nav
+            aria-label="Breadcrumb"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.14 }}
+            className="mt-5 inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-xs font-semibold"
+          >
+            <Link
+              href="/"
+              className="text-white/90 hover:text-white transition-colors"
+            >
+              Home
+            </Link>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#EF2326]" />
+            <span className="text-[#FCA5A5]">Contact Us</span>
+          </motion.nav>
         </div>
       </section>
 
-      {/* 2. MAIN CONTACT GRID: LEFT DIRECT DETAILS + RIGHT INTERACTIVE FORM */}
-      <section className="py-10 sm:py-14 px-5 sm:px-8 lg:px-12">
-        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* LEFT COLUMN: DIRECT CONTACT CARDS */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.1 }}
-            className="lg:col-span-5 space-y-5"
+      {/* =========================================================
+          2. OVERLAPPING QUICK-CONNECT BAR (Zero Top Empty Space)
+      ========================================================= */}
+      <section
+        aria-label="Direct Contact Quick Actions"
+        className="relative z-20 -mt-9 px-4 sm:px-6 lg:px-10 pb-8"
+      >
+        <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-4">
+          {/* Quick Call Card */}
+          <a
+            href="tel:+918874984672"
+            className="group rounded-2xl bg-white border border-slate-200/90 hover:border-[#EF2326]/50 p-5 shadow-[0_12px_32px_rgba(15,23,42,0.07)] flex items-center justify-between gap-4 transition-all duration-200 hover:-translate-y-0.5"
           >
-            {/* Phone & WhatsApp Card */}
-            <div className="rounded-[1.75rem] border border-white/10 hover:border-[#FF4D15]/45 bg-gradient-to-b from-[#140a0b] to-[#0b0506] p-6 sm:p-7 transition-colors">
-              <div className="flex items-center justify-between mb-4">
-                <span className="w-11 h-11 rounded-2xl bg-[#FF4D15]/15 border border-[#FF4D15]/30 text-[#FF4D15] flex items-center justify-center">
-                  <FiPhone className="text-lg" />
-                </span>
-                <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/45">
-                  Call / WhatsApp
-                </span>
-              </div>
-
-              <h2 className="text-lg font-semibold text-white">
-                Direct Phone Lines
-              </h2>
-              <p className="mt-1 text-xs text-white/60">
-                Speak directly with Yash Tripathi for quick project discussions.
-              </p>
-
-              <div className="mt-4 space-y-2.5">
-                <a
-                  href="tel:+918874984672"
-                  className="flex items-center justify-between p-3.5 rounded-xl bg-white/[0.03] hover:bg-[#FF4D15]/15 border border-white/10 hover:border-[#FF4D15]/50 transition-all group"
-                >
-                  <div>
-                    <p className="text-[10px] font-mono uppercase tracking-wider text-[#FF4D15]">
-                      Primary Line
-                    </p>
-                    <p className="text-sm sm:text-base font-semibold text-white mt-0.5">
-                      +91 88749 84672
-                    </p>
-                  </div>
-                  <FiArrowUpRight className="text-white/50 group-hover:text-[#FF4D15] transition-colors" />
-                </a>
-
-                <a
-                  href="tel:+916394144248"
-                  className="flex items-center justify-between p-3.5 rounded-xl bg-white/[0.03] hover:bg-[#FF4D15]/15 border border-white/10 hover:border-[#FF4D15]/50 transition-all group"
-                >
-                  <div>
-                    <p className="text-[10px] font-mono uppercase tracking-wider text-white/50">
-                      Secondary Line
-                    </p>
-                    <p className="text-sm sm:text-base font-semibold text-white mt-0.5">
-                      +91 63941 44248
-                    </p>
-                  </div>
-                  <FiArrowUpRight className="text-white/50 group-hover:text-[#FF4D15] transition-colors" />
-                </a>
-              </div>
-
-              <a
-                href={`https://wa.me/918874984672?text=${whatsappText}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl bg-white/[0.06] hover:bg-[#25D366] text-white text-xs sm:text-sm font-semibold border border-white/10 hover:border-[#25D366] transition-all"
-              >
-                <FiMessageCircle className="text-base" />
-                <span>Chat on WhatsApp Instantly</span>
-              </a>
-            </div>
-
-            {/* Email Card */}
-            <div className="rounded-[1.75rem] border border-white/10 hover:border-[#FF4D15]/45 bg-gradient-to-b from-[#140a0b] to-[#0b0506] p-6 sm:p-7 transition-colors">
-              <div className="flex items-center justify-between mb-4">
-                <span className="w-11 h-11 rounded-2xl bg-[#FF4D15]/15 border border-[#FF4D15]/30 text-[#FF4D15] flex items-center justify-center">
-                  <FiMail className="text-lg" />
-                </span>
-                <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/45">
-                  Email Inquiries
-                </span>
-              </div>
-
-              <h2 className="text-lg font-semibold text-white">
-                Send Us a Brief
-              </h2>
-              <div className="mt-4 space-y-2.5">
-                <a
-                  href="mailto:yashtripathi638@gmail.com"
-                  className="flex items-center justify-between p-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 text-xs sm:text-sm text-white/90 hover:text-white transition-colors break-all"
-                >
-                  <span>yashtripathi638@gmail.com</span>
-                  <FiArrowUpRight className="shrink-0 ml-2 text-[#FF4D15]" />
-                </a>
-                <a
-                  href="mailto:vanshtripathi014@gmail.com"
-                  className="flex items-center justify-between p-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 text-xs sm:text-sm text-white/90 hover:text-white transition-colors break-all"
-                >
-                  <span>vanshtripathi014@gmail.com</span>
-                  <FiArrowUpRight className="shrink-0 ml-2 text-[#FF4D15]" />
-                </a>
+            <div className="flex items-center gap-3.5 min-w-0">
+              <span className="w-11 h-11 rounded-xl bg-[#FEF2F2] border border-[#FECACA] text-[#EF2326] group-hover:bg-[#EF2326] group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                <FiPhone className="text-lg" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
+                  Direct Phone
+                </p>
+                <p className="text-sm sm:text-base font-extrabold text-[#0F172A] truncate">
+                  +91 88749 84672
+                </p>
               </div>
             </div>
+            <FiArrowUpRight className="text-slate-400 group-hover:text-[#EF2326] text-lg shrink-0 transition-colors" />
+          </a>
 
-            {/* Office Address & Hours Card */}
-            <div className="rounded-[1.75rem] border border-white/10 hover:border-[#FF4D15]/45 bg-gradient-to-b from-[#140a0b] to-[#0b0506] p-6 sm:p-7 transition-colors">
-              <div className="flex items-center justify-between mb-4">
-                <span className="w-11 h-11 rounded-2xl bg-[#FF4D15]/15 border border-[#FF4D15]/30 text-[#FF4D15] flex items-center justify-center">
-                  <FiMapPin className="text-lg" />
-                </span>
-                <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/45">
-                  Studio Location
-                </span>
-              </div>
-
-              <h2 className="text-lg font-semibold text-white">
-                Visit Our Office
-              </h2>
-              <address className="not-italic mt-2 text-xs sm:text-sm text-white/75 leading-relaxed">
-                Hari Om Apartment, Ranipur,
-                <br />
-                Railway Colony
-              </address>
-
-              <div className="mt-4 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-1.5 text-xs text-white/60">
-                  <FiClock className="text-[#FF4D15]" />
-                  Mon – Sat · 10:00 AM – 7:00 PM IST
-                </span>
-
-                <a
-                  href="https://www.google.com/maps/search/?api=1&query=Hari+Om+Apartment+Ranipur+Railway+Colony"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#FF4D15] hover:text-white transition-colors shrink-0"
-                >
-                  <span>Directions</span>
-                  <FiArrowUpRight />
-                </a>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* RIGHT COLUMN: INTERACTIVE PROJECT INQUIRY FORM (No Budget Section) */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.15 }}
-            className="lg:col-span-7"
+          {/* Quick WhatsApp Card */}
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group rounded-2xl bg-white border border-slate-200/90 hover:border-emerald-400 p-5 shadow-[0_12px_32px_rgba(15,23,42,0.07)] flex items-center justify-between gap-4 transition-all duration-200 hover:-translate-y-0.5"
           >
-            <div className="rounded-[2rem] border border-white/15 bg-gradient-to-b from-[#160b0c] to-[#0c0506] p-6 sm:p-9 shadow-[0_20px_70px_rgba(0,0,0,0.65)]">
-              <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-                <div>
-                  <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#FF4D15] font-semibold">
-                    Project Inquiry
+            <div className="flex items-center gap-3.5 min-w-0">
+              <span className="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-600 group-hover:bg-[#25D366] group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                <FiMessageCircle className="text-lg" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
+                  Instant Chat
+                </p>
+                <p className="text-sm sm:text-base font-extrabold text-[#0F172A] truncate">
+                  WhatsApp Direct
+                </p>
+              </div>
+            </div>
+            <FiArrowUpRight className="text-slate-400 group-hover:text-emerald-600 text-lg shrink-0 transition-colors" />
+          </a>
+
+          {/* Quick Email Card */}
+          <a
+            href="mailto:yashtripathi638@gmail.com"
+            className="group rounded-2xl bg-white border border-slate-200/90 hover:border-[#EF2326]/50 p-5 shadow-[0_12px_32px_rgba(15,23,42,0.07)] flex items-center justify-between gap-4 transition-all duration-200 hover:-translate-y-0.5"
+          >
+            <div className="flex items-center gap-3.5 min-w-0">
+              <span className="w-11 h-11 rounded-xl bg-slate-100 border border-slate-200 text-[#0F172A] group-hover:bg-[#0F172A] group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                <FiMail className="text-lg" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
+                  Primary Email
+                </p>
+                <p className="text-sm font-extrabold text-[#0F172A] truncate">
+                  yashtripathi638@gmail.com
+                </p>
+              </div>
+            </div>
+            <FiArrowUpRight className="text-slate-400 group-hover:text-[#EF2326] text-lg shrink-0 transition-colors" />
+          </a>
+        </div>
+      </section>
+
+      {/* =========================================================
+          3. MAIN 12-COLUMN CONTACT WORKSPACE (LEFT INFO + RIGHT FORM)
+      ========================================================= */}
+      <section className="py-4 sm:py-8 px-4 sm:px-6 lg:px-10">
+        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          {/* LEFT COLUMN: FULL CONTACT DIRECTORY + PROCESS CARD */}
+          <div className="lg:col-span-5 space-y-5">
+            {/* Complete Agency Directory Card */}
+            <div className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-7 shadow-[0_8px_28px_rgba(15,23,42,0.04)] space-y-6">
+              <div>
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FEF2F2] border border-[#FECACA] text-[10px] font-bold uppercase tracking-[0.14em] text-[#B91C1C]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#EF2326]" />
+                  Direct Channels
+                </span>
+                <h2 className="mt-3 text-xl sm:text-2xl font-extrabold tracking-tight text-[#0F172A]">
+                  Speak Directly With Our Founders
+                </h2>
+                <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  No middlemen or call centers. Reach{" "}
+                  <strong className="text-[#0F172A] font-semibold">
+                    Yash Tripathi
+                  </strong>{" "}
+                  or{" "}
+                  <strong className="text-[#0F172A] font-semibold">
+                    Vansh Tripathi
+                  </strong>{" "}
+                  directly for project scope and timelines.
+                </p>
+              </div>
+
+              {/* Phone Numbers */}
+              <div className="pt-5 border-t border-slate-100">
+                <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400 mb-3 flex items-center gap-2">
+                  <FiPhone className="text-[#EF2326]" /> Phone &amp; WhatsApp
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
+                  <a
+                    href="tel:+918874984672"
+                    className="flex items-center justify-between p-3.5 rounded-xl bg-[#F8FAFC] hover:bg-[#FEF2F2] border border-slate-200/80 hover:border-[#FECACA] transition-colors group"
+                  >
+                    <div>
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#EF2326]">
+                        Primary · Yash Tripathi
+                      </p>
+                      <p className="text-sm sm:text-base font-extrabold text-[#0F172A] mt-0.5">
+                        +91 88749 84672
+                      </p>
+                    </div>
+                    <FiArrowUpRight className="text-slate-400 group-hover:text-[#EF2326] transition-colors" />
+                  </a>
+
+                  <a
+                    href="tel:+916394144248"
+                    className="flex items-center justify-between p-3.5 rounded-xl bg-[#F8FAFC] hover:bg-slate-100 border border-slate-200/80 hover:border-slate-300 transition-colors group"
+                  >
+                    <div>
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                        Secondary Line
+                      </p>
+                      <p className="text-sm sm:text-base font-extrabold text-[#0F172A] mt-0.5">
+                        +91 63941 44248
+                      </p>
+                    </div>
+                    <FiArrowUpRight className="text-slate-400 group-hover:text-[#0F172A] transition-colors" />
+                  </a>
+                </div>
+              </div>
+
+              {/* Email Addresses */}
+              <div className="pt-5 border-t border-slate-100">
+                <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400 mb-3 flex items-center gap-2">
+                  <FiMail className="text-[#EF2326]" /> Official Emails
+                </h3>
+                <div className="space-y-2">
+                  <a
+                    href="mailto:yashtripathi638@gmail.com"
+                    className="flex items-center justify-between px-3.5 py-3 rounded-xl bg-[#F8FAFC] hover:bg-slate-100 border border-slate-200/80 text-xs sm:text-sm font-semibold text-[#0F172A] transition-colors break-all"
+                  >
+                    <span>yashtripathi638@gmail.com</span>
+                    <FiArrowUpRight className="shrink-0 ml-2 text-[#EF2326]" />
+                  </a>
+                  <a
+                    href="mailto:vanshtripathi014@gmail.com"
+                    className="flex items-center justify-between px-3.5 py-3 rounded-xl bg-[#F8FAFC] hover:bg-slate-100 border border-slate-200/80 text-xs sm:text-sm font-semibold text-slate-700 transition-colors break-all"
+                  >
+                    <span>vanshtripathi014@gmail.com</span>
+                    <FiArrowUpRight className="shrink-0 ml-2 text-slate-400" />
+                  </a>
+                </div>
+              </div>
+
+              {/* Office Address & Hours */}
+              <div className="pt-5 border-t border-slate-100">
+                <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400 mb-2.5 flex items-center gap-2">
+                  <FiMapPin className="text-[#EF2326]" /> Studio Office
+                </h3>
+                <address className="not-italic text-sm font-semibold text-[#0F172A] leading-relaxed">
+                  Hari Om Apartment, Ranipur,
+                  <br />
+                  Railway Colony
+                </address>
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                  <span className="inline-flex items-center gap-1.5 font-medium">
+                    <FiClock className="text-[#EF2326]" />
+                    Mon – Sat · 10:00 AM – 7:00 PM IST
                   </span>
-                  <h2 className="mt-1 text-2xl sm:text-3xl font-semibold text-white">
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=Hari+Om+Apartment+Ranipur+Railway+Colony"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-bold text-[#EF2326] hover:text-[#0F172A] transition-colors"
+                  >
+                    <span>Get Directions</span>
+                    <FiArrowUpRight />
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Deep Slate "What Happens Next" Expectation Card */}
+            <div className="rounded-3xl bg-[#0F172A] text-white border border-slate-800 p-6 sm:p-7 shadow-[0_14px_38px_rgba(15,23,42,0.16)]">
+              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#FCA5A5]">
+                Our Onboarding Process
+              </p>
+              <h3 className="mt-1.5 text-lg font-extrabold text-white">
+                What Happens After You Reach Out?
+              </h3>
+
+              <div className="mt-5 space-y-4">
+                {nextSteps.map((step) => (
+                  <div key={step.num} className="flex items-start gap-3.5">
+                    <span className="w-7 h-7 rounded-full bg-[#EF2326] text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                      {step.num}
+                    </span>
+                    <div>
+                      <p className="text-xs sm:text-sm font-bold text-white">
+                        {step.title}
+                      </p>
+                      <p className="text-xs text-slate-300 mt-0.5 leading-relaxed">
+                        {step.desc}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* RIGHT COLUMN: CLEAN EXECUTIVE PROJECT INQUIRY FORM (NO BUDGET) */}
+          <div className="lg:col-span-7">
+            <div className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-9 lg:p-10 shadow-[0_10px_36px_rgba(15,23,42,0.05)]">
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-slate-100">
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#EF2326]">
+                    Start a Conversation
+                  </span>
+                  <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A]">
                     Tell Us About Your Project
                   </h2>
                 </div>
-                <span className="px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[11px] font-mono text-white/70">
-                  Free Audit Included
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F8FAFC] border border-slate-200 text-xs font-semibold text-slate-700">
+                  <FiZap className="text-[#EF2326]" /> Free Growth Audit
                 </span>
               </div>
 
-              <form onSubmit={handleSubmit} className="space-y-5">
-                {/* Service Pills */}
+              <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+                {/* Interactive Service Pills (No Pricing / No Budget) */}
                 <div>
-                  <p className="text-xs font-mono uppercase tracking-[0.14em] text-white/55 mb-3">
-                    Select Service
+                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-slate-500 mb-3">
+                    Select Service Needed
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {serviceOptions.map((service) => {
@@ -286,10 +426,10 @@ export default function ContactClient() {
                           type="button"
                           aria-pressed={active}
                           onClick={() => setSelectedService(service)}
-                          className={`px-4 py-2 rounded-full text-xs font-medium border transition-all ${
+                          className={`px-4 py-2 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
                             active
-                              ? "bg-[#FF4D15] text-white border-[#FF4D15] shadow-[0_4px_16px_rgba(255,77,21,0.35)]"
-                              : "bg-white/[0.03] text-white/75 border-white/15 hover:border-white/35 hover:text-white"
+                              ? "bg-[#EF2326] text-white border-[#EF2326] shadow-[0_6px_16px_rgba(239,35,38,0.28)]"
+                              : "bg-[#F8FAFC] text-slate-700 border-slate-200 hover:border-slate-400 hover:bg-slate-100"
                           }`}
                         >
                           {service}
@@ -299,14 +439,14 @@ export default function ContactClient() {
                   </div>
                 </div>
 
-                {/* Input Fields */}
+                {/* Name & Phone Row */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="block text-xs font-medium text-white/75 mb-2"
+                      className="block text-xs font-bold text-slate-700 mb-2"
                     >
-                      Your Name *
+                      Full Name <span className="text-[#EF2326]">*</span>
                     </label>
                     <input
                       id="contact-name"
@@ -316,16 +456,17 @@ export default function ContactClient() {
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="e.g. Rohan Sharma"
-                      className="w-full rounded-xl bg-black/50 border border-white/15 px-4 py-3.5 text-sm text-white placeholder-white/40 focus:outline-none focus:border-[#FF4D15] transition-colors"
+                      className="w-full rounded-xl bg-[#F8FAFC] border border-slate-200 px-4 py-3.5 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#EF2326] focus:bg-white transition-colors"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="contact-phone"
-                      className="block text-xs font-medium text-white/75 mb-2"
+                      className="block text-xs font-bold text-slate-700 mb-2"
                     >
-                      Phone / WhatsApp Number *
+                      Phone / WhatsApp Number{" "}
+                      <span className="text-[#EF2326]">*</span>
                     </label>
                     <input
                       id="contact-phone"
@@ -335,35 +476,60 @@ export default function ContactClient() {
                       value={formData.phone}
                       onChange={handleChange}
                       placeholder="+91 98765 43210"
-                      className="w-full rounded-xl bg-black/50 border border-white/15 px-4 py-3.5 text-sm text-white placeholder-white/40 focus:outline-none focus:border-[#FF4D15] transition-colors"
+                      className="w-full rounded-xl bg-[#F8FAFC] border border-slate-200 px-4 py-3.5 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#EF2326] focus:bg-white transition-colors"
                     />
                   </div>
                 </div>
 
-                <div>
-                  <label
-                    htmlFor="contact-email"
-                    className="block text-xs font-medium text-white/75 mb-2"
-                  >
-                    Email Address
-                  </label>
-                  <input
-                    id="contact-email"
-                    name="email"
-                    type="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder="you@company.com"
-                    className="w-full rounded-xl bg-black/50 border border-white/15 px-4 py-3.5 text-sm text-white placeholder-white/40 focus:outline-none focus:border-[#FF4D15] transition-colors"
-                  />
+                {/* Email & Brand URL Row */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label
+                      htmlFor="contact-email"
+                      className="block text-xs font-bold text-slate-700 mb-2"
+                    >
+                      Email Address
+                    </label>
+                    <input
+                      id="contact-email"
+                      name="email"
+                      type="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      placeholder="you@company.com"
+                      className="w-full rounded-xl bg-[#F8FAFC] border border-slate-200 px-4 py-3.5 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#EF2326] focus:bg-white transition-colors"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-brand"
+                      className="block text-xs font-bold text-slate-700 mb-2"
+                    >
+                      Website or Instagram Handle{" "}
+                      <span className="font-normal text-slate-400">
+                        (Optional)
+                      </span>
+                    </label>
+                    <input
+                      id="contact-brand"
+                      name="brandUrl"
+                      type="text"
+                      value={formData.brandUrl}
+                      onChange={handleChange}
+                      placeholder="yourbrand.com or @handle"
+                      className="w-full rounded-xl bg-[#F8FAFC] border border-slate-200 px-4 py-3.5 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#EF2326] focus:bg-white transition-colors"
+                    />
+                  </div>
                 </div>
 
+                {/* Project Details */}
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="block text-xs font-medium text-white/75 mb-2"
+                    className="block text-xs font-bold text-slate-700 mb-2"
                   >
-                    Project Details &amp; Goals
+                    Project Goals &amp; Timeline
                   </label>
                   <textarea
                     id="contact-message"
@@ -371,37 +537,99 @@ export default function ContactClient() {
                     rows={5}
                     value={formData.message}
                     onChange={handleChange}
-                    placeholder="Share your website URL, reference style, or timeline..."
-                    className="w-full rounded-xl bg-black/50 border border-white/15 px-4 py-3.5 text-sm text-white placeholder-white/40 focus:outline-none focus:border-[#FF4D15] transition-colors resize-none"
+                    placeholder="Share your goals, target audience, or reference style..."
+                    className="w-full rounded-xl bg-[#F8FAFC] border border-slate-200 px-4 py-3.5 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#EF2326] focus:bg-white transition-colors resize-none"
                   />
                 </div>
 
-                {/* Submit Button */}
-                <button
-                  type="submit"
-                  disabled={submitted}
-                  className="w-full inline-flex items-center justify-center gap-2.5 py-4 px-6 rounded-full bg-[#FF4D15] hover:bg-[#ff5e2b] text-white text-sm font-semibold transition-all duration-200 shadow-[0_10px_30px_rgba(255,77,21,0.4)] disabled:opacity-80"
-                >
-                  {submitted ? (
-                    <>
-                      <FiCheck className="text-lg" />
-                      <span>Inquiry Sent! Yash Will Contact You Soon</span>
-                    </>
-                  ) : (
-                    <>
-                      <FiSend className="text-base" />
-                      <span>Send Inquiry for {selectedService}</span>
-                    </>
-                  )}
-                </button>
+                {/* Submit + Instant WhatsApp Action Row */}
+                <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                  <button
+                    type="submit"
+                    disabled={submitted}
+                    className="flex-1 inline-flex items-center justify-center gap-2.5 py-4 px-7 rounded-full bg-[#EF2326] hover:bg-[#DC2626] text-white text-sm font-bold transition-all duration-200 shadow-[0_10px_25px_rgba(239,35,38,0.3)] disabled:opacity-80 cursor-pointer"
+                  >
+                    {submitted ? (
+                      <>
+                        <FiCheck className="text-lg" />
+                        <span>Inquiry Sent! Yash Will Reach Out Soon</span>
+                      </>
+                    ) : (
+                      <>
+                        <FiSend className="text-base" />
+                        <span>Send Inquiry for {selectedService}</span>
+                      </>
+                    )}
+                  </button>
 
-                <p className="text-[11px] text-white/45 text-center">
-                  100% confidential. No spam—just a clear growth roadmap within
-                  24 hours.
-                </p>
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 py-4 px-6 rounded-full bg-[#0F172A] hover:bg-[#25D366] text-white text-sm font-bold transition-colors"
+                  >
+                    <FiMessageCircle className="text-base" />
+                    <span>Send via WhatsApp</span>
+                  </a>
+                </div>
+
+                {/* Bottom Trust Note */}
+                <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-slate-500">
+                  <span className="inline-flex items-center gap-1.5">
+                    <FiShield className="text-emerald-600" /> 100% Confidential
+                    · NDA Available on Request
+                  </span>
+                  <span>Average reply time: Under 24 hours</span>
+                </div>
               </form>
             </div>
-          </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================
+          4. STUDIO LOCATION MAP STRIP (COMPACT & CLEAN)
+      ========================================================= */}
+      <section
+        aria-label="Yash Digital Agency Office Location Map"
+        className="pt-4 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-10"
+      >
+        <div className="max-w-[1440px] mx-auto rounded-3xl bg-white border border-slate-200/90 overflow-hidden shadow-[0_8px_28px_rgba(15,23,42,0.04)]">
+          <div className="px-6 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <span className="w-8 h-8 rounded-lg bg-[#FEF2F2] text-[#EF2326] flex items-center justify-center shrink-0">
+                <FiMapPin className="text-sm" />
+              </span>
+              <div>
+                <h2 className="text-sm font-extrabold text-[#0F172A]">
+                  Yash Digital Studio Location
+                </h2>
+                <p className="text-xs text-slate-500">
+                  Hari Om Apartment, Ranipur, Railway Colony
+                </p>
+              </div>
+            </div>
+
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Hari+Om+Apartment+Ranipur+Railway+Colony"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#EF2326] hover:text-[#0F172A] transition-colors"
+            >
+              <span>Open in Google Maps</span>
+              <FiArrowUpRight className="text-sm" />
+            </a>
+          </div>
+
+          <div className="relative w-full h-64 sm:h-72 bg-slate-100">
+            <iframe
+              title="Yash Digital Agency — Hari Om Apartment, Ranipur, Railway Colony"
+              src="https://maps.google.com/maps?q=Hari%20Om%20Apartment%2C%20Ranipur%2C%20Railway%20Colony&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="w-full h-full border-0"
+            />
+          </div>
         </div>
       </section>
     </div>

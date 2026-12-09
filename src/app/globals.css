@@ -1,9 +1,10 @@
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #0a0505;
-  --text-primary: #ffffff;
-  --accent-orange: #ff4d15;
+  --bg-primary: #f8fafc;
+  --text-primary: #0f172a;
+  --accent-red: #ef2326;
+  --accent-red-hover: #dc2626;
 }
 
 html {
@@ -14,9 +15,4 @@ body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   overflow-x: hidden;
-}
-
-::selection {
-  background-color: #ff4d15;
-  color: #ffffff;
 }

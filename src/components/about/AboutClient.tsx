@@ -5,50 +5,107 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   FiArrowUpRight,
+  FiArrowRight,
   FiCheck,
   FiTarget,
+  FiEye,
   FiZap,
   FiShield,
-  FiTrendingUp,
   FiLayers,
-  FiGlobe,
+  FiTrendingUp,
+  FiAward,
+  FiUsers,
+  FiMessageCircle,
+  FiPhone,
+  FiMapPin,
+  FiVideo,
+  FiCode,
+  FiPenTool,
 } from "react-icons/fi";
 
 const authorityMetrics = [
-  { value: "100+", label: "Projects Delivered Worldwide" },
-  { value: "10M+", label: "Organic & Paid Views Driven" },
-  { value: "99/100", label: "Core Web Vitals Benchmark" },
-  { value: "96%", label: "Long-Term Client Retention" },
+  {
+    value: "150+",
+    label: "Brands & Creators Scaled",
+    tag: "Pan-India & Global",
+    icon: FiUsers,
+  },
+  {
+    value: "10M+",
+    label: "Organic & Paid Views",
+    tag: "72% Avg. Retention",
+    icon: FiVideo,
+  },
+  {
+    value: "99/100",
+    label: "Core Web Vitals Score",
+    tag: "100% Technical SEO",
+    icon: FiCode,
+  },
+  {
+    value: "96%",
+    label: "Client Retention Rate",
+    tag: "4.9★ Rated Team",
+    icon: FiAward,
+  },
 ];
 
-const corePillars = [
+const coreValues = [
   {
     number: "01",
     title: "Retention-First Storytelling",
     description:
-      "We don't just edit videos or design graphics to look pretty. Every hook, transition, sound cue, and visual frame is engineered to hold human attention and drive clicks.",
+      "Every video cut, sound cue, thumbnail, and UI interaction is crafted to hold attention in the first 3 seconds and convert scrollers into leads.",
     icon: FiZap,
   },
   {
     number: "02",
     title: "100% SEO-Native Engineering",
     description:
-      "Most agencies treat SEO as an afterthought. We bake semantic HTML, Server-Side Rendering, JSON-LD schema, and lightning-fast performance directly into the codebase.",
+      "We never bolt SEO on later. Semantic HTML, Server-Side Rendering, JSON-LD schema, and 99/100 speed are built into every line of code.",
     icon: FiTarget,
   },
   {
     number: "03",
-    title: "Unified Creative + Code Team",
+    title: "One Unified Growth Squad",
     description:
-      "No more managing four disconnected freelancers. Your video editors, graphic designers, full-stack developers, and marketers collaborate in one streamlined workflow.",
+      "Your video editors, graphic designers, Next.js engineers, and SEO strategists work together inside one aligned weekly sprint—zero agency silos.",
     icon: FiLayers,
   },
   {
     number: "04",
-    title: "100% Ownership & Radical Clarity",
+    title: "100% Ownership & Clarity",
     description:
-      "You own your code, GitHub repos, raw creative assets, and ad accounts from day one. We back every retainer with transparent weekly ROI reporting.",
+      "You retain complete ownership of your codebase, brand assets, raw files, and ad accounts—backed by honest weekly ROI reporting.",
     icon: FiShield,
+  },
+];
+
+// Replace `/card.png` and `/banner.png` with your real team photos in `/public/team/...` anytime
+const teamMembers = [
+  {
+    name: "Yash Tripathi",
+    role: "FOUNDER & CREATIVE DIRECTOR",
+    specialty: "Growth Strategy & Video Direction",
+    image: "/card.png",
+  },
+  {
+    name: "Vansh Tripathi",
+    role: "CO-FOUNDER & TECH LEAD",
+    specialty: "Next.js, MERN & Technical SEO",
+    image: "/banner.png",
+  },
+  {
+    name: "Lead Video Editor",
+    role: "POST-PRODUCTION SPECIALIST",
+    specialty: "4K Reels, Motion & Sound Design",
+    image: "/card.png",
+  },
+  {
+    name: "Brand & Performance Lead",
+    role: "DESIGN & PAID ADS STRATEGIST",
+    specialty: "Visual Identity, Meta & Google Ads",
+    image: "/banner.png",
   },
 ];
 
@@ -56,354 +113,470 @@ const processSteps = [
   {
     step: "01",
     phase: "WEEK 1",
-    title: "Deep Audit & Growth Blueprint",
+    title: "Deep Audit & Blueprint",
     description:
-      "We analyze your market positioning, competitor funnels, content retention drop-offs, and technical SEO bottlenecks to build a clear, revenue-first roadmap.",
+      "We audit your website speed, SEO bottlenecks, competitor positioning, and content retention to build a clear revenue-first roadmap.",
   },
   {
     step: "02",
     phase: "WEEK 2",
-    title: "Design Systems & Creative Direction",
+    title: "Design & Creative Systems",
     description:
-      "Our UI/UX designers and creative directors craft your visual identity, wireframes, hook scripts, and brand guidelines so every touchpoint looks undeniably expensive.",
+      "We lock in your visual identity, UI/UX wireframes, viral hook scripts, and brand guidelines so every asset feels executive-grade.",
   },
   {
     step: "03",
     phase: "WEEK 2–4",
-    title: "Full-Stack Production & Engineering",
+    title: "Full-Stack Execution",
     description:
-      "We ship clean Next.js & MongoDB applications alongside high-retention video edits, high-CTR ad creatives, and automated social publishing pipelines.",
+      "Our editors, designers, and Next.js developers ship in parallel—high-retention Reels, custom web apps, and conversion ad creatives.",
   },
   {
     step: "04",
     phase: "ONGOING",
-    title: "Launch, Optimize & Compound",
+    title: "Launch & Compound ROI",
     description:
-      "Post-launch, we track every search impression, watch-time second, and conversion event—continuously refining campaigns so your organic traffic and ROAS compound.",
+      "We monitor rankings, watch-time graphs, and cost-per-lead weekly—iterating continuously so your organic and paid growth compounds.",
   },
 ];
 
 const stackItems = [
   "Next.js & React",
-  "MongoDB & Node.js",
   "TypeScript & Tailwind CSS",
-  "Technical & Programmatic SEO",
+  "MongoDB & Node.js",
+  "100% Technical & Local SEO",
   "Premiere Pro & After Effects",
   "DaVinci Resolve",
   "Figma UI/UX Systems",
-  "Meta & Google Ads",
+  "Meta & Google Performance Ads",
 ];
 
 export default function AboutClient() {
+  const whatsappUrl =
+    "https://wa.me/918874984672?text=" +
+    encodeURIComponent(
+      "Hi Yash Digital! I visited your About page and would like to discuss a project."
+    );
+
   return (
-    <div className="bg-[#080304] text-white overflow-x-clip">
-      {/* 1. EDITORIAL ABOUT HERO */}
+    <div className="bg-[#F8FAFC] text-[#0F172A] overflow-x-clip">
+      {/* =========================================================
+          1. CINEMATIC DARK PAGE BANNER (Reference Style + Breadcrumb)
+      ========================================================= */}
       <section
         aria-labelledby="about-hero-heading"
-        className="relative pt-28 sm:pt-36 pb-20 px-5 sm:px-8 lg:px-12 overflow-hidden border-b border-white/10"
+        className="relative pt-28 sm:pt-32 pb-20 sm:pb-24 px-4 sm:px-6 lg:px-10 bg-[#0B0607] text-white overflow-hidden"
       >
-        {/* Subtle Architectural Grid + Ambient Orange-Red Glow */}
+        {/* Flowing Dark-Crimson Abstract Wave Backdrop */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#ffffff06_1px,transparent_1px),linear-gradient(to_bottom,#ffffff06_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_70%_55%_at_50%_20%,#000_65%,transparent_100%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_80%_at_50%_40%,rgba(239,35,38,0.28)_0%,rgba(127,29,29,0.22)_42%,#0B0607_82%)]"
         />
-        <div
+        <svg
           aria-hidden="true"
-          className="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 h-[420px] w-[760px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,77,21,0.22)_0%,transparent_70%)] blur-3xl"
-        />
+          viewBox="0 0 1440 320"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-0 w-full h-full opacity-45"
+        >
+          <path
+            fill="none"
+            stroke="#EF2326"
+            strokeWidth="2.5"
+            strokeOpacity="0.65"
+            d="M-40,260 C220,40 460,300 760,140 C1040,-10 1240,260 1480,70"
+          />
+          <path
+            fill="none"
+            stroke="#F97316"
+            strokeWidth="1.6"
+            strokeOpacity="0.5"
+            d="M-40,180 C280,320 520,20 820,190 C1100,340 1280,80 1480,210"
+          />
+          <path
+            fill="none"
+            stroke="#DC2626"
+            strokeWidth="3.5"
+            strokeOpacity="0.35"
+            d="M-40,90 C260,250 560,270 860,90 C1120,-40 1300,220 1480,140"
+          />
+        </svg>
 
-        <div className="relative z-10 max-w-[1440px] mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
-            {/* Left: Main Headline & Intro */}
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="lg:col-span-7"
+        <div className="relative z-10 max-w-4xl mx-auto text-center">
+          <motion.h1
+            id="about-hero-heading"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45 }}
+            className="text-3xl sm:text-5xl lg:text-[3.6rem] font-extrabold tracking-tight leading-[1.1] text-white"
+          >
+            About Yash Digital{" "}
+            <span className="text-[#EF2326]">Agency</span>
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.08 }}
+            className="mt-3.5 text-xs sm:text-sm lg:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed"
+          >
+            A full-stack creative, video production, Next.js software, and 100%
+            Technical SEO powerhouse engineered for measurable brand growth.
+          </motion.p>
+
+          {/* Centered Dark Pill Breadcrumb (Exact Reference Style) */}
+          <motion.nav
+            aria-label="Breadcrumb"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.14 }}
+            className="mt-6 inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-xs font-semibold"
+          >
+            <Link
+              href="/"
+              className="text-white/90 hover:text-white transition-colors"
             >
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/15 mb-6">
-                <span className="w-2 h-2 rounded-full bg-[#FF4D15]" />
-                <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#FF4D15] font-semibold">
-                  About Yash Digital Agency
-                </span>
-              </div>
-
-              <h1
-                id="about-hero-heading"
-                className="text-4xl sm:text-6xl lg:text-[4.25rem] font-normal tracking-tight leading-[1.04] text-white"
-              >
-                We Build Digital{" "}
-                <span className="bg-gradient-to-r from-white via-orange-300 to-[#FF4D15] bg-clip-text text-transparent font-medium">
-                  Growth Engines,
-                </span>{" "}
-                Not Just Pretty Websites.
-              </h1>
-
-              <p className="mt-6 text-sm sm:text-base lg:text-lg text-white/75 max-w-2xl leading-relaxed">
-                Yash Digital is a modern, full-stack creative and engineering
-                agency built for ambitious founders, creators, and growing
-                businesses. We unite{" "}
-                <strong className="text-white font-semibold">
-                  high-retention video editing
-                </strong>
-                ,{" "}
-                <strong className="text-white font-semibold">
-                  luxury graphic design
-                </strong>
-                ,{" "}
-                <strong className="text-white font-semibold">
-                  Next.js software development
-                </strong>
-                , and{" "}
-                <strong className="text-white font-semibold">
-                  100% Technical SEO
-                </strong>{" "}
-                under one roof.
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center gap-3.5">
-                <Link
-                  href="/get-quote"
-                  className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#FF4D15] hover:bg-[#ff5e2b] text-white text-xs sm:text-sm font-semibold transition-all duration-200 shadow-[0_8px_28px_rgba(255,77,21,0.4)] group"
-                >
-                  <span>Work With Us</span>
-                  <FiArrowUpRight className="text-base group-hover:rotate-45 transition-transform" />
-                </Link>
-                <Link
-                  href="/services"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/[0.04] hover:bg-white hover:text-black border border-white/15 text-white text-xs sm:text-sm font-semibold transition-all duration-200"
-                >
-                  <span>Explore Services</span>
-                </Link>
-              </div>
-            </motion.div>
-
-            {/* Right: Studio Visual Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 28 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.15 }}
-              className="lg:col-span-5"
-            >
-              <div className="relative h-[320px] sm:h-[380px] w-full rounded-[2rem] overflow-hidden border border-white/15 bg-[#120708] shadow-[0_20px_60px_rgba(0,0,0,0.75)]">
-                <Image
-                  src="/card.png"
-                  alt="Yash Digital Agency creative studio and engineering team"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover object-center"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#080304] via-black/35 to-transparent"
-                />
-                <div className="absolute inset-x-6 bottom-6 flex items-end justify-between gap-4">
-                  <div>
-                    <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#FF4D15] font-semibold">
-                      India · Global Delivery
-                    </p>
-                    <p className="mt-1 text-base sm:text-lg font-semibold text-white">
-                      Creative Precision Meets Code.
-                    </p>
-                  </div>
-                  <span className="w-10 h-10 rounded-full bg-[#FF4D15] text-white flex items-center justify-center shrink-0">
-                    <FiGlobe className="text-lg" />
-                  </span>
-                </div>
-              </div>
-            </motion.div>
-          </div>
+              Home
+            </Link>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#EF2326]" />
+            <span className="text-[#FCA5A5]">About Us</span>
+          </motion.nav>
         </div>
       </section>
 
-      {/* 2. AUTHORITY METRICS STRIP */}
+      {/* =========================================================
+          2. OVERLAPPING AUTHORITY METRICS BAR (Zero Top Empty Space)
+      ========================================================= */}
       <section
         aria-label="Agency Impact Metrics"
-        className="border-b border-white/10 bg-[#100708] py-14 px-5 sm:px-8 lg:px-12"
+        className="relative z-20 -mt-9 px-4 sm:px-6 lg:px-10 pb-10"
       >
-        <div className="max-w-[1440px] mx-auto grid grid-cols-2 lg:grid-cols-4 gap-8">
-          {authorityMetrics.map((stat, idx) => (
-            <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: idx * 0.08 }}
-              className="flex flex-col"
-            >
-              <span className="text-3xl sm:text-5xl font-bold tracking-tight text-white">
-                {stat.value}
-              </span>
-              <span className="mt-2 text-[11px] sm:text-xs font-mono uppercase tracking-[0.15em] text-white/55">
-                {stat.label}
-              </span>
-            </motion.div>
-          ))}
+        <div className="max-w-[1440px] mx-auto grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+          {authorityMetrics.map((stat, idx) => {
+            const Icon = stat.icon;
+            return (
+              <motion.div
+                key={stat.label}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: idx * 0.06 }}
+                className="rounded-2xl bg-white border border-slate-200/90 p-4 sm:p-5 shadow-[0_12px_32px_rgba(15,23,42,0.08)] flex flex-col justify-between"
+              >
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <span className="w-9 h-9 rounded-xl bg-[#FEF2F2] border border-[#FECACA] text-[#EF2326] flex items-center justify-center shrink-0">
+                    <Icon className="text-base" />
+                  </span>
+                  <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                    {stat.tag}
+                  </span>
+                </div>
+                <p className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A]">
+                  {stat.value}
+                </p>
+                <p className="mt-0.5 text-xs font-medium text-slate-500">
+                  {stat.label}
+                </p>
+              </motion.div>
+            );
+          })}
         </div>
       </section>
 
-      {/* 3. STICKY STORY & PHILOSOPHY SECTION (SCROLLABLE) */}
+      {/* =========================================================
+          3. WHO WE ARE: AGENCY STORY & FOUNDER'S NOTE
+      ========================================================= */}
       <section
         aria-labelledby="our-story-heading"
-        className="py-20 sm:py-28 px-5 sm:px-8 lg:px-12 border-b border-white/10"
+        className="py-10 sm:py-14 px-4 sm:px-6 lg:px-10 bg-white border-y border-slate-200/80"
       >
-        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Sticky Left Heading */}
-          <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <div className="inline-flex items-center gap-2.5 mb-4">
-              <span className="w-2 h-2 rounded-full bg-[#FF4D15]" />
-              <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#FF4D15] font-semibold">
-                Why We Exist
+        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* Left: Visual Showcase + Founder Highlight Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5 }}
+            className="lg:col-span-5 space-y-4"
+          >
+            <div className="relative h-[280px] sm:h-[340px] w-full rounded-3xl overflow-hidden border border-slate-200 shadow-[0_14px_40px_rgba(15,23,42,0.09)] bg-slate-950">
+              <Image
+                src="/card.png"
+                alt="Yash Digital Agency creative studio and Next.js engineering team"
+                fill
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="object-cover object-center"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/90 via-[#0F172A]/25 to-transparent"
+              />
+              <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-3 text-white">
+                <div>
+                  <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#FCA5A5]">
+                    <FiMapPin className="text-[#EF2326]" /> Ranipur, Railway
+                    Colony · Global Delivery
+                  </span>
+                  <p className="mt-1 text-base sm:text-lg font-bold">
+                    Where Creative Precision Meets Code.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Compact Founder Quote Strip */}
+            <div className="rounded-2xl bg-[#F8FAFC] border border-slate-200/90 p-5 flex items-start gap-3.5">
+              <span className="w-10 h-10 rounded-full bg-[#EF2326] text-white font-bold text-xs flex items-center justify-center shrink-0">
+                YT
+              </span>
+              <div>
+                <p className="text-xs sm:text-[13px] text-slate-700 leading-relaxed italic">
+                  &ldquo;We started Yash Digital with one rule: never ship
+                  generic templates or fluff. Every video edit, graphic, and
+                  line of Next.js code must directly drive client revenue.&rdquo;
+                </p>
+                <p className="mt-2 text-xs font-bold text-[#0F172A]">
+                  Yash Tripathi{" "}
+                  <span className="font-medium text-slate-500">
+                    — Founder, Yash Digital
+                  </span>
+                </p>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Right: Agency Story & Problem-Solution Narrative */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.08 }}
+            className="lg:col-span-7"
+          >
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FEF2F2] border border-[#FECACA] mb-4">
+              <span className="w-2 h-2 rounded-full bg-[#EF2326]" />
+              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#B91C1C]">
+                Who We Are
               </span>
             </div>
 
             <h2
               id="our-story-heading"
-              className="text-3xl sm:text-5xl font-normal tracking-tight leading-[1.08] text-white"
+              className="text-2xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight leading-[1.1] text-[#0F172A]"
             >
               Built to Fix the{" "}
-              <span className="text-white/50">Broken Agency Model.</span>
+              <span className="text-[#EF2326]">Broken Agency Model.</span>
             </h2>
 
-            <p className="mt-5 text-xs sm:text-sm text-white/65 leading-relaxed max-w-md">
-              Most businesses hire one freelancer for video editing, another for
-              a slow template website, and a separate agency for SEO—and nothing
-              connects together. We built Yash Digital to solve that exact gap.
+            <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+              Most growing businesses hire one freelancer for video editing, a
+              second vendor for a slow template website, and a third agency for
+              SEO—and nothing connects together. Budgets leak, branding breaks,
+              and leads stall.
             </p>
-          </div>
 
-          {/* Right Detailed Scrollable Story Cards */}
-          <div className="lg:col-span-7 space-y-6">
-            <motion.article
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5 }}
-              className="rounded-[1.75rem] border border-white/10 bg-gradient-to-b from-[#140a0b] to-[#0b0506] p-7 sm:p-9"
-            >
-              <span className="text-xs font-mono text-[#FF4D15] tracking-widest uppercase">
-                01 / The Problem We Saw
-              </span>
-              <h3 className="mt-3 text-xl sm:text-2xl font-semibold text-white">
-                Great Brands Were Losing Revenue to Slow Sites &amp; Weak Content
-              </h3>
-              <p className="mt-3 text-xs sm:text-sm text-white/75 leading-relaxed">
-                We repeatedly saw ambitious founders spending lakhs on paid ads
-                while sending traffic to bloated, 6-second websites with zero
-                Technical SEO—or posting unedited videos that viewers scrolled
-                past in two seconds. Without speed, retention, and search
-                visibility working together, marketing budgets burn fast.
-              </p>
-            </motion.article>
+            <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+              <strong className="text-[#0F172A] font-semibold">
+                Yash Digital
+              </strong>{" "}
+              replaces that chaos with a single synchronized ecosystem. Our{" "}
+              <strong className="text-[#0F172A] font-semibold">
+                video editors and graphic designers
+              </strong>{" "}
+              capture attention across Reels, YouTube, and Meta ads; our{" "}
+              <strong className="text-[#0F172A] font-semibold">
+                Next.js &amp; MERN engineers
+              </strong>{" "}
+              build lightning-fast platforms that convert; and our{" "}
+              <strong className="text-[#0F172A] font-semibold">
+                100% Technical SEO
+              </strong>{" "}
+              architecture compounds organic leads every single month.
+            </p>
 
-            <motion.article
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: 0.08 }}
-              className="rounded-[1.75rem] border border-white/10 bg-gradient-to-b from-[#140a0b] to-[#0b0506] p-7 sm:p-9"
-            >
-              <span className="text-xs font-mono text-[#FF4D15] tracking-widest uppercase">
-                02 / Our Solution
-              </span>
-              <h3 className="mt-3 text-xl sm:text-2xl font-semibold text-white">
-                One Synchronized Ecosystem for Attention, Authority &amp; Conversion
-              </h3>
-              <p className="mt-3 text-xs sm:text-sm text-white/75 leading-relaxed">
-                At Yash Digital, our video editors and graphic designers capture
-                attention across Instagram, YouTube, and paid ads. Our software
-                engineers build blazing-fast Next.js &amp; MongoDB platforms
-                that convert that traffic. And our Technical SEO specialists
-                lock in long-term #1 Google rankings so your leads compound
-                every single month.
-              </p>
-            </motion.article>
+            {/* 4 Key Proof Checkpoints */}
+            <ul className="mt-6 pt-5 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {[
+                "High-Retention 4K Video Editing & Reels",
+                "Zero Generic Templates — 100% Custom UI/UX",
+                "99/100 Core Web Vitals & Technical SEO",
+                "Direct Founder Access & Weekly ROI Reports",
+              ].map((point) => (
+                <li
+                  key={point}
+                  className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-slate-800"
+                >
+                  <span className="w-5 h-5 rounded-full bg-[#EF2326] text-white flex items-center justify-center shrink-0">
+                    <FiCheck className="text-[11px] stroke-[3]" />
+                  </span>
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
 
-            <motion.article
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: 0.14 }}
-              className="rounded-[1.75rem] border border-[#FF4D15]/30 bg-gradient-to-br from-[#1a0a0c] to-[#0b0506] p-7 sm:p-9"
-            >
-              <span className="text-xs font-mono text-[#FF4D15] tracking-widest uppercase">
-                03 / Our Mission
-              </span>
-              <h3 className="mt-3 text-xl sm:text-2xl font-semibold text-white">
-                Making Enterprise-Grade Digital Execution Accessible
-              </h3>
-              <p className="mt-3 text-xs sm:text-sm text-white/75 leading-relaxed">
-                Whether you are an early-stage startup, a personal brand
-                creator, or a multi-city enterprise, our mission is simple:
-                deliver agency craftsmanship that looks like a ₹5 Lakh+ flagship
-                experience and performs like a dedicated in-house growth team.
-              </p>
-              <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-white/85">
-                <li className="flex items-center gap-2">
-                  <FiCheck className="text-[#FF4D15] shrink-0" /> Zero Generic Templates
-                </li>
-                <li className="flex items-center gap-2">
-                  <FiCheck className="text-[#FF4D15] shrink-0" /> Mobile-First Luxury UI/UX
-                </li>
-                <li className="flex items-center gap-2">
-                  <FiCheck className="text-[#FF4D15] shrink-0" /> 100% On-Page &amp; Tech SEO
-                </li>
-                <li className="flex items-center gap-2">
-                  <FiCheck className="text-[#FF4D15] shrink-0" /> Measurable Revenue KPIs
-                </li>
-              </ul>
-            </motion.article>
-          </div>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#EF2326] hover:bg-[#DC2626] text-white text-xs sm:text-sm font-semibold transition-all shadow-[0_8px_22px_rgba(239,35,38,0.28)] group"
+              >
+                <span>Start a Project With Us</span>
+                <FiArrowRight className="text-base group-hover:translate-x-1 transition-transform" />
+              </Link>
+              <Link
+                href="/services"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#0F172A] hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition-all"
+              >
+                <span>Explore All Services</span>
+                <FiArrowUpRight className="text-base" />
+              </Link>
+            </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* 4. CORE PILLARS (WHAT SETS US APART) */}
+      {/* =========================================================
+          4. OUR MISSION, OUR VISION & CORE VALUES
+      ========================================================= */}
       <section
-        aria-labelledby="pillars-heading"
-        className="py-20 sm:py-28 px-5 sm:px-8 lg:px-12 border-b border-white/10"
+        aria-labelledby="mission-vision-heading"
+        className="py-12 sm:py-16 px-4 sm:px-6 lg:px-10 bg-[#F8FAFC] border-b border-slate-200/80"
       >
         <div className="max-w-[1440px] mx-auto">
-          <div className="max-w-2xl mb-14">
-            <div className="inline-flex items-center gap-2.5 mb-4">
-              <span className="w-2 h-2 rounded-full bg-[#FF4D15]" />
-              <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#FF4D15] font-semibold">
-                Our Standards
+          <div className="text-center max-w-3xl mx-auto mb-9">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FEF2F2] border border-[#FECACA] mb-3">
+              <span className="w-2 h-2 rounded-full bg-[#EF2326]" />
+              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#B91C1C]">
+                Purpose &amp; Direction
               </span>
             </div>
+
             <h2
-              id="pillars-heading"
-              className="text-3xl sm:text-5xl font-normal tracking-tight leading-[1.06] text-white"
+              id="mission-vision-heading"
+              className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-[1.1] text-[#0F172A]"
             >
-              What Sets Yash Digital{" "}
-              <span className="text-white/50">Apart.</span>
+              Our Mission, Vision &amp;{" "}
+              <span className="text-[#EF2326]">Core Standards</span>
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {corePillars.map((pillar, idx) => {
+          {/* Side-by-Side Executive Mission & Vision Cards */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
+            {/* OUR MISSION (Crisp White + Red Accent) */}
+            <motion.article
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45 }}
+              className="rounded-3xl bg-white border border-slate-200/90 hover:border-[#EF2326]/45 p-6 sm:p-8 shadow-[0_8px_28px_rgba(15,23,42,0.04)] transition-all"
+            >
+              <div className="flex items-center justify-between gap-3 mb-5">
+                <span className="w-12 h-12 rounded-2xl bg-[#FEF2F2] border border-[#FECACA] text-[#EF2326] flex items-center justify-center">
+                  <FiTarget className="text-xl" />
+                </span>
+                <span className="px-3 py-1 rounded-full bg-[#FEF2F2] text-[#EF2326] text-[10px] font-bold uppercase tracking-[0.16em]">
+                  Our Mission
+                </span>
+              </div>
+
+              <h3 className="text-xl sm:text-2xl font-extrabold text-[#0F172A]">
+                Turn Attention Into Predictable, Compounding Revenue
+              </h3>
+              <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Our mission is to empower ambitious founders, creators, and
+                enterprises with agency-grade video editing, unmistakable brand
+                design, blazing-fast Next.js software, and 100% Technical SEO—so
+                every rupee invested translates into measurable traffic,
+                authority, and qualified client bookings.
+              </p>
+
+              <div className="mt-5 pt-4 border-t border-slate-100 flex flex-wrap gap-2">
+                {["Retention-Engineered Content", "99/100 Speed", "ROI Accountability"].map(
+                  (tag) => (
+                    <span
+                      key={tag}
+                      className="px-3 py-1 rounded-full bg-slate-100 text-[11px] font-semibold text-slate-700"
+                    >
+                      {tag}
+                    </span>
+                  )
+                )}
+              </div>
+            </motion.article>
+
+            {/* OUR VISION (Deep Slate High-Contrast Card) */}
+            <motion.article
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, delay: 0.08 }}
+              className="relative rounded-3xl bg-[#0F172A] text-white border border-slate-800 p-6 sm:p-8 shadow-[0_14px_40px_rgba(15,23,42,0.18)] overflow-hidden"
+            >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-20 -right-20 w-56 h-56 rounded-full bg-[#EF2326]/20 blur-3xl"
+              />
+              <div className="relative z-10">
+                <div className="flex items-center justify-between gap-3 mb-5">
+                  <span className="w-12 h-12 rounded-2xl bg-[#EF2326] text-white flex items-center justify-center shadow-[0_8px_20px_rgba(239,35,38,0.4)]">
+                    <FiEye className="text-xl" />
+                  </span>
+                  <span className="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[#FCA5A5] text-[10px] font-bold uppercase tracking-[0.16em]">
+                    Our Vision
+                  </span>
+                </div>
+
+                <h3 className="text-xl sm:text-2xl font-extrabold text-white">
+                  Become India&apos;s Most Trusted Full-Stack Digital Growth
+                  Partner
+                </h3>
+                <p className="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  We envision a digital landscape where growing businesses never
+                  settle for bloated websites or forgettable social feeds. By
+                  uniting world-class creative storytelling with modern
+                  full-stack engineering and AI-ready search optimization, we
+                  aim to set the benchmark for transparent, high-craft digital
+                  execution globally.
+                </p>
+
+                <div className="mt-5 pt-4 border-t border-white/10 flex flex-wrap gap-2">
+                  {["AI & Search Dominance", "Global Craftsmanship", "Long-Term Partnerships"].map(
+                    (tag) => (
+                      <span
+                        key={tag}
+                        className="px-3 py-1 rounded-full bg-white/10 text-[11px] font-semibold text-slate-200"
+                      >
+                        {tag}
+                      </span>
+                    )
+                  )}
+                </div>
+              </div>
+            </motion.article>
+          </div>
+
+          {/* 4 Core Values Strip Below Mission & Vision */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {coreValues.map((pillar, idx) => {
               const Icon = pillar.icon;
               return (
                 <motion.article
                   key={pillar.number}
-                  initial={{ opacity: 0, y: 24 }}
+                  initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.5, delay: idx * 0.08 }}
-                  className="group rounded-[1.75rem] border border-white/10 hover:border-[#FF4D15]/50 bg-gradient-to-b from-[#140a0b] to-[#0b0506] p-7 sm:p-9 transition-all duration-300"
+                  transition={{ duration: 0.4, delay: idx * 0.05 }}
+                  className="group rounded-2xl bg-white border border-slate-200/90 hover:border-[#EF2326]/45 p-5 shadow-[0_4px_18px_rgba(15,23,42,0.03)] hover:shadow-[0_14px_30px_rgba(15,23,42,0.08)] transition-all duration-300"
                 >
-                  <div className="flex items-center justify-between mb-6">
-                    <span className="w-12 h-12 rounded-2xl bg-white/[0.04] border border-white/10 group-hover:bg-[#FF4D15] group-hover:border-[#FF4D15] text-[#FF4D15] group-hover:text-white flex items-center justify-center transition-all duration-300">
-                      <Icon className="text-xl" />
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200 group-hover:bg-[#EF2326] group-hover:border-[#EF2326] text-[#EF2326] group-hover:text-white flex items-center justify-center transition-colors duration-300">
+                      <Icon className="text-lg" />
                     </span>
-                    <span className="text-xs font-mono text-white/40">
+                    <span className="text-xs font-mono font-bold text-slate-300 group-hover:text-[#EF2326] transition-colors">
                       {pillar.number}
                     </span>
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-semibold text-white">
+                  <h3 className="text-base font-bold text-[#0F172A]">
                     {pillar.title}
                   </h3>
-                  <p className="mt-3 text-xs sm:text-sm text-white/70 leading-relaxed">
+                  <p className="mt-2 text-xs text-slate-600 leading-relaxed">
                     {pillar.description}
                   </p>
                 </motion.article>
@@ -413,118 +586,219 @@ export default function AboutClient() {
         </div>
       </section>
 
-      {/* 5. 4-STEP EXECUTION PROCESS */}
+      {/* =========================================================
+          5. OUR GROWTH TEAM (Exact Reference 4-Column Portrait Grid)
+      ========================================================= */}
       <section
-        aria-labelledby="process-heading"
-        className="py-20 sm:py-28 px-5 sm:px-8 lg:px-12 border-b border-white/10"
+        aria-labelledby="growth-team-heading"
+        className="py-12 sm:py-16 px-4 sm:px-6 lg:px-10 bg-white border-b border-slate-200/80"
       >
         <div className="max-w-[1440px] mx-auto">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
-            <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2.5 mb-4">
-                <span className="w-2 h-2 rounded-full bg-[#FF4D15]" />
-                <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#FF4D15] font-semibold">
-                  How We Operate
-                </span>
-              </div>
-              <h2
-                id="process-heading"
-                className="text-3xl sm:text-5xl font-normal tracking-tight leading-[1.06] text-white"
-              >
-                A Proven 4-Step{" "}
-                <span className="text-white/50">Growth Framework.</span>
-              </h2>
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FEF2F2] border border-[#FECACA] mb-3">
+              <span className="w-2 h-2 rounded-full bg-[#EF2326]" />
+              <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#B91C1C]">
+                The Growth Squad
+              </span>
             </div>
 
-            <p className="text-xs sm:text-sm text-white/65 max-w-sm lg:text-right leading-relaxed">
-              Structured sprints, clear milestones, and zero guesswork from
-              initial audit to compounding revenue.
+            <h2
+              id="growth-team-heading"
+              className="text-2xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight leading-[1.1] text-[#0F172A]"
+            >
+              Our <span className="text-[#EF2326]">Growth Team</span>
+            </h2>
+
+            <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              The dedicated video editors, graphic designers, Next.js engineers,
+              and SEO strategists executing your digital dominance every single
+              day.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {processSteps.map((item, idx) => (
-              <motion.div
-                key={item.step}
-                initial={{ opacity: 0, y: 24 }}
+            {teamMembers.map((member, idx) => (
+              <motion.article
+                key={member.name}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.5, delay: idx * 0.08 }}
-                className="rounded-[1.75rem] border border-white/10 bg-[#110708] p-6 sm:p-7 flex flex-col justify-between"
+                transition={{ duration: 0.4, delay: idx * 0.06 }}
+                className="group rounded-2xl bg-white border border-slate-200/90 hover:border-[#EF2326]/45 overflow-hidden shadow-[0_6px_22px_rgba(15,23,42,0.05)] hover:shadow-[0_18px_38px_rgba(15,23,42,0.1)] hover:-translate-y-1 transition-all duration-300"
               >
-                <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <span className="text-3xl font-black font-mono text-white/20">
-                      {item.step}
-                    </span>
-                    <span className="px-2.5 py-1 rounded-full bg-[#FF4D15]/15 text-[#FF4D15] text-[10px] font-mono font-bold tracking-wider">
-                      {item.phase}
-                    </span>
-                  </div>
-                  <h3 className="text-lg font-semibold text-white">
-                    {item.title}
+                <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-slate-900">
+                  <Image
+                    src={member.image}
+                    alt={`${member.name} — ${member.role} at Yash Digital Agency`}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/40 to-transparent"
+                  />
+                </div>
+
+                <div className="p-5 bg-white">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#EF2326]">
+                    {member.role}
+                  </p>
+                  <h3 className="mt-1 text-base sm:text-lg font-extrabold text-[#0F172A]">
+                    {member.name}
                   </h3>
-                  <p className="mt-3 text-xs sm:text-sm text-white/70 leading-relaxed">
-                    {item.description}
+                  <p className="mt-1 text-xs text-slate-500">
+                    {member.specialty}
                   </p>
                 </div>
-              </motion.div>
+              </motion.article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 6. TECH & CREATIVE STACK + FINAL CTA */}
-      <section className="py-20 sm:py-24 px-5 sm:px-8 lg:px-12">
+      {/* =========================================================
+          6. 4-STEP GROWTH FRAMEWORK + TECH & CREATIVE STACK
+      ========================================================= */}
+      <section
+        aria-labelledby="process-heading"
+        className="py-12 sm:py-16 px-4 sm:px-6 lg:px-10 bg-[#F8FAFC] border-b border-slate-200/80"
+      >
         <div className="max-w-[1440px] mx-auto">
-          {/* Tech & Creative Tools Strip */}
-          <div className="mb-16 text-center">
-            <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-white/50 mb-6">
-              Our Modern Tech &amp; Creative Stack
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FEF2F2] border border-[#FECACA] mb-3">
+                <span className="w-2 h-2 rounded-full bg-[#EF2326]" />
+                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#B91C1C]">
+                  How We Operate
+                </span>
+              </div>
+              <h2
+                id="process-heading"
+                className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-[1.1] text-[#0F172A]"
+              >
+                A Proven 4-Step{" "}
+                <span className="text-[#EF2326]">Growth Framework</span>
+              </h2>
+            </div>
+
+            <p className="text-xs sm:text-sm text-slate-600 max-w-md lg:text-right leading-relaxed">
+              Structured weekly sprints, clear milestones, and zero guesswork
+              from initial audit to compounding organic &amp; paid revenue.
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-3">
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {processSteps.map((item, idx) => (
+              <motion.div
+                key={item.step}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.4, delay: idx * 0.05 }}
+                className="rounded-2xl bg-white border border-slate-200/90 hover:border-[#EF2326]/40 p-5 sm:p-6 shadow-[0_4px_16px_rgba(15,23,42,0.03)] transition-colors"
+              >
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-3xl font-black font-mono text-slate-200">
+                    {item.step}
+                  </span>
+                  <span className="px-2.5 py-1 rounded-full bg-[#FEF2F2] border border-[#FECACA] text-[#EF2326] text-[10px] font-bold tracking-wider">
+                    {item.phase}
+                  </span>
+                </div>
+                <h3 className="text-base font-bold text-[#0F172A]">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-xs text-slate-600 leading-relaxed">
+                  {item.description}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Modern Tech & Creative Stack Strip */}
+          <div className="mt-8 rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+            <div className="flex items-center gap-2.5 shrink-0">
+              <span className="w-8 h-8 rounded-lg bg-[#FEF2F2] text-[#EF2326] flex items-center justify-center">
+                <FiPenTool className="text-sm" />
+              </span>
+              <span className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#0F172A]">
+                Our Modern Stack
+              </span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
               {stackItems.map((tool) => (
                 <span
                   key={tool}
-                  className="px-4 py-2 rounded-full bg-white/[0.04] border border-white/10 text-xs sm:text-sm text-white/85"
+                  className="px-3.5 py-1.5 rounded-full bg-[#F8FAFC] border border-slate-200 text-xs font-semibold text-slate-700"
                 >
                   {tool}
                 </span>
               ))}
             </div>
           </div>
+        </div>
+      </section>
 
-          {/* Closing Conversion Card */}
+      {/* =========================================================
+          7. HIGH-CONTRAST EXECUTIVE CLOSING CTA
+      ========================================================= */}
+      <section className="py-12 sm:py-14 px-4 sm:px-6 lg:px-10 bg-[#F8FAFC]">
+        <div className="max-w-[1440px] mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="rounded-[2rem] border border-white/15 bg-gradient-to-r from-[#1a0a0c] via-[#120708] to-[#1a0a0c] p-8 sm:p-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8"
+            transition={{ duration: 0.5 }}
+            className="relative rounded-[2rem] bg-[#0F172A] text-white p-7 sm:p-11 lg:p-12 overflow-hidden shadow-[0_20px_55px_rgba(15,23,42,0.2)] border border-slate-800 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8"
           >
-            <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.2em] text-[#FF4D15] font-semibold">
-                <FiTrendingUp /> Let&apos;s Scale Together
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#EF2326]/25 blur-3xl"
+            />
+
+            <div className="relative z-10 max-w-2xl">
+              <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#FCA5A5]">
+                <FiTrendingUp className="text-[#EF2326]" /> Let&apos;s Scale
+                Together
               </span>
-              <h2 className="mt-3 text-2xl sm:text-4xl font-normal tracking-tight text-white leading-tight">
-                Ready to Partner With a Team That Treats Your Growth Like Their Own?
+              <h2 className="mt-2.5 text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+                Ready to Partner With a Team That Treats Your Growth Like Their
+                Own?
               </h2>
+              <p className="mt-2.5 text-xs sm:text-sm text-slate-300">
+                Book a free 15-minute growth audit covering your video retention,
+                website speed, and Technical SEO roadmap.
+              </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <div className="relative z-10 flex flex-wrap items-center gap-3 shrink-0">
               <Link
-                href="/get-quote"
-                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#FF4D15] hover:bg-[#ff5e2b] text-white text-xs sm:text-sm font-semibold transition-all duration-200 shadow-[0_8px_24px_rgba(255,77,21,0.35)] group"
+                href="/contact"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#EF2326] hover:bg-[#DC2626] text-white text-xs sm:text-sm font-semibold transition-all shadow-[0_8px_24px_rgba(239,35,38,0.38)] group"
               >
                 <span>Start Your Project</span>
                 <FiArrowUpRight className="text-base group-hover:rotate-45 transition-transform" />
               </Link>
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/[0.05] hover:bg-white hover:text-black border border-white/15 text-white text-xs sm:text-sm font-semibold transition-all duration-200"
+
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/10 hover:bg-[#25D366] border border-white/15 hover:border-[#25D366] text-white text-xs sm:text-sm font-semibold transition-all"
               >
-                <span>Book a Call</span>
-              </Link>
+                <FiMessageCircle className="text-base" />
+                <span>WhatsApp Direct</span>
+              </a>
+
+              <a
+                href="tel:+918874984672"
+                className="inline-flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-colors"
+              >
+                <FiPhone className="text-[#EF2326]" />
+                <span>+91 88749 84672</span>
+              </a>
             </div>
           </motion.div>
         </div>

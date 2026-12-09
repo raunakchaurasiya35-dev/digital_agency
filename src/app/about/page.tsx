@@ -2,16 +2,16 @@ import type { Metadata } from "next";
 import AboutClient from "@/components/about/AboutClient";
 
 export const metadata: Metadata = {
-  title: "About Us | Full-Service Video, Software & SEO Agency",
+  title: "About Us | Yash Digital Agency",
   description:
-    "Discover Yash Digital Agency — a full-stack creative and engineering team specializing in high-retention video editing, luxury graphic design, Next.js software development, and 100% Technical SEO.",
+    "Meet Yash Tripathi and the Yash Digital Agency team — specialists in high-retention video editing, graphic designing, custom Next.js & MERN software development, and 100% Technical SEO.",
   alternates: {
     canonical: "/about",
   },
   openGraph: {
-    title: "About Yash Digital | We Build Digital Growth Engines",
+    title: "About Yash Digital Agency — Mission, Vision & Growth Team",
     description:
-      "Learn how Yash Digital combines video editing, graphic designing, Next.js software engineering, and Technical SEO to scale modern brands.",
+      "Full-stack creative, video production, software development, and Technical SEO agency built for measurable brand growth.",
     type: "website",
   },
 };
@@ -24,18 +24,21 @@ export default function AboutPage() {
     "@type": "AboutPage",
     name: "About Yash Digital Agency",
     url: `${siteUrl}/about`,
-    description:
-      "Full-service digital marketing agency specializing in video editing, graphic designing, custom software development, social media management, and Technical SEO.",
     mainEntity: {
       "@type": "Organization",
       name: "Yash Digital Agency",
       url: siteUrl,
-      telephone: "+91-98765-43210",
-      sameAs: [
-        "https://instagram.com",
-        "https://youtube.com",
-        "https://linkedin.com",
-      ],
+      founder: {
+        "@type": "Person",
+        name: "Yash Tripathi",
+      },
+      telephone: ["+91-8874984672", "+91-6394144248"],
+      email: ["yashtripathi638@gmail.com", "vanshtripathi014@gmail.com"],
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Hari Om Apartment, Ranipur, Railway Colony",
+        addressCountry: "IN",
+      },
     },
   };
 

@@ -6,236 +6,314 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   FiArrowUpRight,
+  FiArrowRight,
   FiVideo,
   FiPenTool,
   FiCode,
+  FiSearch,
   FiTrendingUp,
   FiShare2,
   FiCheck,
-  FiStar,
-  FiPlus,
-  FiMinus,
   FiClock,
   FiLayers,
   FiShield,
+  FiStar,
+  FiPlus,
+  FiMinus,
+  FiMessageCircle,
+  FiPhone,
+  FiZap,
+  FiTarget,
+  FiAward,
 } from "react-icons/fi";
 
-const heroMetrics = [
-  { value: "100+", label: "Projects Delivered" },
-  { value: "10M+", label: "Organic & Paid Views" },
-  { value: "99/100", label: "Core Web Vitals" },
-  { value: "3.8x", label: "Average Client ROAS" },
+type CategoryId = "all" | "creative" | "engineering" | "growth";
+
+interface ServiceItem {
+  id: string;
+  number: string;
+  tag: string;
+  title: string;
+  tagline: string;
+  description: string;
+  deliverables: string[];
+  tools: string[];
+  metric: string;
+  turnaround: string;
+  bestFor: string;
+  image: string;
+  alt: string;
+  icon: React.ElementType;
+}
+
+interface ServiceCategory {
+  id: Exclude<CategoryId, "all">;
+  code: string;
+  name: string;
+  subtitle: string;
+  badgeColor: string;
+  services: ServiceItem[];
+}
+
+const serviceCategories: ServiceCategory[] = [
+  {
+    id: "creative",
+    code: "CATEGORY 01",
+    name: "Creative & Video Production",
+    subtitle:
+      "Attention-engineered video editing, motion graphics, and luxury visual identities designed to stop the scroll and boost CTR.",
+    badgeColor: "bg-rose-50 text-[#EF2326] border-rose-200",
+    services: [
+      {
+        id: "video-editing",
+        number: "01",
+        tag: "PRIMARY SPECIALTY · POST-PRODUCTION",
+        title: "High-Retention Video Editing & Reels",
+        tagline:
+          "Scroll-stopping pacing built for 70%+ watch time and direct conversions.",
+        description:
+          "Attention is won or lost in the first 3 seconds. Our editors combine cinematic pacing, custom After Effects motion graphics, crisp SFX sound design, and visual pattern interrupts to turn raw footage into viral Instagram Reels, YouTube documentaries, and high-ROAS video ads.",
+        deliverables: [
+          "Instagram Reels, YouTube Shorts & 4K Vertical Edits",
+          "Long-Form YouTube & Documentary Storytelling",
+          "Custom Motion Graphics & Kinetic Typography",
+          "Studio-Grade Sound Design & Color Grading",
+          "Direct-Response Meta & YouTube Performance Ads",
+          "Multiple 3-Second Hook Variations for A/B Testing",
+        ],
+        tools: ["Premiere Pro", "After Effects", "DaVinci Resolve", "Sound FX"],
+        metric: "72% Avg. Retention",
+        turnaround: "24–48 Hours (Short-Form)",
+        bestFor: "Creators, D2C Brands & Coaches",
+        image: "/card.png",
+        alt: "High-retention 4K video editing, Reels, and motion graphics by Yash Digital Agency",
+        icon: FiVideo,
+      },
+      {
+        id: "graphic-designing",
+        number: "02",
+        tag: "BRANDING & AD CREATIVES",
+        title: "Luxury Graphic Designing & Visual Identity",
+        tagline:
+          "Executive visual systems that elevate brand trust and lower ad costs.",
+        description:
+          "Generic templates kill authority. We craft custom brand identities, high-CTR YouTube thumbnails, carousel decks, and conversion-tested static ad creatives that position your business in the premium tier and make every click cheaper.",
+        deliverables: [
+          "Complete Brand Identity, Logos & Typography Rules",
+          "High-CTR YouTube Thumbnails & Social Carousels",
+          "Static Meta & Google Performance Ad Creatives",
+          "Clean UI/UX Design Systems & Web Wireframes",
+          "Executive Pitch Decks & Company Profiles",
+          "Packaging & Print-Ready Marketing Collateral",
+        ],
+        tools: ["Figma", "Photoshop", "Illustrator", "Brand Systems"],
+        metric: "3.4x Higher Ad CTR",
+        turnaround: "24–72 Hours",
+        bestFor: "Startups, E-Commerce & B2B Brands",
+        image: "/banner.png",
+        alt: "Luxury graphic designing, logos, and high-CTR ad creatives by Yash Digital Agency",
+        icon: FiPenTool,
+      },
+    ],
+  },
+  {
+    id: "engineering",
+    code: "CATEGORY 02",
+    name: "Engineering & Web Systems",
+    subtitle:
+      "Custom, zero-bloat Next.js websites, MERN stack applications, and admin dashboards built for 99/100 Core Web Vitals.",
+    badgeColor: "bg-sky-50 text-sky-700 border-sky-200",
+    services: [
+      {
+        id: "software-development",
+        number: "03",
+        tag: "FULL-STACK WEB & SAAS",
+        title: "Custom Software & Next.js Web Development",
+        tagline:
+          "Lightning-fast, SEO-native platforms engineered for speed and lead conversion.",
+        description:
+          "Slow, template-heavy websites quietly leak revenue every day. We build custom Next.js, React, TypeScript, and MongoDB applications with Server-Side Rendering, mobile-first UI/UX, and rock-solid backend architecture that ranks faster and converts better.",
+        deliverables: [
+          "SEO-Native Next.js & React Business Websites",
+          "Full-Stack MERN Applications & SaaS Platforms",
+          "High-Converting E-Commerce Storefronts",
+          "Custom Admin Panels, CRMs & Lead Dashboards",
+          "REST APIs, Payment Gateways & Webhook Systems",
+          "95+ Lighthouse Performance & Zero Layout Shift",
+        ],
+        tools: ["Next.js", "React", "TypeScript", "MongoDB", "Node.js", "Tailwind"],
+        metric: "99/100 Speed Score",
+        turnaround: "2–4 Weeks",
+        bestFor: "Growing Businesses, SaaS & Enterprises",
+        image: "/card.png",
+        alt: "Custom Next.js, React, and MongoDB software development by Yash Digital Agency",
+        icon: FiCode,
+      },
+    ],
+  },
+  {
+    id: "growth",
+    code: "CATEGORY 03",
+    name: "Search, Paid Ads & Social Growth",
+    subtitle:
+      "Compounding organic search visibility, ROI-backed paid ad funnels, and end-to-end social media execution.",
+    badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    services: [
+      {
+        id: "digital-marketing",
+        number: "04",
+        tag: "SEARCH & AI VISIBILITY",
+        title: "100% Technical SEO & AI Search (AEO)",
+        tagline:
+          "Dominate Google Page 1 and next-gen AI search answers with clean architecture.",
+        description:
+          "We engineer sustainable inbound pipelines. From deep technical SEO audits and JSON-LD structured data to programmatic multi-city landing pages and local map pack dominance, we make sure high-intent buyers find you before your competitors.",
+        deliverables: [
+          "100% On-Page & Technical SEO Audits & Execution",
+          "Programmatic & Multi-City Local SEO Architecture",
+          "Rich JSON-LD Schema, XML Sitemaps & Crawl Fixes",
+          "AI Overview & Answer Engine Optimization (AEO)",
+          "Google Business Profile (GMB) Local 3-Pack Boost",
+          "Monthly Keyword Ranking & Conversion Reports",
+        ],
+        tools: ["Search Console", "GA4", "JSON-LD", "Programmatic SEO"],
+        metric: "280% Organic Growth",
+        turnaround: "Live in 7 Days",
+        bestFor: "Local Businesses, Service Brands & B2B",
+        image: "/banner.png",
+        alt: "100% Technical SEO, Local SEO, and AI Search Optimization by Yash Digital Agency",
+        icon: FiSearch,
+      },
+      {
+        id: "paid-advertising",
+        number: "05",
+        tag: "PERFORMANCE MARKETING",
+        title: "Google & Meta Performance Ads (PPC)",
+        tagline:
+          "Hyper-targeted acquisition funnels focused on lowest CPL and strict ROAS.",
+        description:
+          "Stop burning ad budgets on unqualified clicks. We pair scroll-stopping video and static creatives with tightly segmented Meta Advantage+ and Google high-intent Search campaigns—tracked end-to-end so every rupee is accountable.",
+        deliverables: [
+          "High-Intent Google Search & Display Campaigns",
+          "Meta (Instagram & Facebook) Lead & Sales Funnels",
+          "Pixel, Conversions API (CAPI) & Event Tracking",
+          "Landing Page Conversion Rate Optimization (CRO)",
+          "Weekly Creative Testing & Bid Scaling",
+          "Live Transparent Cost-Per-Lead Dashboards",
+        ],
+        tools: ["Google Ads", "Meta Ads", "Conversions API", "CRO"],
+        metric: "4.6x Avg. Paid ROAS",
+        turnaround: "Launch in 5–7 Days",
+        bestFor: "D2C Stores, Clinics, Real Estate & Agencies",
+        image: "/card.png",
+        alt: "Google Ads and Meta PPC performance marketing by Yash Digital Agency",
+        icon: FiTrendingUp,
+      },
+      {
+        id: "social-media-management",
+        number: "06",
+        tag: "ORGANIC DISTRIBUTION",
+        title: "End-to-End Social Media Management",
+        tagline:
+          "Turn passive followers into booked discovery calls on autopilot.",
+        description:
+          "Founders don't have 15 hours a week to research trends, write hooks, and post consistently. We run your complete content engine—from niche positioning and viral hook scripting to daily multi-platform publishing and inbound DM funnels.",
+        deliverables: [
+          "Monthly Content Strategy & Viral Hook Scripting",
+          "Full Instagram, YouTube & LinkedIn Management",
+          "Consistent Multi-Platform Scheduling & Publishing",
+          "Profile Optimization & Bio-to-Lead Funnel Setup",
+          "Active Community Engagement & Trend Execution",
+          "Monthly Reach, Retention & Inbound Lead Reports",
+        ],
+        tools: ["Instagram", "YouTube", "LinkedIn", "Content Systems"],
+        metric: "+45K Organic Scale",
+        turnaround: "Monthly Retainer",
+        bestFor: "Founders, Personal Brands & Companies",
+        image: "/banner.png",
+        alt: "End-to-end social media management and growth systems by Yash Digital Agency",
+        icon: FiShare2,
+      },
+    ],
+  },
 ];
 
-const detailedServices = [
+const categoryTabs: { id: CategoryId; label: string; count: number }[] = [
+  { id: "all", label: "All Categories", count: 6 },
+  { id: "creative", label: "Creative & Video", count: 2 },
+  { id: "engineering", label: "Engineering & Web", count: 1 },
+  { id: "growth", label: "SEO, Ads & Social", count: 3 },
+];
+
+const workflowSteps = [
   {
-    id: "video-editing",
-    number: "01",
-    tag: "POST-PRODUCTION & MOTION",
-    title: "High-Retention Video Editing & Reels",
-    tagline: "Scroll-stopping edits engineered for maximum watch time and conversions.",
-    description:
-      "Attention is the most expensive currency online. Our editors combine cinematic pacing, custom motion graphics, sound design, and 3-second visual hooks to turn raw footage into viral Instagram Reels, YouTube documentaries, and high-ROAS performance video ads.",
-    deliverables: [
-      "Instagram Reels, YouTube Shorts & TikTok Edits",
-      "Long-Form YouTube & Documentary Editing",
-      "Custom Motion Graphics & Kinetic Typography",
-      "Professional Sound Design & Color Grading",
-      "Direct-Response Meta & YouTube Video Ads",
-      "Multiple Hook Variations for A/B Testing",
-    ],
-    metric: "72% Avg. Retention",
-    turnaround: "24–48 Hours (Short-Form)",
-    bestFor: "Creators, D2C Brands & Coaches",
-    image: "/card.png",
-    icon: FiVideo,
+    step: "01",
+    phase: "AUDIT",
+    title: "Discovery & Bottleneck Audit",
+    desc: "We review your current content retention, website speed, SEO gaps, and lead funnel to pinpoint the fastest ROI wins.",
   },
   {
-    id: "graphic-designing",
-    number: "02",
-    tag: "BRANDING & VISUAL IDENTITY",
-    title: "Luxury Graphic Designing & Ad Creatives",
-    tagline: "Premium visual systems that make your brand look undeniably expensive.",
-    description:
-      "Generic Canva templates kill brand trust. We craft custom visual identities, high-CTR YouTube thumbnails, carousel systems, and conversion-focused ad creatives that stop the scroll, elevate your perceived value, and lower your ad cost-per-click.",
-    deliverables: [
-      "Complete Brand Identity, Logos & Guidelines",
-      "High-CTR YouTube Thumbnails & Social Carousels",
-      "Meta & Google Static Performance Ad Creatives",
-      "UI/UX Design Systems & Website Wireframes",
-      "Investor Pitch Decks & Company Profiles",
-      "Packaging & Print-Ready Marketing Collateral",
-    ],
-    metric: "3.4x Higher Ad CTR",
-    turnaround: "24–72 Hours",
-    bestFor: "Startups, E-Commerce & Agencies",
-    image: "/banner.png",
-    icon: FiPenTool,
+    step: "02",
+    phase: "BLUEPRINT",
+    title: "Strategy, Scripts & Wireframes",
+    desc: "We lock in your creative direction, viral hook bank, UI/UX layout, and keyword architecture before production begins.",
   },
   {
-    id: "software-development",
-    number: "03",
-    tag: "FULL-STACK ENGINEERING",
-    title: "Custom Software & Next.js Web Development",
-    tagline: "Blazing-fast websites and web apps built for 99/100 Core Web Vitals.",
-    description:
-      "Slow, bloated websites leak revenue every single day. We engineer custom Next.js, React, TypeScript, and MongoDB applications with Server-Side Rendering, clean mobile-first UI/UX, and rock-solid backend architecture designed to rank #1 and convert traffic.",
-    deliverables: [
-      "SEO-Native Next.js & React Business Websites",
-      "Full-Stack MERN & Custom SaaS Applications",
-      "E-Commerce Storefronts & Checkout Flows",
-      "Custom Admin Panels, CRMs & Analytics Dashboards",
-      "REST APIs, Payment Gateways & Webhook Integrations",
-      "Zero Layout Shift & 95+ Lighthouse Performance",
-    ],
-    metric: "99/100 Speed Score",
-    turnaround: "2–4 Weeks",
-    bestFor: "Growing Businesses, SaaS & Enterprises",
-    image: "/card.png",
-    icon: FiCode,
+    step: "03",
+    phase: "EXECUTION",
+    title: "Parallel Creative & Code Sprint",
+    desc: "Editors, designers, and Next.js developers execute together in weekly sprints—shipping crisp deliverables on schedule.",
   },
   {
-    id: "digital-marketing",
-    number: "04",
-    tag: "SEARCH & PERFORMANCE GROWTH",
-    title: "Digital Marketing & 100% Technical SEO",
-    tagline: "Predictable inbound leads through search dominance and ROI ad funnels.",
-    description:
-      "We don't chase vanity impressions. We build programmatic SEO architectures, rich JSON-LD structured data, local SEO dominance, and tightly targeted Google & Meta ad campaigns that put your brand in front of ready-to-buy customers daily.",
-    deliverables: [
-      "100% On-Page & Technical SEO Audits & Fixes",
-      "Programmatic & Multi-City Local SEO Pages",
-      "JSON-LD Schema, XML Sitemaps & Crawl Optimization",
-      "Meta (Instagram/Facebook) & Google Search Ads",
-      "Landing Page Conversion Rate Optimization (CRO)",
-      "Transparent Weekly ROI & Lead Tracking Reports",
-    ],
-    metric: "280% Organic Growth",
-    turnaround: "Live in 7 Days",
-    bestFor: "Service Businesses, Local Brands & B2B",
-    image: "/banner.png",
-    icon: FiTrendingUp,
-  },
-  {
-    id: "social-media-management",
-    number: "05",
-    tag: "ORGANIC DISTRIBUTION",
-    title: "End-to-End Social Media Management",
-    tagline: "Turn passive followers into booked discovery calls on autopilot.",
-    description:
-      "Consistency wins on social media, but founders don't have time to script, edit, and post daily. We take over your entire content engine—from niche research and viral hook scripting to daily publishing, community management, and inbound DM funnels.",
-    deliverables: [
-      "Monthly Content Strategy & Viral Hook Scripting",
-      "Complete Instagram, YouTube & LinkedIn Management",
-      "Consistent Multi-Platform Scheduling & Publishing",
-      "Profile Optimization & Bio-to-Lead Funnel Setup",
-      "Active Community Engagement & Trend Hijacking",
-      "Monthly Growth, Reach & Conversion Analytics",
-    ],
-    metric: "+45K Targeted Followers",
-    turnaround: "Monthly Retainer",
-    bestFor: "Founders, Personal Brands & B2B Companies",
-    image: "/card.png",
-    icon: FiShare2,
+    step: "04",
+    phase: "SCALE",
+    title: "Launch, Track & Compound",
+    desc: "We measure watch time, search rankings, and lead quality weekly, doubling down on winning creatives and pages.",
   },
 ];
 
 const engagementModels = [
   {
-    name: "Single Project Sprint",
-    badge: "FIXED SCOPE",
+    name: "Fixed-Scope Project Sprint",
+    badge: "ONE-TIME BUILD",
     description:
-      "Ideal for businesses needing a high-converting Next.js website, complete brand identity, or a one-time Technical SEO overhaul.",
+      "Ideal when you need a high-converting Next.js website, complete brand identity, or a 100% Technical SEO overhaul.",
     features: [
-      "Clear milestones & fixed timeline",
-      "100% On-Page & Technical SEO included",
-      "Full source code & asset ownership",
-      "30 days post-launch technical support",
+      "Clear milestones & fixed delivery timeline",
+      "100% On-Page & Technical SEO baked in",
+      "Full source code & brand asset ownership",
+      "30 days post-launch priority support",
     ],
-    cta: "Get Project Quote",
+    cta: "Request Project Scope",
     highlighted: false,
   },
   {
     name: "Monthly Growth Retainer",
     badge: "MOST POPULAR",
     description:
-      "Our flagship package combining high-retention video editing, graphic design, social media management, and ongoing SEO/ads.",
+      "Our flagship partnership uniting high-retention video editing, graphic creatives, social media management, and ongoing SEO/ads.",
     features: [
       "Dedicated creative + engineering squad",
-      "Weekly video edits, creatives & SEO updates",
-      "Direct WhatsApp & Slack communication",
-      "Weekly ROI & performance reporting",
+      "Weekly Reels, creatives & SEO iterations",
+      "Direct founder WhatsApp communication",
+      "Transparent weekly ROI & lead reporting",
     ],
-    cta: "Start Growth Retainer",
+    cta: "Start Monthly Retainer",
     highlighted: true,
   },
   {
     name: "Custom Enterprise Scale",
-    badge: "TAILORED",
+    badge: "TAILORED SQUAD",
     description:
       "Built for funded startups and multi-city enterprises requiring custom SaaS platforms, programmatic SEO, and high-volume ad production.",
     features: [
-      "Custom full-stack software architecture",
+      "Custom MERN & Next.js software architecture",
       "High-volume A/B tested video & static ads",
-      "Priority turnaround & SLA guarantee",
-      "Dedicated growth strategist & NDA",
+      "Priority turnaround & NDA protection",
+      "Dedicated growth strategist & reporting",
     ],
     cta: "Book Strategy Call",
     highlighted: false,
-  },
-];
-
-const processSteps = [
-  {
-    step: "01",
-    title: "Audit & Strategy",
-    desc: "We audit your website speed, SEO gaps, and content retention to map out the highest-ROI opportunities.",
-  },
-  {
-    step: "02",
-    title: "Design & Scripting",
-    desc: "We craft wireframes, visual systems, and viral hook scripts aligned with your exact brand positioning.",
-  },
-  {
-    step: "03",
-    title: "Production & Code",
-    desc: "Our editors, designers, and Next.js engineers execute in parallel—shipping fast without cutting corners.",
-  },
-  {
-    step: "04",
-    title: "Launch & Scale",
-    desc: "We deploy, track real conversion data, and continuously optimize rankings, watch time, and ad ROAS.",
-  },
-];
-
-const workShowcase = [
-  {
-    hashtag: "#VIDEOEDITING",
-    title: "4.2M+ Views Reels Engine",
-    client: "Aura D2C Brand",
-    image: "/card.png",
-    category: "Video Editing",
-  },
-  {
-    hashtag: "#GRAPHICDESIGN",
-    title: "Luxury Identity & Ad Kit",
-    client: "Apex Fintech",
-    image: "/banner.png",
-    category: "Graphic Designing",
-  },
-  {
-    hashtag: "#SOFTWAREDEV",
-    title: "99/100 Next.js Platform",
-    client: "Velox Tech",
-    image: "/card.png",
-    category: "Software",
-  },
-  {
-    hashtag: "#SOCIALMEDIA",
-    title: "90-Day Organic Scale",
-    client: "Prime Media House",
-    image: "/banner.png",
-    category: "Social Media",
   },
 ];
 
@@ -243,14 +321,16 @@ const testimonials = [
   {
     name: "Rohan Kapoor",
     role: "Founder, Aura D2C",
+    service: "Video Editing & Reels",
     result: "4.2M+ Views",
     quote:
-      "Inke video editing aur hooks ne hamare Instagram Reels ka retention double kar diya. Har deliverable crisp aur on-time hota hai.",
+      "Inke video editors aur hook scripts ne hamare Instagram Reels ka retention double kar diya. Har deliverable crisp aur on-time hota hai.",
     initials: "RK",
   },
   {
     name: "Ananya Mehta",
     role: "Marketing Head, Velox Tech",
+    service: "Next.js & Technical SEO",
     result: "280% SEO Growth",
     quote:
       "Next.js rebuild aur 100% Technical SEO ke baad hamari organic leads 3 mahine mein triple ho gayi. Zero bloat, pure performance.",
@@ -259,6 +339,7 @@ const testimonials = [
   {
     name: "Siddharth Tiwari",
     role: "Director, Apex Fintech",
+    service: "Graphic Design & Ads",
     result: "3.4x Ad CTR",
     quote:
       "Graphic design aur Meta ad creatives itne premium hain ki hamara cost-per-lead 40% drop ho gaya. Best agency investment.",
@@ -269,417 +350,419 @@ const testimonials = [
 const serviceFaqs = [
   {
     q: "Can I combine Video Editing, Website Development, and SEO in one package?",
-    a: "Yes. Most of our clients choose a combined Monthly Growth Retainer where we handle their Next.js website, Technical SEO, video editing, and social media under one unified strategy.",
+    a: "Yes. Most clients choose a unified Monthly Growth Retainer combining high-retention video editing, graphic creatives, Next.js maintenance, and 100% Technical SEO under one dedicated team.",
   },
   {
-    q: "How quickly can you start after we confirm a project?",
-    a: "Onboarding takes less than 24 hours. Video editing and graphic design deliverables start within 48 hours, while custom software and SEO sprints kick off immediately after our discovery call.",
+    q: "How fast do you deliver video editing and graphic design assets?",
+    a: "Short-form Reels, Shorts, and static ad creatives are delivered within 24 to 48 hours. Long-form YouTube documentaries and full brand identities take 3 to 5 business days.",
   },
   {
-    q: "Will my website be 100% mobile-friendly and SEO-ready?",
-    a: "Every website we build is mobile-first, achieves 95+ Core Web Vitals, and ships with semantic HTML, dynamic metadata, JSON-LD structured schema, and automated XML sitemaps.",
+    q: "Are all websites built by Yash Digital mobile-friendly and 100% SEO-ready?",
+    a: "Every website ships mobile-first on Next.js with 95+ Core Web Vitals, clean semantic HTML, dynamic metadata, JSON-LD schema, and automated XML sitemaps.",
   },
   {
-    q: "Do you provide revisions if we want tweaks in videos or designs?",
-    a: "Yes, every deliverable includes 2 to 3 structured revision rounds so the final output matches your exact brand standards.",
+    q: "How many revision rounds are included per deliverable?",
+    a: "We include 2 to 3 structured revision rounds per deliverable so every video cut, graphic, and page section matches your exact brand standard.",
   },
   {
-    q: "Do I own 100% of the code, designs, and ad accounts?",
-    a: "100%. You retain complete ownership of your GitHub repository, domain, database, brand files, and ad accounts with zero lock-in.",
+    q: "Do I retain 100% ownership of the code, designs, and ad accounts?",
+    a: "Yes. You keep complete ownership of your GitHub repositories, domains, MongoDB databases, brand source files, and ad accounts with zero lock-in.",
   },
   {
-    q: "How do we track progress and ROI?",
-    a: "You get direct WhatsApp/Slack access to your project lead along with weekly performance reports tracking views, rankings, traffic, and qualified leads.",
+    q: "How quickly can we get started?",
+    a: "Onboarding takes less than 24 hours. Message us on WhatsApp or submit the contact form, and Yash Tripathi will connect for a free 15-minute audit call.",
   },
 ];
 
 export default function ServicesPageClient() {
-  const [activeWork, setActiveWork] = useState<string>("All");
+  const [activeCategory, setActiveCategory] = useState<CategoryId>("all");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  const filteredWorks =
-    activeWork === "All"
-      ? workShowcase
-      : workShowcase.filter((item) => item.category === activeWork);
+  const visibleCategories =
+    activeCategory === "all"
+      ? serviceCategories
+      : serviceCategories.filter((cat) => cat.id === activeCategory);
+
+  const buildWhatsappLink = (serviceName: string) =>
+    "https://wa.me/918874984672?text=" +
+    encodeURIComponent(
+      `Hi Yash Digital! I'm interested in your ${serviceName} service. Please share details.`
+    );
 
   return (
-    <div className="bg-[#080304] text-white overflow-x-clip">
+    <div className="bg-[#F8FAFC] text-[#0F172A] overflow-x-clip">
       {/* =========================================================
-          1. REDESIGNED FULL-WIDTH EDITORIAL HERO
+          1. CINEMATIC DARK PAGE BANNER (Matches About Page System)
       ========================================================= */}
       <section
         aria-labelledby="services-hero-heading"
-        className="relative pt-28 sm:pt-36 pb-16 sm:pb-24 px-5 sm:px-8 lg:px-12 overflow-hidden border-b border-white/10"
+        className="relative pt-28 sm:pt-32 pb-20 sm:pb-24 px-4 sm:px-6 lg:px-10 bg-[#0B0607] text-white overflow-hidden"
       >
-        {/* Architectural Grid + Ambient Fiery Spotlight */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#ffffff06_1px,transparent_1px),linear-gradient(to_bottom,#ffffff06_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_75%_60%_at_50%_20%,#000_65%,transparent_100%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_80%_at_50%_40%,rgba(239,35,38,0.28)_0%,rgba(127,29,29,0.22)_42%,#0B0607_82%)]"
         />
-        <div
+        <svg
           aria-hidden="true"
-          className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 h-[440px] w-[820px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,77,21,0.24)_0%,transparent_70%)] blur-3xl"
-        />
+          viewBox="0 0 1440 320"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-0 w-full h-full opacity-45"
+        >
+          <path
+            fill="none"
+            stroke="#EF2326"
+            strokeWidth="2.5"
+            strokeOpacity="0.65"
+            d="M-40,260 C220,40 460,300 760,140 C1040,-10 1240,260 1480,70"
+          />
+          <path
+            fill="none"
+            stroke="#F97316"
+            strokeWidth="1.6"
+            strokeOpacity="0.5"
+            d="M-40,180 C280,320 520,20 820,190 C1100,340 1280,80 1480,210"
+          />
+          <path
+            fill="none"
+            stroke="#DC2626"
+            strokeWidth="3.5"
+            strokeOpacity="0.35"
+            d="M-40,90 C260,250 560,270 860,90 C1120,-40 1300,220 1480,140"
+          />
+        </svg>
 
-        <div className="relative z-10 max-w-[1440px] mx-auto">
-          <div className="max-w-4xl mx-auto text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/15 mb-6"
+        <div className="relative z-10 max-w-4xl mx-auto text-center">
+          <motion.h1
+            id="services-hero-heading"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45 }}
+            className="text-3xl sm:text-5xl lg:text-[3.6rem] font-extrabold tracking-tight leading-[1.1] text-white"
+          >
+            Our Full-Stack{" "}
+            <span className="text-[#EF2326]">Digital Services</span>
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.08 }}
+            className="mt-3.5 text-xs sm:text-sm lg:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed"
+          >
+            From high-retention 4K video editing and luxury graphic design to
+            99/100 Next.js software and 100% Technical SEO — explore every
+            capability organized by category.
+          </motion.p>
+
+          {/* Centered Dark Pill Breadcrumb */}
+          <motion.nav
+            aria-label="Breadcrumb"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.14 }}
+            className="mt-6 inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-xs font-semibold"
+          >
+            <Link
+              href="/"
+              className="text-white/90 hover:text-white transition-colors"
             >
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF4D15] opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#FF4D15]" />
-              </span>
-              <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-white/90">
-                Full-Stack Creative &amp; Growth Services
-              </span>
-            </motion.div>
-
-            <motion.h1
-              id="services-hero-heading"
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.08 }}
-              className="text-4xl sm:text-6xl lg:text-[4.75rem] font-normal tracking-tight leading-[1.03] text-white"
-            >
-              Services Engineered to{" "}
-              <span className="bg-gradient-to-r from-white via-orange-300 to-[#FF4D15] bg-clip-text text-transparent font-medium">
-                Capture Attention &amp; Scale Revenue.
-              </span>
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.16 }}
-              className="mt-6 text-sm sm:text-base lg:text-lg text-white/75 max-w-2xl mx-auto leading-relaxed"
-            >
-              Everything your brand needs under one roof — high-retention video
-              editing, luxury graphic design, custom Next.js software, 100%
-              Technical SEO, and organic social media growth.
-            </motion.p>
-
-            {/* Primary CTAs */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.24 }}
-              className="mt-8 flex flex-wrap items-center justify-center gap-3.5"
-            >
-              <Link
-                href="/get-quote"
-                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#FF4D15] hover:bg-[#ff5e2b] text-white text-xs sm:text-sm font-semibold transition-all duration-200 shadow-[0_8px_28px_rgba(255,77,21,0.4)] group"
-              >
-                <span>Start Your Project</span>
-                <FiArrowUpRight className="text-base group-hover:rotate-45 transition-transform" />
-              </Link>
-              <Link
-                href="#all-services"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/[0.04] hover:bg-white hover:text-black border border-white/15 text-white text-xs sm:text-sm font-semibold transition-all duration-200"
-              >
-                <span>Explore All 5 Services</span>
-              </Link>
-            </motion.div>
-
-            {/* Smooth Jump-Navigation Pills */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.32 }}
-              className="mt-10 flex flex-wrap items-center justify-center gap-2"
-            >
-              {detailedServices.map((s) => (
-                <a
-                  key={s.id}
-                  href={`#${s.id}`}
-                  className="px-4 py-2 rounded-full bg-white/[0.03] hover:bg-[#FF4D15]/15 border border-white/10 hover:border-[#FF4D15]/50 text-[11px] sm:text-xs font-medium text-white/75 hover:text-white transition-all"
-                >
-                  <span className="font-mono text-[#FF4D15] mr-1.5">
-                    {s.number}
-                  </span>
-                  {s.title.split(" ").slice(0, 2).join(" ")}
-                </a>
-              ))}
-            </motion.div>
-          </div>
-
-          {/* Bottom Hero Metrics Strip */}
-          <div className="mt-16 pt-10 border-t border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-6">
-            {heroMetrics.map((m) => (
-              <div key={m.label} className="text-center lg:text-left">
-                <p className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-                  {m.value}
-                </p>
-                <p className="mt-1 text-[11px] font-mono uppercase tracking-[0.16em] text-white/50">
-                  {m.label}
-                </p>
-              </div>
-            ))}
-          </div>
+              Home
+            </Link>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#EF2326]" />
+            <span className="text-[#FCA5A5]">Services</span>
+          </motion.nav>
         </div>
       </section>
 
       {/* =========================================================
-          2. DEEP-DIVE SCROLLABLE SERVICE SHOWCASE (ALL 5 SERVICES)
+          2. OVERLAPPING CATEGORY FILTER & QUICK-JUMP CONTROL BAR
       ========================================================= */}
       <section
-        id="all-services"
-        aria-labelledby="deep-dive-heading"
-        className="py-20 sm:py-28 px-5 sm:px-8 lg:px-12 border-b border-white/10"
+        aria-label="Filter Services by Category"
+        className="relative z-20 -mt-9 px-4 sm:px-6 lg:px-10 pb-6"
       >
-        <div className="max-w-[1440px] mx-auto">
-          <div className="max-w-2xl mb-16">
-            <div className="inline-flex items-center gap-2.5 mb-4">
-              <span className="w-2 h-2 rounded-full bg-[#FF4D15]" />
-              <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#FF4D15] font-semibold">
-                Deep-Dive Capabilities
-              </span>
-            </div>
-            <h2
-              id="deep-dive-heading"
-              className="text-3xl sm:text-5xl font-normal tracking-tight leading-[1.06] text-white"
-            >
-              Built for Brands That Refuse{" "}
-              <span className="text-white/50">Average Results.</span>
-            </h2>
-          </div>
-
-          <div className="space-y-8 sm:space-y-10">
-            {detailedServices.map((service, idx) => {
-              const Icon = service.icon;
-              const isReversed = idx % 2 === 1;
-
+        <div className="max-w-[1440px] mx-auto rounded-2xl bg-white border border-slate-200/90 p-3.5 sm:p-4 shadow-[0_14px_38px_rgba(15,23,42,0.08)] flex flex-col lg:flex-row items-center justify-between gap-4">
+          {/* Interactive Category Filter Tabs */}
+          <div
+            role="tablist"
+            aria-label="Service Categories"
+            className="flex flex-wrap items-center justify-center lg:justify-start gap-2"
+          >
+            {categoryTabs.map((tab) => {
+              const isActive = activeCategory === tab.id;
               return (
-                <motion.article
-                  key={service.id}
-                  id={service.id}
-                  initial={{ opacity: 0, y: 28 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.55 }}
-                  className="scroll-mt-24 rounded-[2rem] border border-white/10 hover:border-[#FF4D15]/45 bg-gradient-to-b from-[#140a0b] to-[#0b0506] p-6 sm:p-10 lg:p-12 transition-colors duration-300 shadow-[0_16px_50px_rgba(0,0,0,0.5)]"
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveCategory(tab.id)}
+                  className={`inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer ${
+                    isActive
+                      ? "bg-[#EF2326] text-white shadow-[0_6px_18px_rgba(239,35,38,0.28)]"
+                      : "bg-slate-100 text-slate-700 hover:bg-slate-200/80 hover:text-[#0F172A]"
+                  }`}
                 >
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                    {/* Content Side */}
-                    <div
-                      className={`lg:col-span-7 ${
-                        isReversed ? "lg:order-2" : "lg:order-1"
-                      }`}
-                    >
-                      <div className="flex flex-wrap items-center gap-3 mb-5">
-                        <span className="w-11 h-11 rounded-2xl bg-[#FF4D15]/15 border border-[#FF4D15]/30 text-[#FF4D15] flex items-center justify-center">
-                          <Icon className="text-xl" />
-                        </span>
-                        <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#FF4D15] font-semibold">
-                          {service.number} / {service.tag}
-                        </span>
-                      </div>
-
-                      <h3 className="text-2xl sm:text-4xl font-semibold tracking-tight text-white">
-                        {service.title}
-                      </h3>
-
-                      <p className="mt-2 text-sm sm:text-base font-medium text-white/90">
-                        {service.tagline}
-                      </p>
-
-                      <p className="mt-4 text-xs sm:text-sm text-white/70 leading-relaxed">
-                        {service.description}
-                      </p>
-
-                      {/* 6 Deliverables Grid */}
-                      <ul className="mt-6 pt-6 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        {service.deliverables.map((item) => (
-                          <li
-                            key={item}
-                            className="flex items-start gap-2.5 text-xs sm:text-[13px] text-white/85"
-                          >
-                            <span className="w-4 h-4 rounded-full bg-[#FF4D15]/20 text-[#FF4D15] flex items-center justify-center shrink-0 mt-0.5">
-                              <FiCheck className="text-[10px]" />
-                            </span>
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-
-                      {/* Action Row */}
-                      <div className="mt-8 flex flex-wrap items-center gap-4">
-                        <Link
-                          href="/get-quote"
-                          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#FF4D15] hover:bg-[#ff5e2b] text-white text-xs sm:text-sm font-semibold transition-all shadow-[0_6px_20px_rgba(255,77,21,0.35)] group"
-                        >
-                          <span>Get a Quote for {service.title.split(" ")[0]}</span>
-                          <FiArrowUpRight className="text-base group-hover:rotate-45 transition-transform" />
-                        </Link>
-                        <span className="inline-flex items-center gap-1.5 text-xs text-white/55">
-                          <FiClock className="text-[#FF4D15]" />
-                          {service.turnaround}
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Visual & Metadata Spotlight Side */}
-                    <div
-                      className={`lg:col-span-5 ${
-                        isReversed ? "lg:order-1" : "lg:order-2"
-                      }`}
-                    >
-                      <div className="relative rounded-[1.5rem] overflow-hidden border border-white/15 bg-black">
-                        <div className="relative h-64 sm:h-72 w-full">
-                          <Image
-                            src={service.image}
-                            alt={`${service.title} by Yash Digital Agency`}
-                            fill
-                            sizes="(max-width: 1024px) 100vw, 40vw"
-                            className="object-cover object-center"
-                          />
-                          <div
-                            aria-hidden="true"
-                            className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent"
-                          />
-                          <span className="absolute top-4 right-4 px-3 py-1 rounded-full bg-[#FF4D15] text-white text-[11px] font-bold shadow-lg">
-                            {service.metric}
-                          </span>
-                        </div>
-
-                        <div className="p-5 bg-[#100607] border-t border-white/10 flex items-center justify-between gap-4">
-                          <div>
-                            <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-white/45">
-                              Ideal For
-                            </p>
-                            <p className="text-xs sm:text-sm font-semibold text-white mt-0.5">
-                              {service.bestFor}
-                            </p>
-                          </div>
-                          <span className="w-9 h-9 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center text-[#FF4D15] shrink-0">
-                            <FiLayers className="text-base" />
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </motion.article>
+                  <span>{tab.label}</span>
+                  <span
+                    className={`text-[10px] px-1.5 py-0.5 rounded-full ${
+                      isActive
+                        ? "bg-white/20 text-white"
+                        : "bg-white text-slate-500"
+                    }`}
+                  >
+                    {tab.count}
+                  </span>
+                </button>
               );
             })}
           </div>
+
+          {/* Right Quick Proof Strip */}
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-semibold text-slate-600">
+            <span className="inline-flex items-center gap-1.5">
+              <FiZap className="text-[#EF2326]" /> 24–48h Creative Delivery
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <FiTarget className="text-sky-600" /> 100% On-Page SEO
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <FiShield className="text-emerald-600" /> Full Code Ownership
+            </span>
+          </div>
         </div>
       </section>
 
       {/* =========================================================
-          3. ENGAGEMENT MODELS (HOW YOU CAN HIRE US)
+          3. CATEGORY-WISE DETAILED SERVICES SHOWCASE
       ========================================================= */}
       <section
-        aria-labelledby="packages-heading"
-        className="py-20 sm:py-28 px-5 sm:px-8 lg:px-12 border-b border-white/10 bg-[#0d0506]"
+        id="all-services"
+        aria-label="Detailed Services by Category"
+        className="py-6 sm:py-10 px-4 sm:px-6 lg:px-10"
       >
-        <div className="max-w-[1440px] mx-auto">
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#FF4D15] font-semibold">
-              Flexible Partnerships
-            </span>
-            <h2
-              id="packages-heading"
-              className="mt-3 text-3xl sm:text-5xl font-normal tracking-tight text-white"
-            >
-              Engagement Models Built{" "}
-              <span className="text-white/50">Around Your Goals.</span>
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {engagementModels.map((plan) => (
-              <div
-                key={plan.name}
-                className={`rounded-[1.75rem] p-7 sm:p-8 flex flex-col justify-between border transition-all ${
-                  plan.highlighted
-                    ? "border-[#FF4D15] bg-gradient-to-b from-[#1e0c0d] to-[#0f0607] shadow-[0_16px_50px_rgba(255,77,21,0.18)]"
-                    : "border-white/10 bg-[#140a0b]"
-                }`}
-              >
+        <div className="max-w-[1440px] mx-auto space-y-12 sm:space-y-14">
+          {visibleCategories.map((category) => (
+            <div key={category.id} className="space-y-6">
+              {/* Category Banner Header */}
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b-2 border-slate-200/90">
                 <div>
                   <span
-                    className={`inline-block px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-widest ${
-                      plan.highlighted
-                        ? "bg-[#FF4D15] text-white"
-                        : "bg-white/[0.06] text-white/75"
-                    }`}
+                    className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[10px] font-extrabold uppercase tracking-[0.16em] ${category.badgeColor}`}
                   >
-                    {plan.badge}
+                    <span className="w-1.5 h-1.5 rounded-full bg-current" />
+                    {category.code}
                   </span>
-
-                  <h3 className="mt-5 text-2xl font-semibold text-white">
-                    {plan.name}
-                  </h3>
-                  <p className="mt-3 text-xs sm:text-sm text-white/70 leading-relaxed">
-                    {plan.description}
-                  </p>
-
-                  <ul className="mt-6 pt-6 border-t border-white/10 space-y-3">
-                    {plan.features.map((feat) => (
-                      <li
-                        key={feat}
-                        className="flex items-center gap-2.5 text-xs sm:text-sm text-white/85"
-                      >
-                        <FiCheck className="text-[#FF4D15] shrink-0" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <h2 className="mt-2.5 text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A]">
+                    {category.name}
+                  </h2>
                 </div>
 
-                <Link
-                  href="/get-quote"
-                  className={`mt-8 w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full text-xs sm:text-sm font-semibold transition-all ${
-                    plan.highlighted
-                      ? "bg-[#FF4D15] hover:bg-[#ff5e2b] text-white shadow-[0_8px_24px_rgba(255,77,21,0.35)]"
-                      : "bg-white/[0.06] hover:bg-white hover:text-black text-white border border-white/15"
-                  }`}
-                >
-                  <span>{plan.cta}</span>
-                  <FiArrowUpRight />
-                </Link>
+                <p className="text-xs sm:text-sm text-slate-600 max-w-xl md:text-right leading-relaxed">
+                  {category.subtitle}
+                </p>
               </div>
-            ))}
-          </div>
+
+              {/* Service Deep-Dive Cards Inside This Category */}
+              <div className="space-y-6">
+                {category.services.map((service, idx) => {
+                  const Icon = service.icon;
+                  const isReversed = idx % 2 === 1;
+
+                  return (
+                    <motion.article
+                      key={service.id}
+                      id={service.id}
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.12 }}
+                      transition={{ duration: 0.45 }}
+                      className="scroll-mt-28 rounded-3xl bg-white border border-slate-200/90 hover:border-[#EF2326]/45 p-5 sm:p-8 lg:p-9 shadow-[0_8px_30px_rgba(15,23,42,0.04)] hover:shadow-[0_18px_45px_rgba(15,23,42,0.09)] transition-all duration-300"
+                    >
+                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+                        {/* Content Column */}
+                        <div
+                          className={`lg:col-span-7 ${
+                            isReversed ? "lg:order-2" : "lg:order-1"
+                          }`}
+                        >
+                          <div className="flex flex-wrap items-center gap-3 mb-4">
+                            <span className="w-11 h-11 rounded-2xl bg-[#FEF2F2] border border-[#FECACA] text-[#EF2326] flex items-center justify-center shrink-0">
+                              <Icon className="text-xl" />
+                            </span>
+                            <span className="text-[11px] font-mono font-bold uppercase tracking-[0.16em] text-[#EF2326]">
+                              {service.number} / {service.tag}
+                            </span>
+                          </div>
+
+                          <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A]">
+                            {service.title}
+                          </h3>
+
+                          <p className="mt-1.5 text-sm sm:text-base font-semibold text-slate-800">
+                            {service.tagline}
+                          </p>
+
+                          <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            {service.description}
+                          </p>
+
+                          {/* 6 Deliverables Grid */}
+                          <ul className="mt-5 rounded-2xl bg-[#F8FAFC] border border-slate-100 p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5">
+                            {service.deliverables.map((item) => (
+                              <li
+                                key={item}
+                                className="flex items-start gap-2 text-xs sm:text-[13px] font-medium text-slate-700"
+                              >
+                                <span className="w-4 h-4 rounded-full bg-[#EF2326] text-white flex items-center justify-center shrink-0 mt-0.5">
+                                  <FiCheck className="text-[10px] stroke-[3]" />
+                                </span>
+                                <span className="leading-snug">{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+
+                          {/* Tools & Tech Stack Pills */}
+                          <div className="mt-4 flex flex-wrap items-center gap-2">
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1">
+                              Stack:
+                            </span>
+                            {service.tools.map((tool) => (
+                              <span
+                                key={tool}
+                                className="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200/70 text-[11px] font-semibold text-slate-700"
+                              >
+                                {tool}
+                              </span>
+                            ))}
+                          </div>
+
+                          {/* Action Buttons + Turnaround */}
+                          <div className="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center gap-3">
+                            <Link
+                              href="/contact"
+                              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#EF2326] hover:bg-[#DC2626] text-white text-xs sm:text-sm font-semibold transition-all shadow-[0_8px_20px_rgba(239,35,38,0.28)] group"
+                            >
+                              <span>Book {service.title.split(" ")[0]} Service</span>
+                              <FiArrowRight className="text-sm group-hover:translate-x-0.5 transition-transform" />
+                            </Link>
+
+                            <a
+                              href={buildWhatsappLink(service.title)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-emerald-50 hover:bg-[#25D366] text-emerald-700 hover:text-white border border-emerald-200 hover:border-[#25D366] text-xs sm:text-sm font-semibold transition-all"
+                            >
+                              <FiMessageCircle className="text-sm" />
+                              <span>WhatsApp Inquiry</span>
+                            </a>
+
+                            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 ml-auto">
+                              <FiClock className="text-[#EF2326]" />
+                              {service.turnaround}
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Visual Spotlight Column */}
+                        <div
+                          className={`lg:col-span-5 ${
+                            isReversed ? "lg:order-1" : "lg:order-2"
+                          }`}
+                        >
+                          <div className="rounded-2xl overflow-hidden border border-slate-200 bg-slate-950 shadow-[0_12px_34px_rgba(15,23,42,0.1)]">
+                            <div className="relative h-60 sm:h-72 w-full">
+                              <Image
+                                src={service.image}
+                                alt={service.alt}
+                                fill
+                                sizes="(max-width: 1024px) 100vw, 40vw"
+                                className="object-cover object-center"
+                              />
+                              <div
+                                aria-hidden="true"
+                                className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/85 via-[#0F172A]/20 to-transparent"
+                              />
+                              <span className="absolute top-4 right-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#EF2326] text-white text-[11px] font-bold shadow-md">
+                                <FiAward className="text-xs" />
+                                {service.metric}
+                              </span>
+                            </div>
+
+                            <div className="p-4 sm:p-5 bg-[#0F172A] text-white flex items-center justify-between gap-4">
+                              <div>
+                                <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-slate-400">
+                                  Ideal For
+                                </p>
+                                <p className="text-xs sm:text-sm font-bold text-white mt-0.5">
+                                  {service.bestFor}
+                                </p>
+                              </div>
+                              <span className="w-9 h-9 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center text-[#EF2326] shrink-0">
+                                <FiLayers className="text-base" />
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </motion.article>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
       {/* =========================================================
-          4. 4-STEP EXECUTION WORKFLOW
+          4. 4-STEP DELIVERY WORKFLOW (CRISP WHITE BAND)
       ========================================================= */}
       <section
         aria-labelledby="workflow-heading"
-        className="py-20 sm:py-24 px-5 sm:px-8 lg:px-12 border-b border-white/10"
+        className="py-12 sm:py-16 px-4 sm:px-6 lg:px-10 bg-white border-y border-slate-200/80 mt-6"
       >
         <div className="max-w-[1440px] mx-auto">
-          <div className="mb-12">
-            <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#FF4D15] font-semibold">
-              How We Deliver
-            </span>
-            <h2
-              id="workflow-heading"
-              className="mt-2 text-3xl sm:text-4xl font-normal tracking-tight text-white"
-            >
-              From Audit to Scale in 4 Clear Steps.
-            </h2>
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FEF2F2] border border-[#FECACA] mb-3">
+                <span className="w-2 h-2 rounded-full bg-[#EF2326]" />
+                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#B91C1C]">
+                  Execution Process
+                </span>
+              </div>
+              <h2
+                id="workflow-heading"
+                className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A]"
+              >
+                From Audit to Scale in{" "}
+                <span className="text-[#EF2326]">4 Structured Steps</span>
+              </h2>
+            </div>
+
+            <p className="text-xs sm:text-sm text-slate-600 max-w-md lg:text-right leading-relaxed">
+              Clear milestones, direct communication, and zero bottlenecks from
+              day one to compounding results.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {processSteps.map((item) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {workflowSteps.map((item) => (
               <div
                 key={item.step}
-                className="rounded-3xl border border-white/10 bg-[#120708] p-6"
+                className="rounded-2xl bg-[#F8FAFC] border border-slate-200/90 hover:border-[#EF2326]/40 p-5 sm:p-6 transition-colors"
               >
-                <span className="text-3xl font-black font-mono text-white/20">
-                  {item.step}
-                </span>
-                <h3 className="mt-4 text-lg font-semibold text-white">
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-3xl font-black font-mono text-slate-300">
+                    {item.step}
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#FEF2F2] border border-[#FECACA] text-[#EF2326] text-[10px] font-bold tracking-wider">
+                    {item.phase}
+                  </span>
+                </div>
+                <h3 className="text-base font-bold text-[#0F172A]">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-xs sm:text-sm text-white/70 leading-relaxed">
+                <p className="mt-2 text-xs text-slate-600 leading-relaxed">
                   {item.desc}
                 </p>
               </div>
@@ -689,131 +772,168 @@ export default function ServicesPageClient() {
       </section>
 
       {/* =========================================================
-          5. INTERACTIVE #HASHTAG WORKS SHOWCASE
+          5. FLEXIBLE ENGAGEMENT MODELS (NO PRICING CLUTTER)
       ========================================================= */}
       <section
-        id="works"
-        aria-labelledby="works-showcase-heading"
-        className="py-20 sm:py-28 px-5 sm:px-8 lg:px-12 border-b border-white/10"
+        aria-labelledby="engagement-heading"
+        className="py-12 sm:py-16 px-4 sm:px-6 lg:px-10 bg-[#F8FAFC] border-b border-slate-200/80"
       >
         <div className="max-w-[1440px] mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-            <div>
-              <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#FF4D15] font-semibold">
-                Selected Portfolio
+          <div className="text-center max-w-2xl mx-auto mb-9">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FEF2F2] border border-[#FECACA] mb-3">
+              <span className="w-2 h-2 rounded-full bg-[#EF2326]" />
+              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#B91C1C]">
+                How You Can Partner With Us
               </span>
-              <h2
-                id="works-showcase-heading"
-                className="mt-2 text-3xl sm:text-5xl font-normal tracking-tight text-white"
-              >
-                Recent Client Works
-              </h2>
             </div>
-
-            <div className="flex flex-wrap gap-2">
-              {["All", "Video Editing", "Graphic Designing", "Software", "Social Media"].map(
-                (tab) => (
-                  <button
-                    key={tab}
-                    type="button"
-                    onClick={() => setActiveWork(tab)}
-                    className={`px-4 py-2 rounded-full text-xs font-semibold border transition-all ${
-                      activeWork === tab
-                        ? "bg-[#FF4D15] text-white border-[#FF4D15]"
-                        : "bg-white/[0.03] text-white/75 border-white/10 hover:border-white/30"
-                    }`}
-                  >
-                    {tab}
-                  </button>
-                )
-              )}
-            </div>
+            <h2
+              id="engagement-heading"
+              className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A]"
+            >
+              Engagement Models Built{" "}
+              <span className="text-[#EF2326]">Around Your Goals</span>
+            </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {filteredWorks.map((work) => (
-              <article
-                key={work.hashtag}
-                className="group rounded-3xl border border-white/10 hover:border-[#FF4D15]/50 bg-[#120708] overflow-hidden flex flex-col justify-between transition-colors"
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            {engagementModels.map((plan) => (
+              <div
+                key={plan.name}
+                className={`rounded-3xl p-6 sm:p-8 flex flex-col justify-between border transition-all ${
+                  plan.highlighted
+                    ? "bg-[#0F172A] text-white border-slate-800 shadow-[0_20px_50px_rgba(15,23,42,0.2)]"
+                    : "bg-white text-[#0F172A] border-slate-200/90 shadow-[0_6px_24px_rgba(15,23,42,0.04)]"
+                }`}
               >
-                <div className="relative h-56 w-full overflow-hidden bg-black">
-                  <Image
-                    src={work.image}
-                    alt={`${work.title} — ${work.category} by Yash Digital`}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <div className="p-5">
-                  <span className="inline-block px-2.5 py-1 rounded-md bg-white/[0.06] text-[10px] font-mono font-bold tracking-wider text-[#FF4D15]">
-                    {work.hashtag}
+                <div>
+                  <span
+                    className={`inline-block px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-[0.14em] ${
+                      plan.highlighted
+                        ? "bg-[#EF2326] text-white"
+                        : "bg-slate-100 text-slate-700"
+                    }`}
+                  >
+                    {plan.badge}
                   </span>
-                  <h3 className="mt-3 text-base font-semibold text-white group-hover:text-[#FF4D15] transition-colors">
-                    {work.title}
+
+                  <h3 className="mt-4 text-xl sm:text-2xl font-extrabold">
+                    {plan.name}
                   </h3>
-                  <p className="mt-1 text-xs text-white/55">{work.client}</p>
+                  <p
+                    className={`mt-2.5 text-xs sm:text-sm leading-relaxed ${
+                      plan.highlighted ? "text-slate-300" : "text-slate-600"
+                    }`}
+                  >
+                    {plan.description}
+                  </p>
+
+                  <ul
+                    className={`mt-5 pt-5 border-t space-y-2.5 ${
+                      plan.highlighted ? "border-white/10" : "border-slate-100"
+                    }`}
+                  >
+                    {plan.features.map((feat) => (
+                      <li
+                        key={feat}
+                        className={`flex items-center gap-2.5 text-xs sm:text-sm font-medium ${
+                          plan.highlighted ? "text-slate-200" : "text-slate-700"
+                        }`}
+                      >
+                        <FiCheck className="text-[#EF2326] shrink-0" />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              </article>
+
+                <Link
+                  href="/contact"
+                  className={`mt-7 w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full text-xs sm:text-sm font-bold transition-all ${
+                    plan.highlighted
+                      ? "bg-[#EF2326] hover:bg-[#DC2626] text-white shadow-[0_8px_22px_rgba(239,35,38,0.38)]"
+                      : "bg-[#0F172A] hover:bg-[#EF2326] text-white"
+                  }`}
+                >
+                  <span>{plan.cta}</span>
+                  <FiArrowUpRight className="text-base" />
+                </Link>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* =========================================================
-          6. CLIENT TRUST & VERIFIED TESTIMONIALS
+          6. VERIFIED CLIENT RESULTS STRIP
       ========================================================= */}
       <section
-        aria-labelledby="services-testimonials-heading"
-        className="py-20 sm:py-24 px-5 sm:px-8 lg:px-12 border-b border-white/10 bg-[#0d0506]"
+        aria-labelledby="services-reviews-heading"
+        className="py-12 sm:py-14 px-4 sm:px-6 lg:px-10 bg-white border-b border-slate-200/80"
       >
         <div className="max-w-[1440px] mx-auto">
-          <div className="mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
-              <span className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.2em] text-[#FF4D15] font-semibold">
-                <FiShield /> Verified Client Trust
-              </span>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FEF2F2] border border-[#FECACA] mb-3">
+                <span className="w-2 h-2 rounded-full bg-[#EF2326]" />
+                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#B91C1C]">
+                  Verified Client Trust
+                </span>
+              </div>
               <h2
-                id="services-testimonials-heading"
-                className="mt-2 text-3xl sm:text-5xl font-normal tracking-tight text-white"
+                id="services-reviews-heading"
+                className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A]"
               >
-                What Our Clients Say
+                Results That Speak{" "}
+                <span className="text-[#EF2326]">For Themselves</span>
               </h2>
             </div>
+
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#EF2326] hover:text-[#0F172A] transition-colors"
+            >
+              <span>Become Our Next Case Study</span>
+              <FiArrowUpRight className="text-base" />
+            </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {testimonials.map((t) => (
               <article
                 key={t.name}
-                className="rounded-[1.75rem] border border-white/10 bg-[#140a0b] p-6 sm:p-7 flex flex-col justify-between"
+                className="rounded-2xl border border-slate-200/90 bg-[#F8FAFC] p-5 sm:p-6 flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="flex items-center gap-1 text-[#FF4D15]">
+                  <div className="flex items-center justify-between gap-2 mb-3.5">
+                    <div className="flex items-center gap-0.5 text-amber-400">
                       {Array.from({ length: 5 }).map((_, i) => (
                         <FiStar key={i} className="fill-current text-xs" />
                       ))}
                     </div>
-                    <span className="text-[10px] font-mono font-bold uppercase px-2.5 py-1 rounded-full bg-[#FF4D15]/15 text-[#FF4D15]">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#FEF2F2] border border-[#FECACA] text-[10px] font-bold text-[#EF2326]">
                       {t.result}
                     </span>
                   </div>
-                  <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
                     &ldquo;{t.quote}&rdquo;
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-white/10 flex items-center gap-3">
-                  <span className="w-9 h-9 rounded-full bg-white/[0.06] border border-white/15 flex items-center justify-center text-xs font-bold">
-                    {t.initials}
-                  </span>
-                  <div>
-                    <h3 className="text-sm font-semibold text-white">
-                      {t.name}
-                    </h3>
-                    <p className="text-[11px] text-white/55">{t.role}</p>
+                <div className="mt-5 pt-4 border-t border-slate-200/70 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-9 h-9 rounded-full bg-[#0F172A] text-white flex items-center justify-center text-xs font-bold shrink-0">
+                      {t.initials}
+                    </span>
+                    <div>
+                      <h3 className="text-sm font-bold text-[#0F172A]">
+                        {t.name}
+                      </h3>
+                      <p className="text-[11px] text-slate-500">{t.role}</p>
+                    </div>
                   </div>
+                  <span className="text-[10px] font-semibold text-slate-500 bg-white px-2.5 py-1 rounded-md border border-slate-200">
+                    {t.service}
+                  </span>
                 </div>
               </article>
             ))}
@@ -822,20 +942,20 @@ export default function ServicesPageClient() {
       </section>
 
       {/* =========================================================
-          7. SERVICE-SPECIFIC FAQs + FINAL CTA
+          7. SERVICES FAQ + EXECUTIVE CLOSING CTA
       ========================================================= */}
       <section
         aria-labelledby="services-faq-heading"
-        className="py-20 sm:py-28 px-5 sm:px-8 lg:px-12"
+        className="py-12 sm:py-16 px-4 sm:px-6 lg:px-10 bg-[#F8FAFC]"
       >
-        <div className="max-w-4xl mx-auto mb-20">
-          <div className="text-center mb-12">
-            <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#FF4D15] font-semibold">
+        <div className="max-w-4xl mx-auto mb-12">
+          <div className="text-center mb-8">
+            <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#EF2326]">
               Common Questions
             </span>
             <h2
               id="services-faq-heading"
-              className="mt-2 text-3xl sm:text-4xl font-normal tracking-tight text-white"
+              className="mt-1.5 text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A]"
             >
               Services &amp; Onboarding FAQs
             </h2>
@@ -847,23 +967,37 @@ export default function ServicesPageClient() {
               return (
                 <div
                   key={faq.q}
-                  className={`rounded-2xl border transition-colors overflow-hidden ${
+                  className={`rounded-2xl border transition-all overflow-hidden ${
                     isOpen
-                      ? "border-[#FF4D15]/50 bg-[#140a0b]"
-                      : "border-white/10 bg-[#0e0607]"
+                      ? "border-[#EF2326]/50 bg-white shadow-[0_10px_28px_rgba(239,35,38,0.07)]"
+                      : "border-slate-200/90 bg-white hover:border-slate-300"
                   }`}
                 >
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
                     aria-expanded={isOpen}
-                    className="w-full flex items-center justify-between gap-4 p-5 text-left"
+                    className="w-full flex items-center justify-between gap-4 p-4 sm:p-5 text-left cursor-pointer"
                   >
-                    <span className="text-sm sm:text-base font-medium text-white">
+                    <span
+                      className={`text-sm sm:text-[15px] font-bold ${
+                        isOpen ? "text-[#EF2326]" : "text-[#0F172A]"
+                      }`}
+                    >
                       {faq.q}
                     </span>
-                    <span className="w-7 h-7 rounded-full bg-white/[0.06] flex items-center justify-center shrink-0 text-[#FF4D15]">
-                      {isOpen ? <FiMinus className="text-xs" /> : <FiPlus className="text-xs" />}
+                    <span
+                      className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-colors ${
+                        isOpen
+                          ? "bg-[#EF2326] text-white"
+                          : "bg-slate-100 text-slate-700"
+                      }`}
+                    >
+                      {isOpen ? (
+                        <FiMinus className="text-xs stroke-[2.5]" />
+                      ) : (
+                        <FiPlus className="text-xs stroke-[2.5]" />
+                      )}
                     </span>
                   </button>
                   <AnimatePresence initial={false}>
@@ -872,10 +1006,10 @@ export default function ServicesPageClient() {
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.25 }}
+                        transition={{ duration: 0.24 }}
                         className="overflow-hidden"
                       >
-                        <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-white/70 leading-relaxed border-t border-white/10">
+                        <div className="px-4 sm:px-5 pb-4 sm:pb-5 pt-2 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100">
                           {faq.a}
                         </div>
                       </motion.div>
@@ -887,35 +1021,52 @@ export default function ServicesPageClient() {
           </div>
         </div>
 
-        {/* Final Conversion Banner */}
-        <div className="max-w-[1440px] mx-auto rounded-[2rem] border border-white/15 bg-gradient-to-r from-[#1c0b0d] via-[#120708] to-[#1c0b0d] p-8 sm:p-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-          <div className="max-w-2xl">
-            <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#FF4D15] font-semibold">
+        {/* Executive Dark Conversion Banner */}
+        <div className="max-w-[1440px] mx-auto relative rounded-[2rem] bg-[#0F172A] text-white p-7 sm:p-11 lg:p-12 overflow-hidden shadow-[0_20px_55px_rgba(15,23,42,0.2)] border border-slate-800 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#EF2326]/25 blur-3xl"
+          />
+
+          <div className="relative z-10 max-w-2xl">
+            <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#FCA5A5]">
               Ready to Scale?
             </span>
-            <h2 className="mt-2.5 text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-white">
+            <h2 className="mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
               Let&apos;s Build Your Custom Growth Package Today.
             </h2>
-            <p className="mt-3 text-xs sm:text-sm text-white/70">
-              Book a free 15-minute audit covering your video retention,
-              website speed, and Technical SEO roadmap.
+            <p className="mt-2.5 text-xs sm:text-sm text-slate-300">
+              Get a free 15-minute strategy audit covering your video retention,
+              Next.js speed, and 100% Technical SEO roadmap.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="relative z-10 flex flex-wrap items-center gap-3 shrink-0">
             <Link
-              href="/get-quote"
-              className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#FF4D15] hover:bg-[#ff5e2b] text-white text-xs sm:text-sm font-semibold transition-all shadow-[0_8px_24px_rgba(255,77,21,0.35)] group"
+              href="/contact"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#EF2326] hover:bg-[#DC2626] text-white text-xs sm:text-sm font-semibold transition-all shadow-[0_8px_24px_rgba(239,35,38,0.38)] group"
             >
               <span>Start Your Project</span>
               <FiArrowUpRight className="text-base group-hover:rotate-45 transition-transform" />
             </Link>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/[0.05] hover:bg-white hover:text-black border border-white/15 text-white text-xs sm:text-sm font-semibold transition-all"
+
+            <a
+              href={buildWhatsappLink("Full Growth Package")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/10 hover:bg-[#25D366] border border-white/15 hover:border-[#25D366] text-white text-xs sm:text-sm font-semibold transition-all"
             >
-              <span>Contact Us</span>
-            </Link>
+              <FiMessageCircle className="text-base" />
+              <span>WhatsApp Direct</span>
+            </a>
+
+            <a
+              href="tel:+918874984672"
+              className="inline-flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-colors"
+            >
+              <FiPhone className="text-[#EF2326]" />
+              <span>+91 88749 84672</span>
+            </a>
           </div>
         </div>
       </section>
