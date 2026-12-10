@@ -10,6 +10,7 @@ import {
   FiCheck,
   FiPhone,
   FiTag,
+  FiList,
 } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { blogPosts, getBlogPostBySlug } from "@/data/blogPosts";
@@ -34,6 +35,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${post.title} | Yash Digital Blog`,
     description: post.excerpt,
     keywords: post.tags,
+    robots: {
+      index: true,
+      follow: true,
+    },
     alternates: {
       canonical: `/blog/${post.slug}`,
     },
@@ -44,6 +49,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       publishedTime: post.publishedISO,
       authors: [post.author],
       url: `/blog/${post.slug}`,
+      images: [
+        {
+          url: post.image,
+          width: 1200,
+          height: 675,
+          alt: post.alt,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.excerpt,
+      images: [post.image],
     },
   };
 }
@@ -67,44 +86,48 @@ export default async function BlogDetailPage({ params }: Props) {
       `Hi Yash Digital! I just read "${post.title}" and would like to discuss my project.`
     );
 
-  const articleSchema = [
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Blog",
-          item: `${siteUrl}/blog`,
-        },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: post.title,
-          item: `${siteUrl}/blog/${post.slug}`,
-        },
-      ],
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      headline: post.title,
-      description: post.excerpt,
-      datePublished: post.publishedISO,
-      dateModified: post.publishedISO,
-      author: {
-        "@type": "Person",
-        name: post.author,
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Blog",
+            item: `${siteUrl}/blog`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: post.title,
+            item: `${siteUrl}/blog/${post.slug}`,
+          },
+        ],
       },
-      publisher: {
-        "@type": "Organization",
-        name: "Yash Digital Agency",
+      {
+        "@type": "BlogPosting",
+        headline: post.title,
+        description: post.excerpt,
+        image: `${siteUrl}${post.image}`,
+        datePublished: post.publishedISO,
+        dateModified: post.publishedISO,
+        keywords: post.tags.join(", "),
+        author: {
+          "@type": "Person",
+          name: post.author,
+        },
+        publisher: {
+          "@type": "Organization",
+          name: "Yash Digital Agency",
+          url: siteUrl,
+        },
+        mainEntityOfPage: `${siteUrl}/blog/${post.slug}`,
       },
-      mainEntityOfPage: `${siteUrl}/blog/${post.slug}`,
-    },
-  ];
+    ],
+  };
 
   return (
     <article className="bg-[#F8FAFC] text-[#0F172A] overflow-x-clip">
@@ -113,12 +136,35 @@ export default async function BlogDetailPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
 
-      {/* Top Dark Editorial Article Header */}
+      {/* =========================================================
+          1. DARK EDITORIAL ARTICLE HEADER
+      ========================================================= */}
       <header className="relative pt-28 sm:pt-32 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-10 bg-[#0B0607] text-white overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_80%_at_50%_40%,rgba(239,35,38,0.24)_0%,rgba(127,29,29,0.18)_42%,#0B0607_82%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_80%_at_50%_40%,rgba(239,35,38,0.26)_0%,rgba(127,29,29,0.2)_42%,#0B0607_82%)]"
         />
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 320"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-0 w-full h-full opacity-35"
+        >
+          <path
+            fill="none"
+            stroke="#EF2326"
+            strokeWidth="2.5"
+            strokeOpacity="0.65"
+            d="M-40,260 C220,40 460,300 760,140 C1040,-10 1240,260 1480,70"
+          />
+          <path
+            fill="none"
+            stroke="#F97316"
+            strokeWidth="1.6"
+            strokeOpacity="0.45"
+            d="M-40,180 C280,320 520,20 820,190 C1100,340 1280,80 1480,210"
+          />
+        </svg>
 
         <div className="relative z-10 max-w-4xl mx-auto">
           <Link
@@ -152,7 +198,7 @@ export default async function BlogDetailPage({ params }: Props) {
           </p>
 
           <div className="mt-6 flex items-center gap-3">
-            <span className="w-10 h-10 rounded-full bg-[#EF2326] text-white text-xs font-bold flex items-center justify-center">
+            <span className="w-10 h-10 rounded-full bg-[#EF2326] text-white text-xs font-bold flex items-center justify-center shadow-md">
               {post.authorInitials}
             </span>
             <div>
@@ -163,24 +209,59 @@ export default async function BlogDetailPage({ params }: Props) {
         </div>
       </header>
 
-      {/* Main Content + Sticky Sidebar */}
+      {/* =========================================================
+          2. MAIN CONTENT + STICKY SIDEBAR
+      ========================================================= */}
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         {/* Article Body */}
-        <div className="lg:col-span-8 space-y-8">
-          <div className="relative h-64 sm:h-96 w-full rounded-3xl overflow-hidden border border-slate-200 shadow-md bg-slate-950">
+        <div className="lg:col-span-8 space-y-6">
+          {/* Exact 16:9 Crisp Hero Visual */}
+          <div className="relative w-full aspect-[16/9] rounded-3xl overflow-hidden border border-slate-200 shadow-[0_14px_40px_rgba(15,23,42,0.1)] bg-[#0B1120]">
             <Image
               src={post.image}
               alt={post.alt}
               fill
               priority
+              quality={95}
               sizes="(max-width: 1024px) 100vw, 65vw"
               className="object-cover object-center"
             />
           </div>
 
+          {/* Quick Jump Table of Contents */}
+          <nav
+            aria-label="Table of Contents"
+            className="rounded-2xl bg-white border border-slate-200/90 p-5 shadow-xs"
+          >
+            <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#0F172A] flex items-center gap-2 mb-3">
+              <FiList className="text-[#EF2326]" />
+              <span>In This Guide</span>
+            </p>
+            <ul className="space-y-2">
+              {post.sections.map((sec, idx) => (
+                <li key={sec.id}>
+                  <a
+                    href={`#${sec.id}`}
+                    className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#EF2326] transition-colors"
+                  >
+                    <span className="text-[11px] font-mono font-bold text-[#EF2326]">
+                      0{idx + 1}.
+                    </span>
+                    <span>{sec.heading}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Structured Article Sections */}
           <div className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-9 lg:p-10 shadow-xs space-y-8">
             {post.sections.map((sec) => (
-              <section key={sec.heading} className="space-y-3.5">
+              <section
+                key={sec.id}
+                id={sec.id}
+                className="scroll-mt-28 space-y-3.5"
+              >
                 <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0F172A]">
                   {sec.heading}
                 </h2>
@@ -223,6 +304,29 @@ export default async function BlogDetailPage({ params }: Props) {
                   #{tag}
                 </span>
               ))}
+            </div>
+          </div>
+
+          {/* Author Bio Card */}
+          <div className="rounded-2xl bg-white border border-slate-200/90 p-5 sm:p-6 flex items-start gap-4 shadow-xs">
+            <span className="w-12 h-12 rounded-2xl bg-[#0F172A] text-white text-sm font-extrabold flex items-center justify-center shrink-0">
+              {post.authorInitials}
+            </span>
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#EF2326]">
+                Written By
+              </p>
+              <h3 className="text-base font-extrabold text-[#0F172A]">
+                {post.author}{" "}
+                <span className="text-xs font-semibold text-slate-500">
+                  · {post.authorRole}
+                </span>
+              </h3>
+              <p className="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Helping founders and brands scale with high-retention 4K video
+                editing, custom Next.js engineering, and 100% Technical SEO at
+                Yash Digital Agency.
+              </p>
             </div>
           </div>
         </div>
@@ -272,7 +376,7 @@ export default async function BlogDetailPage({ params }: Props) {
             <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#0F172A] mb-3">
               Explore Services
             </p>
-            <ul className="space-y-2 text-xs sm:text-sm font-semibold text-slate-600">
+            <ul className="space-y-2.5 text-xs sm:text-sm font-semibold text-slate-600">
               <li>
                 <Link
                   href="/services#video-editing"
@@ -310,7 +414,9 @@ export default async function BlogDetailPage({ params }: Props) {
         </aside>
       </div>
 
-      {/* Related Articles Strip */}
+      {/* =========================================================
+          3. RELATED ARTICLES STRIP (WITH 16:9 THUMBNAILS)
+      ========================================================= */}
       <section
         aria-label="Related Articles"
         className="py-12 px-4 sm:px-6 lg:px-10 bg-white border-t border-slate-200/80"
@@ -328,22 +434,36 @@ export default async function BlogDetailPage({ params }: Props) {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {relatedPosts.map((rel) => (
               <Link
                 key={rel.slug}
                 href={`/blog/${rel.slug}`}
-                className="group rounded-2xl bg-[#F8FAFC] border border-slate-200/90 hover:border-[#EF2326]/45 p-5 transition-all"
+                className="group rounded-2xl bg-[#F8FAFC] border border-slate-200/90 hover:border-[#EF2326]/45 overflow-hidden flex flex-col justify-between transition-all hover:-translate-y-1 hover:shadow-md"
               >
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#EF2326]">
-                  {rel.category}
-                </span>
-                <h3 className="mt-1.5 text-base font-extrabold text-[#0F172A] group-hover:text-[#EF2326] transition-colors leading-snug">
-                  {rel.title}
-                </h3>
-                <p className="mt-2 text-xs text-slate-500">
-                  {rel.publishedAt} · {rel.readTime}
-                </p>
+                <div>
+                  <div className="relative w-full aspect-[16/9] overflow-hidden bg-[#0B1120]">
+                    <Image
+                      src={rel.image}
+                      alt={rel.alt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover object-center group-hover:scale-[1.04] transition-transform duration-500"
+                    />
+                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-950/80 text-[10px] font-bold uppercase tracking-wider text-white">
+                      {rel.category}
+                    </span>
+                  </div>
+
+                  <div className="p-5">
+                    <h3 className="text-base font-extrabold text-[#0F172A] group-hover:text-[#EF2326] transition-colors leading-snug">
+                      {rel.title}
+                    </h3>
+                    <p className="mt-2 text-xs text-slate-500">
+                      {rel.publishedAt} · {rel.readTime}
+                    </p>
+                  </div>
+                </div>
               </Link>
             ))}
           </div>

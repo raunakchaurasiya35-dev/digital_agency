@@ -6,6 +6,7 @@ export type BlogCategory =
   | "Social Media";
 
 export interface BlogSection {
+  id: string;
   heading: string;
   paragraphs: string[];
   points?: string[];
@@ -43,12 +44,13 @@ export const blogPosts: BlogPost[] = [
     author: "Yash Tripathi",
     authorRole: "Founder & Creative Director",
     authorInitials: "YT",
-    image: "/card.png",
+    image: "/vedio.png",
     alt: "High-retention Instagram Reels and 4K video editing workflow by Yash Digital Agency",
     featured: true,
     tags: ["Video Editing", "Reels Retention", "Sound Design", "Hooks"],
     sections: [
       {
+        id: "why-reels-die-early",
         heading: "Why Most Business Reels Die in the First 2 Seconds",
         paragraphs: [
           "Instagram's distribution algorithm prioritizes average watch time and replays over almost every other metric. If viewers scroll past your Reel before the 3-second mark, even the best script never reaches non-followers.",
@@ -56,6 +58,7 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
+        id: "four-part-editing-stack",
         heading: "The 4-Part High-Retention Editing Stack",
         paragraphs: [
           "At Yash Digital, every short-form edit goes through a repeatable retention checklist before export:",
@@ -68,6 +71,7 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
+        id: "views-to-leads",
         heading: "Turning Viral Views Into Qualified Leads",
         paragraphs: [
           "Views alone do not pay bills. Pair every high-retention Reel with a single clear call-to-action—such as commenting a keyword or tapping your bio link—connected directly to your WhatsApp or fast Next.js landing page.",
@@ -88,11 +92,12 @@ export const blogPosts: BlogPost[] = [
     author: "Vansh Tripathi",
     authorRole: "Co-Founder & Tech Lead",
     authorInitials: "VT",
-    image: "/banner.png",
+    image: "/seo.png",
     alt: "Technical SEO and AI Search Optimization checklist by Yash Digital Agency",
     tags: ["Technical SEO", "AEO", "JSON-LD Schema", "Google Rankings"],
     sections: [
       {
+        id: "search-beyond-keywords",
         heading: "Search Has Evolved Beyond Basic Keywords",
         paragraphs: [
           "Ranking on Google today requires clean technical architecture alongside clear, direct answers that both Google's crawler and AI Overviews can parse effortlessly.",
@@ -100,6 +105,7 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
+        id: "technical-seo-foundations",
         heading: "Non-Negotiable Technical SEO Foundations",
         paragraphs: [
           "Every site we ship at Yash Digital includes these technical essentials out of the box:",
@@ -126,11 +132,12 @@ export const blogPosts: BlogPost[] = [
     author: "Vansh Tripathi",
     authorRole: "Co-Founder & Tech Lead",
     authorInitials: "VT",
-    image: "/card.png",
+    image: "/software.png",
     alt: "Custom Next.js and MERN stack web development performance comparison",
     tags: ["Next.js", "MERN Stack", "Core Web Vitals", "Web Performance"],
     sections: [
       {
+        id: "hidden-cost-page-builders",
         heading: "The Hidden Cost of Bloated Page Builders",
         paragraphs: [
           "Drag-and-drop site builders load dozens of unused stylesheets and third-party scripts on every visit. On 4G mobile networks, visitors bounce before your hero section even finishes rendering.",
@@ -138,6 +145,7 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
+        id: "nextjs-multiplies-roi",
         heading: "How Custom Next.js Architecture Multiplies ROI",
         paragraphs: [
           "Building with Next.js App Router, Tailwind CSS, and MongoDB gives your business full control over speed, security, and scalability:",
@@ -164,17 +172,19 @@ export const blogPosts: BlogPost[] = [
     author: "Yash Tripathi",
     authorRole: "Founder & Creative Director",
     authorInitials: "YT",
-    image: "/banner.png",
+    image: "/graphic.png",
     alt: "High-CTR graphic design, thumbnails, and Meta ad creatives guide",
     tags: ["Graphic Design", "Ad Creatives", "Thumbnails", "CTR"],
     sections: [
       {
+        id: "clarity-beats-clutter",
         heading: "Clarity Always Beats Visual Clutter",
         paragraphs: [
           "When businesses cram five offers, ten bullet points, and three fonts into one ad creative, viewers scroll right past. Premium brands use generous contrast, one focal point, and a bold 4–6 word headline.",
         ],
       },
       {
+        id: "three-rules-static-creatives",
         heading: "3 Rules for Scroll-Stopping Static Creatives",
         paragraphs: [
           "Apply these three layout standards across your Meta ads, Instagram carousels, and YouTube thumbnails:",
@@ -200,17 +210,19 @@ export const blogPosts: BlogPost[] = [
     author: "Yash Tripathi",
     authorRole: "Founder & Creative Director",
     authorInitials: "YT",
-    image: "/card.png",
+    image: "/social.png",
     alt: "90-day organic social media management and lead funnel blueprint",
     tags: ["Social Media", "Content Strategy", "Lead Generation", "Instagram"],
     sections: [
       {
+        id: "why-random-posting-fails",
         heading: "Why Random Posting Never Builds Inbound Pipeline",
         paragraphs: [
           "Entertainment reels attract views, but without authority breakdowns and client proof, your audience never sees you as the obvious choice to hire.",
         ],
       },
       {
+        id: "three-pillar-content-mix",
         heading: "The 3-Pillar Weekly Content Mix",
         paragraphs: [
           "Balance your weekly publishing calendar across three intentional formats:",
@@ -236,17 +248,19 @@ export const blogPosts: BlogPost[] = [
     author: "Vansh Tripathi",
     authorRole: "Co-Founder & Tech Lead",
     authorInitials: "VT",
-    image: "/banner.png",
+    image: "/add.png",
     alt: "Google Ads and Meta PPC ROAS scaling strategy by Yash Digital Agency",
     tags: ["Google Ads", "Meta Ads", "ROAS", "Lead Funnels"],
     sections: [
       {
+        id: "fix-tracking-and-speed",
         heading: "Fix Tracking and Landing Speed Before Increasing Spend",
         paragraphs: [
           "Scaling ad budgets on broken conversion tracking or a slow homepage only multiplies wasted spend. Always verify Pixel, Conversions API (CAPI), and Google Tag events first.",
         ],
       },
       {
+        id: "creative-testing-advantage",
         heading: "Creative Testing Is the Real Bidding Advantage",
         paragraphs: [
           "Modern ad algorithms optimize targeting automatically when fed winning creatives:",
