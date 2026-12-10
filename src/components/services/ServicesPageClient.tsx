@@ -20,12 +20,12 @@ import {
   FiStar,
   FiPlus,
   FiMinus,
-  FiMessageCircle,
   FiPhone,
   FiZap,
   FiTarget,
   FiAward,
 } from "react-icons/fi";
+import { FaWhatsapp } from "react-icons/fa";
 
 type CategoryId = "all" | "creative" | "engineering" | "growth";
 
@@ -85,7 +85,7 @@ const serviceCategories: ServiceCategory[] = [
         metric: "72% Avg. Retention",
         turnaround: "24–48 Hours (Short-Form)",
         bestFor: "Creators, D2C Brands & Coaches",
-        image: "/card.png",
+        image: "/vedio.png",
         alt: "High-retention 4K video editing, Reels, and motion graphics by Yash Digital Agency",
         icon: FiVideo,
       },
@@ -110,7 +110,7 @@ const serviceCategories: ServiceCategory[] = [
         metric: "3.4x Higher Ad CTR",
         turnaround: "24–72 Hours",
         bestFor: "Startups, E-Commerce & B2B Brands",
-        image: "/banner.png",
+        image: "/graphic.png",
         alt: "Luxury graphic designing, logos, and high-CTR ad creatives by Yash Digital Agency",
         icon: FiPenTool,
       },
@@ -145,7 +145,7 @@ const serviceCategories: ServiceCategory[] = [
         metric: "99/100 Speed Score",
         turnaround: "2–4 Weeks",
         bestFor: "Growing Businesses, SaaS & Enterprises",
-        image: "/card.png",
+        image: "/software.png",
         alt: "Custom Next.js, React, and MongoDB software development by Yash Digital Agency",
         icon: FiCode,
       },
@@ -180,7 +180,7 @@ const serviceCategories: ServiceCategory[] = [
         metric: "280% Organic Growth",
         turnaround: "Live in 7 Days",
         bestFor: "Local Businesses, Service Brands & B2B",
-        image: "/banner.png",
+        image: "/seo.png",
         alt: "100% Technical SEO, Local SEO, and AI Search Optimization by Yash Digital Agency",
         icon: FiSearch,
       },
@@ -205,7 +205,7 @@ const serviceCategories: ServiceCategory[] = [
         metric: "4.6x Avg. Paid ROAS",
         turnaround: "Launch in 5–7 Days",
         bestFor: "D2C Stores, Clinics, Real Estate & Agencies",
-        image: "/card.png",
+        image: "/add.png",
         alt: "Google Ads and Meta PPC performance marketing by Yash Digital Agency",
         icon: FiTrendingUp,
       },
@@ -230,7 +230,7 @@ const serviceCategories: ServiceCategory[] = [
         metric: "+45K Organic Scale",
         turnaround: "Monthly Retainer",
         bestFor: "Founders, Personal Brands & Companies",
-        image: "/banner.png",
+        image: "/social.png",
         alt: "End-to-end social media management and growth systems by Yash Digital Agency",
         icon: FiShare2,
       },
@@ -243,6 +243,15 @@ const categoryTabs: { id: CategoryId; label: string; count: number }[] = [
   { id: "creative", label: "Creative & Video", count: 2 },
   { id: "engineering", label: "Engineering & Web", count: 1 },
   { id: "growth", label: "SEO, Ads & Social", count: 3 },
+];
+
+const quickJumpLinks = [
+  { label: "01. Video Editing", id: "video-editing" },
+  { label: "02. Graphic Design", id: "graphic-designing" },
+  { label: "03. Next.js Software", id: "software-development" },
+  { label: "04. Technical SEO", id: "digital-marketing" },
+  { label: "05. Paid Ads", id: "paid-advertising" },
+  { label: "06. Social Media", id: "social-media-management" },
 ];
 
 const workflowSteps = [
@@ -383,6 +392,16 @@ export default function ServicesPageClient() {
       ? serviceCategories
       : serviceCategories.filter((cat) => cat.id === activeCategory);
 
+  const handleQuickJump = (targetId: string) => {
+    setActiveCategory("all");
+    setTimeout(() => {
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }, 40);
+  };
+
   const buildWhatsappLink = (serviceName: string) =>
     "https://wa.me/918874984672?text=" +
     encodeURIComponent(
@@ -392,7 +411,7 @@ export default function ServicesPageClient() {
   return (
     <div className="bg-[#F8FAFC] text-[#0F172A] overflow-x-clip">
       {/* =========================================================
-          1. CINEMATIC DARK PAGE BANNER (Matches About Page System)
+          1. CINEMATIC DARK PAGE BANNER
       ========================================================= */}
       <section
         aria-labelledby="services-hero-heading"
@@ -475,73 +494,91 @@ export default function ServicesPageClient() {
       </section>
 
       {/* =========================================================
-          2. OVERLAPPING CATEGORY FILTER & QUICK-JUMP CONTROL BAR
+          2. OVERLAPPING CATEGORY FILTER + QUICK-JUMP CONTROL BAR
       ========================================================= */}
       <section
-        aria-label="Filter Services by Category"
+        aria-label="Filter and Jump to Services"
         className="relative z-20 -mt-9 px-4 sm:px-6 lg:px-10 pb-6"
       >
-        <div className="max-w-[1440px] mx-auto rounded-2xl bg-white border border-slate-200/90 p-3.5 sm:p-4 shadow-[0_14px_38px_rgba(15,23,42,0.08)] flex flex-col lg:flex-row items-center justify-between gap-4">
-          {/* Interactive Category Filter Tabs */}
-          <div
-            role="tablist"
-            aria-label="Service Categories"
-            className="flex flex-wrap items-center justify-center lg:justify-start gap-2"
-          >
-            {categoryTabs.map((tab) => {
-              const isActive = activeCategory === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setActiveCategory(tab.id)}
-                  className={`inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer ${
-                    isActive
-                      ? "bg-[#EF2326] text-white shadow-[0_6px_18px_rgba(239,35,38,0.28)]"
-                      : "bg-slate-100 text-slate-700 hover:bg-slate-200/80 hover:text-[#0F172A]"
-                  }`}
-                >
-                  <span>{tab.label}</span>
-                  <span
-                    className={`text-[10px] px-1.5 py-0.5 rounded-full ${
+        <div className="max-w-[1440px] mx-auto rounded-2xl bg-white border border-slate-200/90 p-4 sm:p-5 shadow-[0_14px_38px_rgba(15,23,42,0.08)] space-y-3.5">
+          {/* Row 1: Category Filter Tabs + Proof Badges */}
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-4">
+            <div
+              role="tablist"
+              aria-label="Service Categories"
+              className="flex flex-wrap items-center justify-center lg:justify-start gap-2"
+            >
+              {categoryTabs.map((tab) => {
+                const isActive = activeCategory === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveCategory(tab.id)}
+                    className={`inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer ${
                       isActive
-                        ? "bg-white/20 text-white"
-                        : "bg-white text-slate-500"
+                        ? "bg-[#EF2326] text-white shadow-[0_6px_18px_rgba(239,35,38,0.28)]"
+                        : "bg-slate-100 text-slate-700 hover:bg-slate-200/80 hover:text-[#0F172A]"
                     }`}
                   >
-                    {tab.count}
-                  </span>
-                </button>
-              );
-            })}
+                    <span>{tab.label}</span>
+                    <span
+                      className={`text-[10px] px-1.5 py-0.5 rounded-full ${
+                        isActive
+                          ? "bg-white/20 text-white"
+                          : "bg-white text-slate-500"
+                      }`}
+                    >
+                      {tab.count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-semibold text-slate-600">
+              <span className="inline-flex items-center gap-1.5">
+                <FiZap className="text-[#EF2326]" /> 24–48h Creative Delivery
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <FiTarget className="text-sky-600" /> 100% On-Page SEO
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <FiShield className="text-emerald-600" /> Full Code Ownership
+              </span>
+            </div>
           </div>
 
-          {/* Right Quick Proof Strip */}
-          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-semibold text-slate-600">
-            <span className="inline-flex items-center gap-1.5">
-              <FiZap className="text-[#EF2326]" /> 24–48h Creative Delivery
+          {/* Row 2: 1-Click Direct Service Jump Strip */}
+          <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-center lg:justify-start gap-2">
+            <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400 mr-1">
+              Quick Jump:
             </span>
-            <span className="inline-flex items-center gap-1.5">
-              <FiTarget className="text-sky-600" /> 100% On-Page SEO
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <FiShield className="text-emerald-600" /> Full Code Ownership
-            </span>
+            {quickJumpLinks.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => handleQuickJump(item.id)}
+                className="px-3 py-1 rounded-full bg-[#F8FAFC] hover:bg-[#FEF2F2] border border-slate-200/80 hover:border-[#FECACA] text-[11px] font-semibold text-slate-700 hover:text-[#EF2326] transition-colors cursor-pointer"
+              >
+                {item.label}
+              </button>
+            ))}
           </div>
         </div>
       </section>
 
       {/* =========================================================
-          3. CATEGORY-WISE DETAILED SERVICES SHOWCASE
+          3. CATEGORY-WISE DETAILED SERVICES SHOWCASE (16:9 FULL IMAGE FIT)
       ========================================================= */}
       <section
         id="all-services"
         aria-label="Detailed Services by Category"
-        className="py-6 sm:py-10 px-4 sm:px-6 lg:px-10"
+        className="py-6 sm:py-8 px-4 sm:px-6 lg:px-10"
       >
-        <div className="max-w-[1440px] mx-auto space-y-12 sm:space-y-14">
+        <div className="max-w-[1440px] mx-auto space-y-12">
           {visibleCategories.map((category) => (
             <div key={category.id} className="space-y-6">
               {/* Category Banner Header */}
@@ -563,7 +600,7 @@ export default function ServicesPageClient() {
                 </p>
               </div>
 
-              {/* Service Deep-Dive Cards Inside This Category */}
+              {/* Service Deep-Dive Cards */}
               <div className="space-y-6">
                 {category.services.map((service, idx) => {
                   const Icon = service.icon;
@@ -573,22 +610,22 @@ export default function ServicesPageClient() {
                     <motion.article
                       key={service.id}
                       id={service.id}
-                      initial={{ opacity: 0, y: 20 }}
+                      initial={{ opacity: 0, y: 18 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, amount: 0.12 }}
                       transition={{ duration: 0.45 }}
-                      className="scroll-mt-28 rounded-3xl bg-white border border-slate-200/90 hover:border-[#EF2326]/45 p-5 sm:p-8 lg:p-9 shadow-[0_8px_30px_rgba(15,23,42,0.04)] hover:shadow-[0_18px_45px_rgba(15,23,42,0.09)] transition-all duration-300"
+                      className="scroll-mt-28 group rounded-3xl bg-white border border-slate-200/90 hover:border-[#EF2326]/45 p-5 sm:p-7 lg:p-8 shadow-[0_8px_28px_rgba(15,23,42,0.04)] hover:shadow-[0_18px_45px_rgba(15,23,42,0.09)] transition-all duration-300"
                     >
-                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-center">
                         {/* Content Column */}
                         <div
                           className={`lg:col-span-7 ${
                             isReversed ? "lg:order-2" : "lg:order-1"
                           }`}
                         >
-                          <div className="flex flex-wrap items-center gap-3 mb-4">
-                            <span className="w-11 h-11 rounded-2xl bg-[#FEF2F2] border border-[#FECACA] text-[#EF2326] flex items-center justify-center shrink-0">
-                              <Icon className="text-xl" />
+                          <div className="flex flex-wrap items-center gap-3 mb-3.5">
+                            <span className="w-10 h-10 rounded-xl bg-[#FEF2F2] border border-[#FECACA] text-[#EF2326] group-hover:bg-[#EF2326] group-hover:text-white flex items-center justify-center shrink-0 transition-colors duration-300">
+                              <Icon className="text-lg" />
                             </span>
                             <span className="text-[11px] font-mono font-bold uppercase tracking-[0.16em] text-[#EF2326]">
                               {service.number} / {service.tag}
@@ -603,7 +640,7 @@ export default function ServicesPageClient() {
                             {service.tagline}
                           </p>
 
-                          <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                          <p className="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
                             {service.description}
                           </p>
 
@@ -623,7 +660,7 @@ export default function ServicesPageClient() {
                           </ul>
 
                           {/* Tools & Tech Stack Pills */}
-                          <div className="mt-4 flex flex-wrap items-center gap-2">
+                          <div className="mt-4 flex flex-wrap items-center gap-1.5">
                             <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1">
                               Stack:
                             </span>
@@ -641,10 +678,10 @@ export default function ServicesPageClient() {
                           <div className="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center gap-3">
                             <Link
                               href="/contact"
-                              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#EF2326] hover:bg-[#DC2626] text-white text-xs sm:text-sm font-semibold transition-all shadow-[0_8px_20px_rgba(239,35,38,0.28)] group"
+                              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#EF2326] hover:bg-[#DC2626] text-white text-xs sm:text-sm font-semibold transition-all shadow-[0_8px_20px_rgba(239,35,38,0.28)] group/btn"
                             >
                               <span>Book {service.title.split(" ")[0]} Service</span>
-                              <FiArrowRight className="text-sm group-hover:translate-x-0.5 transition-transform" />
+                              <FiArrowRight className="text-sm group-hover/btn:translate-x-0.5 transition-transform" />
                             </Link>
 
                             <a
@@ -653,43 +690,44 @@ export default function ServicesPageClient() {
                               rel="noopener noreferrer"
                               className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-emerald-50 hover:bg-[#25D366] text-emerald-700 hover:text-white border border-emerald-200 hover:border-[#25D366] text-xs sm:text-sm font-semibold transition-all"
                             >
-                              <FiMessageCircle className="text-sm" />
+                              <FaWhatsapp className="text-base" />
                               <span>WhatsApp Inquiry</span>
                             </a>
 
-                            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 ml-auto">
+                            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 ml-auto">
                               <FiClock className="text-[#EF2326]" />
                               {service.turnaround}
                             </span>
                           </div>
                         </div>
 
-                        {/* Visual Spotlight Column */}
+                        {/* Visual Spotlight Column — Exact 16:9 Full Visibility */}
                         <div
                           className={`lg:col-span-5 ${
                             isReversed ? "lg:order-1" : "lg:order-2"
                           }`}
                         >
-                          <div className="rounded-2xl overflow-hidden border border-slate-200 bg-slate-950 shadow-[0_12px_34px_rgba(15,23,42,0.1)]">
-                            <div className="relative h-60 sm:h-72 w-full">
+                          <div className="rounded-2xl overflow-hidden border border-slate-200 bg-[#0B1120] shadow-[0_14px_38px_rgba(15,23,42,0.12)]">
+                            <div className="relative w-full aspect-[16/9] overflow-hidden bg-[#0B1120]">
                               <Image
                                 src={service.image}
                                 alt={service.alt}
                                 fill
-                                sizes="(max-width: 1024px) 100vw, 40vw"
-                                className="object-cover object-center"
+                                quality={95}
+                                sizes="(max-width: 1024px) 100vw, 42vw"
+                                className="object-cover object-center group-hover:scale-[1.03] transition-transform duration-500 ease-out"
                               />
                               <div
                                 aria-hidden="true"
-                                className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/85 via-[#0F172A]/20 to-transparent"
+                                className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-slate-950/45 to-transparent"
                               />
-                              <span className="absolute top-4 right-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#EF2326] text-white text-[11px] font-bold shadow-md">
+                              <span className="absolute top-3.5 right-3.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#EF2326] text-white text-[11px] font-bold shadow-md">
                                 <FiAward className="text-xs" />
                                 {service.metric}
                               </span>
                             </div>
 
-                            <div className="p-4 sm:p-5 bg-[#0F172A] text-white flex items-center justify-between gap-4">
+                            <div className="p-4 sm:p-5 bg-[#0F172A] text-white flex items-center justify-between gap-4 border-t border-slate-800">
                               <div>
                                 <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-slate-400">
                                   Ideal For
@@ -772,7 +810,7 @@ export default function ServicesPageClient() {
       </section>
 
       {/* =========================================================
-          5. FLEXIBLE ENGAGEMENT MODELS (NO PRICING CLUTTER)
+          5. FLEXIBLE ENGAGEMENT MODELS
       ========================================================= */}
       <section
         aria-labelledby="engagement-heading"
@@ -1056,7 +1094,7 @@ export default function ServicesPageClient() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/10 hover:bg-[#25D366] border border-white/15 hover:border-[#25D366] text-white text-xs sm:text-sm font-semibold transition-all"
             >
-              <FiMessageCircle className="text-base" />
+              <FaWhatsapp className="text-base" />
               <span>WhatsApp Direct</span>
             </a>
 

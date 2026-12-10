@@ -15,13 +15,13 @@ import {
   FiTrendingUp,
   FiAward,
   FiUsers,
-  FiMessageCircle,
   FiPhone,
   FiMapPin,
   FiVideo,
   FiCode,
   FiPenTool,
 } from "react-icons/fi";
+import { FaWhatsapp } from "react-icons/fa";
 
 const authorityMetrics = [
   {
@@ -81,31 +81,35 @@ const coreValues = [
   },
 ];
 
-// Replace `/card.png` and `/banner.png` with your real team photos in `/public/team/...` anytime
+// Tip: When you add real team portraits in /public/team/, simply swap the `image` paths below
 const teamMembers = [
   {
     name: "Yash Tripathi",
+    initials: "YT",
     role: "FOUNDER & CREATIVE DIRECTOR",
-    specialty: "Growth Strategy & Video Direction",
-    image: "/card.png",
+    specialty: "Growth Strategy & 4K Video Direction",
+    image: "/vedio.png",
   },
   {
     name: "Vansh Tripathi",
+    initials: "VT",
     role: "CO-FOUNDER & TECH LEAD",
-    specialty: "Next.js, MERN & Technical SEO",
-    image: "/banner.png",
+    specialty: "Next.js, MERN & 100% Technical SEO",
+    image: "/software.png",
   },
   {
-    name: "Lead Video Editor",
-    role: "POST-PRODUCTION SPECIALIST",
-    specialty: "4K Reels, Motion & Sound Design",
-    image: "/card.png",
+    name: "Creative Design Lead",
+    initials: "CD",
+    role: "BRAND & VISUAL IDENTITY",
+    specialty: "Luxury Branding, Thumbnails & UI/UX",
+    image: "/graphic.png",
   },
   {
-    name: "Brand & Performance Lead",
-    role: "DESIGN & PAID ADS STRATEGIST",
-    specialty: "Visual Identity, Meta & Google Ads",
-    image: "/banner.png",
+    name: "Performance Ads Lead",
+    initials: "PA",
+    role: "PAID MEDIA & FUNNELS",
+    specialty: "Google Ads, Meta PPC & Live ROAS",
+    image: "/add.png",
   },
 ];
 
@@ -141,12 +145,12 @@ const processSteps = [
 ];
 
 const stackItems = [
+  "Premiere Pro & After Effects",
+  "DaVinci Resolve",
   "Next.js & React",
   "TypeScript & Tailwind CSS",
   "MongoDB & Node.js",
   "100% Technical & Local SEO",
-  "Premiere Pro & After Effects",
-  "DaVinci Resolve",
   "Figma UI/UX Systems",
   "Meta & Google Performance Ads",
 ];
@@ -161,13 +165,12 @@ export default function AboutClient() {
   return (
     <div className="bg-[#F8FAFC] text-[#0F172A] overflow-x-clip">
       {/* =========================================================
-          1. CINEMATIC DARK PAGE BANNER (Reference Style + Breadcrumb)
+          1. CINEMATIC DARK PAGE BANNER
       ========================================================= */}
       <section
         aria-labelledby="about-hero-heading"
         className="relative pt-28 sm:pt-32 pb-20 sm:pb-24 px-4 sm:px-6 lg:px-10 bg-[#0B0607] text-white overflow-hidden"
       >
-        {/* Flowing Dark-Crimson Abstract Wave Backdrop */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_80%_at_50%_40%,rgba(239,35,38,0.28)_0%,rgba(127,29,29,0.22)_42%,#0B0607_82%)]"
@@ -219,11 +222,11 @@ export default function AboutClient() {
             transition={{ duration: 0.45, delay: 0.08 }}
             className="mt-3.5 text-xs sm:text-sm lg:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed"
           >
-            A full-stack creative, video production, Next.js software, and 100%
-            Technical SEO powerhouse engineered for measurable brand growth.
+            A full-stack creative, 4K video production, Next.js software, and
+            100% Technical SEO powerhouse engineered for measurable brand
+            growth.
           </motion.p>
 
-          {/* Centered Dark Pill Breadcrumb (Exact Reference Style) */}
           <motion.nav
             aria-label="Breadcrumb"
             initial={{ opacity: 0, y: 10 }}
@@ -244,7 +247,7 @@ export default function AboutClient() {
       </section>
 
       {/* =========================================================
-          2. OVERLAPPING AUTHORITY METRICS BAR (Zero Top Empty Space)
+          2. OVERLAPPING AUTHORITY METRICS BAR
       ========================================================= */}
       <section
         aria-label="Agency Impact Metrics"
@@ -259,7 +262,7 @@ export default function AboutClient() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: idx * 0.06 }}
-                className="rounded-2xl bg-white border border-slate-200/90 p-4 sm:p-5 shadow-[0_12px_32px_rgba(15,23,42,0.08)] flex flex-col justify-between"
+                className="rounded-2xl bg-white border border-slate-200/90 hover:border-[#EF2326]/40 p-4 sm:p-5 shadow-[0_12px_32px_rgba(15,23,42,0.08)] flex flex-col justify-between transition-colors"
               >
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <span className="w-9 h-9 rounded-xl bg-[#FEF2F2] border border-[#FECACA] text-[#EF2326] flex items-center justify-center shrink-0">
@@ -289,7 +292,7 @@ export default function AboutClient() {
         className="py-10 sm:py-14 px-4 sm:px-6 lg:px-10 bg-white border-y border-slate-200/80"
       >
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Left: Visual Showcase + Founder Highlight Card */}
+          {/* Left: 16:9 Crisp Visual Showcase + Founder Quote */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -297,34 +300,42 @@ export default function AboutClient() {
             transition={{ duration: 0.5 }}
             className="lg:col-span-5 space-y-4"
           >
-            <div className="relative h-[280px] sm:h-[340px] w-full rounded-3xl overflow-hidden border border-slate-200 shadow-[0_14px_40px_rgba(15,23,42,0.09)] bg-slate-950">
-              <Image
-                src="/card.png"
-                alt="Yash Digital Agency creative studio and Next.js engineering team"
-                fill
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover object-center"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/90 via-[#0F172A]/25 to-transparent"
-              />
-              <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-3 text-white">
+            <div className="rounded-3xl overflow-hidden border border-slate-200 shadow-[0_14px_40px_rgba(15,23,42,0.1)] bg-[#0B1120]">
+              <div className="relative w-full aspect-[16/9] overflow-hidden bg-[#0B1120]">
+                <Image
+                  src="/vedio.png"
+                  alt="Yash Digital Agency creative video production and Next.js engineering studio"
+                  fill
+                  priority
+                  quality={95}
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover object-center"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-slate-950/60 to-transparent"
+                />
+              </div>
+
+              <div className="px-5 py-4 bg-[#0F172A] text-white border-t border-slate-800 flex items-center justify-between gap-3">
                 <div>
                   <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#FCA5A5]">
-                    <FiMapPin className="text-[#EF2326]" /> Ranipur, Railway
-                    Colony · Global Delivery
+                    <FiMapPin className="text-[#EF2326]" /> Hari Om Apartment,
+                    Ranipur · Global Delivery
                   </span>
-                  <p className="mt-1 text-base sm:text-lg font-bold">
+                  <p className="mt-0.5 text-sm sm:text-base font-bold text-white">
                     Where Creative Precision Meets Code.
                   </p>
                 </div>
+                <span className="w-9 h-9 rounded-xl bg-[#EF2326]/15 border border-[#EF2326]/30 text-[#EF2326] flex items-center justify-center shrink-0">
+                  <FiVideo className="text-base" />
+                </span>
               </div>
             </div>
 
             {/* Compact Founder Quote Strip */}
             <div className="rounded-2xl bg-[#F8FAFC] border border-slate-200/90 p-5 flex items-start gap-3.5">
-              <span className="w-10 h-10 rounded-full bg-[#EF2326] text-white font-bold text-xs flex items-center justify-center shrink-0">
+              <span className="w-10 h-10 rounded-full bg-[#EF2326] text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-sm">
                 YT
               </span>
               <div>
@@ -459,7 +470,7 @@ export default function AboutClient() {
 
           {/* Side-by-Side Executive Mission & Vision Cards */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
-            {/* OUR MISSION (Crisp White + Red Accent) */}
+            {/* OUR MISSION */}
             <motion.article
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -488,20 +499,22 @@ export default function AboutClient() {
               </p>
 
               <div className="mt-5 pt-4 border-t border-slate-100 flex flex-wrap gap-2">
-                {["Retention-Engineered Content", "99/100 Speed", "ROI Accountability"].map(
-                  (tag) => (
-                    <span
-                      key={tag}
-                      className="px-3 py-1 rounded-full bg-slate-100 text-[11px] font-semibold text-slate-700"
-                    >
-                      {tag}
-                    </span>
-                  )
-                )}
+                {[
+                  "Retention-Engineered Content",
+                  "99/100 Speed",
+                  "ROI Accountability",
+                ].map((tag) => (
+                  <span
+                    key={tag}
+                    className="px-3 py-1 rounded-full bg-slate-100 text-[11px] font-semibold text-slate-700"
+                  >
+                    {tag}
+                  </span>
+                ))}
               </div>
             </motion.article>
 
-            {/* OUR VISION (Deep Slate High-Contrast Card) */}
+            {/* OUR VISION */}
             <motion.article
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -537,22 +550,24 @@ export default function AboutClient() {
                 </p>
 
                 <div className="mt-5 pt-4 border-t border-white/10 flex flex-wrap gap-2">
-                  {["AI & Search Dominance", "Global Craftsmanship", "Long-Term Partnerships"].map(
-                    (tag) => (
-                      <span
-                        key={tag}
-                        className="px-3 py-1 rounded-full bg-white/10 text-[11px] font-semibold text-slate-200"
-                      >
-                        {tag}
-                      </span>
-                    )
-                  )}
+                  {[
+                    "AI & Search Dominance",
+                    "Global Craftsmanship",
+                    "Long-Term Partnerships",
+                  ].map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-3 py-1 rounded-full bg-white/10 text-[11px] font-semibold text-slate-200"
+                    >
+                      {tag}
+                    </span>
+                  ))}
                 </div>
               </div>
             </motion.article>
           </div>
 
-          {/* 4 Core Values Strip Below Mission & Vision */}
+          {/* 4 Core Values Strip */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {coreValues.map((pillar, idx) => {
               const Icon = pillar.icon;
@@ -587,7 +602,7 @@ export default function AboutClient() {
       </section>
 
       {/* =========================================================
-          5. OUR GROWTH TEAM (Exact Reference 4-Column Portrait Grid)
+          5. OUR GROWTH TEAM (16:9 FULL IMAGE VISIBILITY + AVATAR BADGE)
       ========================================================= */}
       <section
         aria-labelledby="growth-team-heading"
@@ -626,21 +641,27 @@ export default function AboutClient() {
                 transition={{ duration: 0.4, delay: idx * 0.06 }}
                 className="group rounded-2xl bg-white border border-slate-200/90 hover:border-[#EF2326]/45 overflow-hidden shadow-[0_6px_22px_rgba(15,23,42,0.05)] hover:shadow-[0_18px_38px_rgba(15,23,42,0.1)] hover:-translate-y-1 transition-all duration-300"
               >
-                <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-slate-900">
+                <div className="relative w-full aspect-[16/9] overflow-hidden bg-[#0B1120] border-b border-slate-100">
                   <Image
                     src={member.image}
                     alt={`${member.name} — ${member.role} at Yash Digital Agency`}
                     fill
+                    quality={95}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                    className="object-cover object-center group-hover:scale-[1.04] transition-transform duration-500 ease-out"
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/40 to-transparent"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-slate-950/45 to-transparent"
                   />
                 </div>
 
-                <div className="p-5 bg-white">
+                <div className="relative p-5 bg-white">
+                  {/* Overlapping Monogram Badge */}
+                  <span className="-mt-10 mb-3 w-11 h-11 rounded-xl bg-[#0F172A] group-hover:bg-[#EF2326] text-white text-xs font-extrabold border-2 border-white shadow-md flex items-center justify-center transition-colors duration-300">
+                    {member.initials}
+                  </span>
+
                   <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#EF2326]">
                     {member.role}
                   </p>
@@ -788,7 +809,7 @@ export default function AboutClient() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/10 hover:bg-[#25D366] border border-white/15 hover:border-[#25D366] text-white text-xs sm:text-sm font-semibold transition-all"
               >
-                <FiMessageCircle className="text-base" />
+                <FaWhatsapp className="text-base" />
                 <span>WhatsApp Direct</span>
               </a>
 

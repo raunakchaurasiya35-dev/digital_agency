@@ -165,7 +165,7 @@ const projects: Project[] = [
     description:
       "Cinematic pacing, custom motion graphics, and sound-designed hooks that boosted average viewer retention from 34% to 72% across 30+ short-form reels and long-form YouTube episodes.",
     tags: ["Motion Graphics", "Sound Design", "Color Grading"],
-    image: "/card.png",
+    image: "/vedio.png",
     alt: "High-retention video editing and motion graphics case study by Yash Digital",
     href: "/contact",
   },
@@ -178,7 +178,7 @@ const projects: Project[] = [
     description:
       "Redesigned the entire visual identity, packaging system, YouTube thumbnails, and Meta performance ad creatives to position the brand in the luxury tier and lower CPA by 41%.",
     tags: ["Brand Identity", "Ad Creatives", "UI/UX Systems"],
-    image: "/banner.png",
+    image: "/graphic.png",
     alt: "Luxury graphic designing and branding portfolio work by Yash Digital",
     href: "/contact",
   },
@@ -191,8 +191,8 @@ const projects: Project[] = [
     description:
       "Architected a custom full-stack Next.js and MongoDB web application with programmatic location pages, dynamic XML sitemaps, and JSON-LD schema—driving 280% more organic leads in 90 days.",
     tags: ["Next.js", "MongoDB", "Technical SEO"],
-    image: "/card.png",
-    alt: "Custom Next.js and MongoDB software development project by Yash Digital",
+    image: "/seo.png",
+    alt: "SEO-engineered Next.js and MongoDB platform by Yash Digital",
     href: "/contact",
   },
   {
@@ -204,7 +204,7 @@ const projects: Project[] = [
     description:
       "End-to-end content calendar, viral hook scripting, carousel production, and daily community management that turned passive scrollers into 120+ inbound discovery calls.",
     tags: ["Content Strategy", "Instagram Growth", "Lead Funnel"],
-    image: "/banner.png",
+    image: "/social.png",
     alt: "Organic social media management and growth campaign by Yash Digital",
     href: "/contact",
   },
@@ -217,8 +217,8 @@ const projects: Project[] = [
     description:
       "Scripted, edited, and A/B tested 18 hook variations for Meta and YouTube ads with crisp kinetic typography and conversion-focused CTAs that scaled monthly ad spend profitably.",
     tags: ["Performance Ads", "Hook Testing", "Kinetic Type"],
-    image: "/card.png",
-    alt: "Direct-response performance video ads editing by Yash Digital",
+    image: "/add.png",
+    alt: "Direct-response performance video ads campaign by Yash Digital",
     href: "/contact",
   },
   {
@@ -230,7 +230,7 @@ const projects: Project[] = [
     description:
       "Built a role-based MERN stack dashboard with automated lead tracking, invoice generation, and live reporting—eliminating manual spreadsheets for a 40-person team.",
     tags: ["MERN Stack", "Custom Dashboard", "API Integration"],
-    image: "/banner.png",
+    image: "/software.png",
     alt: "Custom MERN stack software dashboard developed by Yash Digital",
     href: "/contact",
   },
@@ -337,7 +337,6 @@ export default function OurWorksSection() {
         aria-labelledby="ecosystem-heading"
         className="relative py-10 sm:py-14 px-4 sm:px-6 lg:px-10 border-y border-slate-200/80 bg-[#F4F7FB] overflow-hidden"
       >
-        {/* Subtle Architectural Dot Grid */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:20px_20px] opacity-50"
@@ -366,10 +365,8 @@ export default function OurWorksSection() {
             </p>
           </div>
 
-          {/* Framed Full-Width Hub Container (Eliminates Floating Whitespace) */}
           <div className="relative rounded-3xl bg-white/90 backdrop-blur-sm border border-slate-200/90 p-5 sm:p-7 lg:p-8 shadow-[0_10px_35px_rgba(15,23,42,0.04)]">
             <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-              {/* Curved Dashed Connectors (Desktop Only) */}
               <svg
                 aria-hidden="true"
                 viewBox="0 0 1200 340"
@@ -452,7 +449,7 @@ export default function OurWorksSection() {
                 })}
               </div>
 
-              {/* CENTER DARK CIRCULAR HUB + LIVE SUMMARY BADGE */}
+              {/* CENTER DARK CIRCULAR HUB */}
               <div className="lg:col-span-4 flex flex-col items-center justify-center py-4 lg:py-0 relative z-10">
                 <div className="relative w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center">
                   <svg
@@ -560,14 +557,13 @@ export default function OurWorksSection() {
       </div>
 
       {/* =========================================================
-          BAND 3: INTERACTIVE PORTFOLIO & CASE STUDIES (TIGHT GRID)
+          BAND 3: INTERACTIVE PORTFOLIO & CASE STUDIES (16:9 FULL IMAGE FIT)
       ========================================================= */}
       <div
         id="portfolio-grid"
         className="scroll-mt-24 py-10 sm:py-14 px-4 sm:px-6 lg:px-10 bg-[#F8FAFC]"
       >
         <div className="max-w-[1440px] mx-auto">
-          {/* Compact Header + Filter Tabs */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
             <div>
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FEF2F2] border border-[#FECACA] mb-3">
@@ -613,10 +609,9 @@ export default function OurWorksSection() {
             </div>
           </div>
 
-          {/* Tight 3-Column Portfolio Grid */}
           <motion.div
             layout
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
           >
             <AnimatePresence mode="popLayout">
               {filteredProjects.map((project) => (
@@ -630,20 +625,25 @@ export default function OurWorksSection() {
                   className="group rounded-2xl border border-slate-200/90 hover:border-[#EF2326]/45 bg-white overflow-hidden flex flex-col justify-between transition-all duration-300 shadow-[0_6px_24px_rgba(15,23,42,0.05)] hover:shadow-[0_18px_40px_rgba(15,23,42,0.1)] hover:-translate-y-1"
                 >
                   <div>
-                    <div className="relative h-48 sm:h-52 w-full overflow-hidden bg-slate-950">
+                    <Link
+                      href={project.href}
+                      aria-label={`View ${project.title}`}
+                      className="block relative w-full aspect-[16/9] overflow-hidden bg-[#0B1120] border-b border-slate-100"
+                    >
                       <Image
                         src={project.image}
                         alt={project.alt}
                         fill
+                        quality={95}
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                        className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                        className="object-cover object-center group-hover:scale-[1.04] transition-transform duration-500 ease-out"
                       />
                       <div
                         aria-hidden="true"
-                        className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-950/15 to-transparent"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-slate-950/45 to-transparent"
                       />
 
-                      <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-950/75 backdrop-blur-md border border-white/15 text-[10px] font-bold uppercase tracking-[0.12em] text-white">
+                      <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-950/75 backdrop-blur-md border border-white/15 text-[10px] font-bold uppercase tracking-[0.12em] text-white shadow-sm">
                         {project.category}
                       </span>
 
@@ -651,7 +651,7 @@ export default function OurWorksSection() {
                         <FiTrendingUp className="text-xs" />
                         {project.metric}
                       </span>
-                    </div>
+                    </Link>
 
                     <div className="p-5">
                       <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-slate-400 font-semibold">
@@ -659,7 +659,7 @@ export default function OurWorksSection() {
                       </p>
 
                       <h3 className="mt-1.5 text-base sm:text-lg font-bold tracking-tight text-[#0F172A] group-hover:text-[#EF2326] transition-colors leading-snug">
-                        {project.title}
+                        <Link href={project.href}>{project.title}</Link>
                       </h3>
 
                       <p className="mt-2 text-xs sm:text-[13px] text-slate-600 leading-relaxed">
