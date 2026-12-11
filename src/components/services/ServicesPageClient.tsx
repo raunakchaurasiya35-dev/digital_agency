@@ -26,6 +26,7 @@ import {
   FiAward,
 } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
+import type { ServiceDetail } from "@/data/servicesData";
 
 type CategoryId = "all" | "creative" | "engineering" | "growth";
 
@@ -55,7 +56,7 @@ interface ServiceCategory {
   services: ServiceItem[];
 }
 
-const serviceCategories: ServiceCategory[] = [
+const defaultServiceCategories: ServiceCategory[] = [
   {
     id: "creative",
     code: "CATEGORY 01",
@@ -383,10 +384,90 @@ const serviceFaqs = [
   },
 ];
 
-export default function ServicesPageClient() {
+const categoryConfig = {
+  creative: {
+    code: "CATEGORY 01",
+    name: "Creative & Video Production",
+    subtitle:
+      "Attention-engineered video editing, motion graphics, and luxury visual identities designed to stop the scroll and boost CTR.",
+    badgeColor: "bg-rose-50 text-[#EF2326] border-rose-200",
+  },
+  engineering: {
+    code: "CATEGORY 02",
+    name: "Engineering & Web Systems",
+    subtitle:
+      "Custom software, websites, and scalable systems built around your business workflows.",
+    badgeColor: "bg-sky-50 text-sky-700 border-sky-200",
+  },
+  growth: {
+    code: "CATEGORY 03",
+    name: "Growth, Search & Social",
+    subtitle:
+      "Performance marketing, search visibility, and social campaigns focused on measurable growth.",
+    badgeColor: "bg-amber-50 text-amber-700 border-amber-200",
+  },
+} satisfies Record<Exclude<CategoryId, "all">, Omit<ServiceCategory, "id" | "services">>;
+
+function iconForService(slug: string): React.ElementType {
+  if (slug.includes("video")) return FiVideo;
+  if (slug.includes("design") || slug.includes("graphic")) return FiPenTool;
+  if (slug.includes("software") || slug.includes("website")) return FiCode;
+  if (slug.includes("seo") || slug.includes("search")) return FiSearch;
+  if (slug.includes("social")) return FiShare2;
+  return FiTrendingUp;
+}
+
+function categoriesFromServices(services: ServiceDetail[]): ServiceCategory[] {
+  const grouped: Record<Exclude<CategoryId, "all">, ServiceItem[]> = {
+    creative: [],
+    engineering: [],
+    growth: [],
+  };
+
+  for (const service of services) {
+    const id: Exclude<CategoryId, "all"> =
+      service.slug.includes("software") || service.slug.includes("website")
+        ? "engineering"
+        : service.slug.includes("video") ||
+            service.slug.includes("graphic") ||
+            service.slug.includes("design")
+          ? "creative"
+          : "growth";
+    const Icon = iconForService(service.slug);
+    grouped[id].push({
+      id: service.slug,
+      number: String(service.wheelNum).padStart(2, "0"),
+      tag: service.badge,
+      title: service.shortTitle,
+      tagline: service.wheelDesc,
+      description: service.heroDescription,
+      deliverables: service.deliverables.map((item) => item.title),
+      tools: service.tools,
+      metric: `${service.topStatValue} ${service.topStatLabel}`,
+      turnaround: service.turnaround,
+      bestFor: service.deliverablesHeading,
+      image: service.image,
+      alt: service.alt,
+      icon: Icon,
+    });
+  }
+
+  return (Object.keys(categoryConfig) as Array<Exclude<CategoryId, "all">>)
+    .filter((id) => grouped[id].length > 0)
+    .map((id) => ({ id, ...categoryConfig[id], services: grouped[id] }));
+}
+
+export default function ServicesPageClient({
+  serviceRecords,
+}: {
+  serviceRecords: ServiceDetail[];
+}) {
   const [activeCategory, setActiveCategory] = useState<CategoryId>("all");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
+  const serviceCategories = serviceRecords.length
+    ? categoriesFromServices(serviceRecords)
+    : defaultServiceCategories;
   const visibleCategories =
     activeCategory === "all"
       ? serviceCategories

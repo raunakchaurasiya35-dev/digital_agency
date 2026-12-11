@@ -14,7 +14,7 @@ import {
   FiPhone,
 } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
-import { blogPosts, type BlogCategory } from "@/data/blogPosts";
+import type { BlogCategory, BlogPost } from "@/data/blogPosts";
 
 type FilterCategory = "All" | BlogCategory;
 
@@ -27,15 +27,15 @@ const filterCategories: FilterCategory[] = [
   "Social Media",
 ];
 
-export default function BlogClient() {
+export default function BlogClient({ posts }: { posts: BlogPost[] }) {
   const [activeCategory, setActiveCategory] = useState<FilterCategory>("All");
   const [searchQuery, setSearchQuery] = useState("");
 
-  const featuredPost = blogPosts.find((p) => p.featured) || blogPosts[0];
+  const featuredPost = posts.find((p) => p.featured) || posts[0];
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
-  const filteredPosts = blogPosts.filter((post) => {
+  const filteredPosts = posts.filter((post) => {
     const matchesCategory =
       activeCategory === "All" || post.category === activeCategory;
     const matchesSearch =
@@ -47,10 +47,10 @@ export default function BlogClient() {
   });
 
   const showFeaturedBanner =
-    activeCategory === "All" && normalizedQuery === "";
+    Boolean(featuredPost) && activeCategory === "All" && normalizedQuery === "";
 
   const gridPosts = showFeaturedBanner
-    ? filteredPosts.filter((p) => p.slug !== featuredPost.slug)
+    ? filteredPosts.filter((p) => p.slug !== featuredPost?.slug)
     : filteredPosts;
 
   const whatsappUrl =
@@ -196,7 +196,7 @@ export default function BlogClient() {
       {/* =========================================================
           3. FEATURED ARTICLE SPOTLIGHT
       ========================================================= */}
-      {showFeaturedBanner && (
+      {showFeaturedBanner && featuredPost && (
         <section
           aria-label="Featured Article"
           className="px-4 sm:px-6 lg:px-10 pb-8"

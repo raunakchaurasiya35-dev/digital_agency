@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import ServicesPageClient from "@/components/services/ServicesPageClient";
+import { getContentRecords, isServiceDetail } from "@/lib/content";
+import { serializeJsonLd } from "@/lib/seo";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://yashdigital.com";
 
@@ -51,7 +54,11 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  await connection();
+  const serviceRecords = (await getContentRecords("service"))
+    .map((record) => record.data)
+    .filter(isServiceDetail);
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -97,74 +104,16 @@ export default function ServicesPage() {
           "Category-wise creative production, full-stack software engineering, and performance marketing services by Yash Digital Agency.",
         mainEntity: {
           "@type": "ItemList",
-          itemListElement: [
-            {
+          itemListElement: serviceRecords.map((service, index) => ({
               "@type": "Service",
-              position: 1,
-              serviceType: "Creative & Production",
-              name: "High-Retention Video Editing & Motion Graphics",
-              url: `${siteUrl}/services#video-editing`,
-              image: `${siteUrl}/vedio.png`,
+              position: index + 1,
+              serviceType: service.badge,
+              name: service.shortTitle,
+              url: `${siteUrl}/services/${service.slug}`,
+              image: new URL(service.image, siteUrl).toString(),
               provider: { "@id": `${siteUrl}/#organization` },
-              description:
-                "4K Instagram Reels, YouTube documentaries, kinetic typography, sound design, and high-ROAS video ads.",
-            },
-            {
-              "@type": "Service",
-              position: 2,
-              serviceType: "Creative & Production",
-              name: "Luxury Graphic Designing & Brand Identity",
-              url: `${siteUrl}/services#graphic-designing`,
-              image: `${siteUrl}/graphic.png`,
-              provider: { "@id": `${siteUrl}/#organization` },
-              description:
-                "Custom brand identity systems, high-CTR YouTube thumbnails, Meta & Google ad creatives, and UI/UX design.",
-            },
-            {
-              "@type": "Service",
-              position: 3,
-              serviceType: "Engineering & Web Systems",
-              name: "Custom Software & Next.js Web Development",
-              url: `${siteUrl}/services#software-development`,
-              image: `${siteUrl}/software.png`,
-              provider: { "@id": `${siteUrl}/#organization` },
-              description:
-                "SEO-native Next.js websites, full-stack MERN applications, custom CRM/admin dashboards, and e-commerce platforms.",
-            },
-            {
-              "@type": "Service",
-              position: 4,
-              serviceType: "Growth, Search & Social",
-              name: "100% Technical SEO & AI Search (AEO)",
-              url: `${siteUrl}/services#digital-marketing`,
-              image: `${siteUrl}/seo.png`,
-              provider: { "@id": `${siteUrl}/#organization` },
-              description:
-                "On-Page SEO, JSON-LD structured schema, programmatic & local SEO, and AI Overview optimization.",
-            },
-            {
-              "@type": "Service",
-              position: 5,
-              serviceType: "Growth, Search & Social",
-              name: "Google & Meta Performance Ads (PPC)",
-              url: `${siteUrl}/services#paid-advertising`,
-              image: `${siteUrl}/add.png`,
-              provider: { "@id": `${siteUrl}/#organization` },
-              description:
-                "ROI-focused Meta and Google Search ad funnels engineered for lowest cost-per-lead and transparent tracking.",
-            },
-            {
-              "@type": "Service",
-              position: 6,
-              serviceType: "Growth, Search & Social",
-              name: "End-to-End Social Media Management",
-              url: `${siteUrl}/services#social-media-management`,
-              image: `${siteUrl}/social.png`,
-              provider: { "@id": `${siteUrl}/#organization` },
-              description:
-                "Viral hook scripting, monthly content calendars, daily multi-platform publishing, and inbound DM lead funnels.",
-            },
-          ],
+              description: service.seoDescription,
+            })),
         },
       },
       {
@@ -211,9 +160,9 @@ export default function ServicesPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
       />
-      <ServicesPageClient />
+      <ServicesPageClient serviceRecords={serviceRecords} />
     </>
   );
 }

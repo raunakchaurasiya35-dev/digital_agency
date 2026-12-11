@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -13,19 +14,23 @@ import {
   FiList,
 } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
-import { blogPosts, getBlogPostBySlug } from "@/data/blogPosts";
+import type { BlogPost } from "@/data/blogPosts";
+import {
+  getContentRecordBySlug,
+  getContentRecords,
+  isBlogPost,
+} from "@/lib/content";
+import { serializeJsonLd } from "@/lib/seo";
 
 type Props = {
   params: Promise<{ slug: string }>;
 };
 
-export async function generateStaticParams() {
-  return blogPosts.map((post) => ({ slug: post.slug }));
-}
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const post = getBlogPostBySlug(slug);
+  await connection();
+  const record = await getContentRecordBySlug("blog", slug);
+  const post = record && isBlogPost(record.data) ? record.data : null;
 
   if (!post) {
     return { title: "Article Not Found | Yash Digital Agency" };
@@ -69,12 +74,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogDetailPage({ params }: Props) {
   const { slug } = await params;
-  const post = getBlogPostBySlug(slug);
+  await connection();
+  const record = await getContentRecordBySlug("blog", slug);
+  const post = record && isBlogPost(record.data) ? record.data : null;
 
   if (!post) {
     notFound();
   }
 
+  const blogPosts: BlogPost[] = (await getContentRecords("blog"))
+    .map((entry) => entry.data)
+    .filter(isBlogPost);
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://yashdigital.com";
   const relatedPosts = blogPosts
     .filter((p) => p.slug !== post.slug)
@@ -133,7 +143,7 @@ export default async function BlogDetailPage({ params }: Props) {
     <article className="bg-[#F8FAFC] text-[#0F172A] overflow-x-clip">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleSchema) }}
       />
 
       {/* =========================================================

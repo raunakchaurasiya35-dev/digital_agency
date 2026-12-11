@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
+import { Suspense } from "react";
 import "./globals.css";
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
+import SiteChrome from "@/components/layout/SiteChrome";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -11,6 +11,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://yashdigital.com"),
   title: {
     default: "Yash Digital | Video Editing, Software Development & SEO Agency",
     template: "%s | Yash Digital",
@@ -29,9 +30,13 @@ export default function RootLayout({
       <body
         className={`${jakarta.className} antialiased bg-[#F8FAFC] text-[#0F172A]`}
       >
-        <Navbar />
-        <main>{children}</main>
-        <Footer />
+        <Suspense fallback={<div className="min-h-screen bg-[#F8FAFC]" />}>
+          <SiteChrome>
+            <Suspense fallback={<div className="min-h-[40vh] bg-[#F8FAFC]" />}>
+              {children}
+            </Suspense>
+          </SiteChrome>
+        </Suspense>
       </body>
     </html>
   );

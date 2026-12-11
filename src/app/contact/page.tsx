@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import ContactClient from "@/components/contact/ContactClient";
+import { getContactSettings } from "@/lib/content";
+import { serializeJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Contact Us | Yash Digital Agency",
@@ -31,8 +34,11 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  await connection();
+  const settings = await getContactSettings();
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://yashdigital.com";
+  const telephone = settings.phones.map((phone) => phone.replace(/[^\d+]/g, ""));
 
   const structuredData = [
     {
@@ -68,11 +74,11 @@ export default function ContactPage() {
           "@type": "Person",
           name: "Yash Tripathi",
         },
-        telephone: ["+91-8874984672", "+91-6394144248"],
-        email: ["yashtripathi638@gmail.com", "vanshtripathi014@gmail.com"],
+        telephone,
+        email: settings.emails,
         address: {
           "@type": "PostalAddress",
-          streetAddress: "Hari Om Apartment, Ranipur, Railway Colony",
+          streetAddress: settings.address,
           addressCountry: "IN",
         },
         openingHoursSpecification: [
@@ -90,20 +96,12 @@ export default function ContactPage() {
             closes: "19:00",
           },
         ],
-        contactPoint: [
-          {
+        contactPoint: telephone.map((phone, index) => ({
             "@type": "ContactPoint",
-            telephone: "+91-8874984672",
-            contactType: "sales",
+            telephone: phone,
+            contactType: index === 0 ? "sales" : "customer support",
             availableLanguage: ["English", "Hindi"],
-          },
-          {
-            "@type": "ContactPoint",
-            telephone: "+91-6394144248",
-            contactType: "customer support",
-            availableLanguage: ["English", "Hindi"],
-          },
-        ],
+          })),
       },
     },
   ];
@@ -112,9 +110,9 @@ export default function ContactPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
       />
-      <ContactClient />
+      <ContactClient settings={settings} />
     </>
   );
 }

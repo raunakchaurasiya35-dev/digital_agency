@@ -15,6 +15,7 @@ import {
   FiShield,
   FiZap,
 } from "react-icons/fi";
+import type { ContactSettings } from "@/lib/content";
 
 const serviceOptions = [
   "Video Editing & Reels",
@@ -43,7 +44,16 @@ const nextSteps = [
   },
 ];
 
-export default function ContactClient() {
+export default function ContactClient({
+  settings,
+}: {
+  settings: ContactSettings;
+}) {
+  const primaryPhone = settings.phones[0];
+  const secondaryPhone = settings.phones[1] ?? primaryPhone;
+  const primaryEmail = settings.emails[0];
+  const phoneHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;
+  const addressMapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(settings.address)}`;
   const [selectedService, setSelectedService] = useState(
     "Video Editing & Reels"
   );
@@ -55,6 +65,8 @@ export default function ContactClient() {
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [formError, setFormError] = useState("");
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -62,20 +74,32 @@ export default function ContactClient() {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!formData.name.trim() || !formData.phone.trim()) return;
-    setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
-      setFormData({
-        name: "",
-        phone: "",
-        email: "",
-        brandUrl: "",
-        message: "",
+    setSaving(true);
+    setFormError("");
+    try {
+      const website = new FormData(e.currentTarget).get("website");
+      const response = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...formData,
+          service: selectedService,
+          website: typeof website === "string" ? website : "",
+        }),
       });
-    }, 4500);
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error ?? "Your inquiry could not be sent.");
+      setSubmitted(true);
+      setFormData({ name: "", phone: "", email: "", brandUrl: "", message: "" });
+      window.setTimeout(() => setSubmitted(false), 4500);
+    } catch (error) {
+      setFormError(error instanceof Error ? error.message : "Your inquiry could not be sent. Please try again.");
+    } finally {
+      setSaving(false);
+    }
   };
 
   const whatsappDirectText = encodeURIComponent(
@@ -85,7 +109,7 @@ export default function ContactClient() {
       formData.message ? ` Details: ${formData.message}` : " Let's discuss my project."
     }`
   );
-  const whatsappUrl = `https://wa.me/918874984672?text=${whatsappDirectText}`;
+  const whatsappUrl = `https://wa.me/${settings.whatsappNumber}?text=${whatsappDirectText}`;
 
   return (
     <div className="bg-[#F8FAFC] text-[#0F172A] overflow-x-clip">
@@ -181,7 +205,7 @@ export default function ContactClient() {
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-4">
           {/* Quick Call Card */}
           <a
-            href="tel:+918874984672"
+            href={phoneHref(primaryPhone)}
             className="group rounded-2xl bg-white border border-slate-200/90 hover:border-[#EF2326]/50 p-5 shadow-[0_12px_32px_rgba(15,23,42,0.07)] flex items-center justify-between gap-4 transition-all duration-200 hover:-translate-y-0.5"
           >
             <div className="flex items-center gap-3.5 min-w-0">
@@ -193,7 +217,7 @@ export default function ContactClient() {
                   Direct Phone
                 </p>
                 <p className="text-sm sm:text-base font-extrabold text-[#0F172A] truncate">
-                  +91 88749 84672
+                  {primaryPhone}
                 </p>
               </div>
             </div>
@@ -225,7 +249,7 @@ export default function ContactClient() {
 
           {/* Quick Email Card */}
           <a
-            href="mailto:yashtripathi638@gmail.com"
+            href={`mailto:${primaryEmail}`}
             className="group rounded-2xl bg-white border border-slate-200/90 hover:border-[#EF2326]/50 p-5 shadow-[0_12px_32px_rgba(15,23,42,0.07)] flex items-center justify-between gap-4 transition-all duration-200 hover:-translate-y-0.5"
           >
             <div className="flex items-center gap-3.5 min-w-0">
@@ -237,7 +261,7 @@ export default function ContactClient() {
                   Primary Email
                 </p>
                 <p className="text-sm font-extrabold text-[#0F172A] truncate">
-                  yashtripathi638@gmail.com
+                  {primaryEmail}
                 </p>
               </div>
             </div>
@@ -283,7 +307,7 @@ export default function ContactClient() {
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
                   <a
-                    href="tel:+918874984672"
+                    href={phoneHref(primaryPhone)}
                     className="flex items-center justify-between p-3.5 rounded-xl bg-[#F8FAFC] hover:bg-[#FEF2F2] border border-slate-200/80 hover:border-[#FECACA] transition-colors group"
                   >
                     <div>
@@ -291,14 +315,14 @@ export default function ContactClient() {
                         Primary · Yash Tripathi
                       </p>
                       <p className="text-sm sm:text-base font-extrabold text-[#0F172A] mt-0.5">
-                        +91 88749 84672
+                        {primaryPhone}
                       </p>
                     </div>
                     <FiArrowUpRight className="text-slate-400 group-hover:text-[#EF2326] transition-colors" />
                   </a>
 
                   <a
-                    href="tel:+916394144248"
+                    href={phoneHref(secondaryPhone)}
                     className="flex items-center justify-between p-3.5 rounded-xl bg-[#F8FAFC] hover:bg-slate-100 border border-slate-200/80 hover:border-slate-300 transition-colors group"
                   >
                     <div>
@@ -306,7 +330,7 @@ export default function ContactClient() {
                         Secondary Line
                       </p>
                       <p className="text-sm sm:text-base font-extrabold text-[#0F172A] mt-0.5">
-                        +91 63941 44248
+                        {secondaryPhone}
                       </p>
                     </div>
                     <FiArrowUpRight className="text-slate-400 group-hover:text-[#0F172A] transition-colors" />
@@ -320,20 +344,16 @@ export default function ContactClient() {
                   <FiMail className="text-[#EF2326]" /> Official Emails
                 </h3>
                 <div className="space-y-2">
-                  <a
-                    href="mailto:yashtripathi638@gmail.com"
-                    className="flex items-center justify-between px-3.5 py-3 rounded-xl bg-[#F8FAFC] hover:bg-slate-100 border border-slate-200/80 text-xs sm:text-sm font-semibold text-[#0F172A] transition-colors break-all"
-                  >
-                    <span>yashtripathi638@gmail.com</span>
-                    <FiArrowUpRight className="shrink-0 ml-2 text-[#EF2326]" />
-                  </a>
-                  <a
-                    href="mailto:vanshtripathi014@gmail.com"
-                    className="flex items-center justify-between px-3.5 py-3 rounded-xl bg-[#F8FAFC] hover:bg-slate-100 border border-slate-200/80 text-xs sm:text-sm font-semibold text-slate-700 transition-colors break-all"
-                  >
-                    <span>vanshtripathi014@gmail.com</span>
-                    <FiArrowUpRight className="shrink-0 ml-2 text-slate-400" />
-                  </a>
+                  {settings.emails.map((email) => (
+                    <a
+                      key={email}
+                      href={`mailto:${email}`}
+                      className="flex items-center justify-between px-3.5 py-3 rounded-xl bg-[#F8FAFC] hover:bg-slate-100 border border-slate-200/80 text-xs sm:text-sm font-semibold text-[#0F172A] transition-colors break-all"
+                    >
+                      <span>{email}</span>
+                      <FiArrowUpRight className="shrink-0 ml-2 text-[#EF2326]" />
+                    </a>
+                  ))}
                 </div>
               </div>
 
@@ -343,9 +363,7 @@ export default function ContactClient() {
                   <FiMapPin className="text-[#EF2326]" /> Studio Office
                 </h3>
                 <address className="not-italic text-sm font-semibold text-[#0F172A] leading-relaxed">
-                  Hari Om Apartment, Ranipur,
-                  <br />
-                  Railway Colony
+                  {settings.address}
                 </address>
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
                   <span className="inline-flex items-center gap-1.5 font-medium">
@@ -353,7 +371,7 @@ export default function ContactClient() {
                     Mon – Sat · 10:00 AM – 7:00 PM IST
                   </span>
                   <a
-                    href="https://www.google.com/maps/search/?api=1&query=Hari+Om+Apartment+Ranipur+Railway+Colony"
+                    href={addressMapUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 font-bold text-[#EF2326] hover:text-[#0F172A] transition-colors"
@@ -412,6 +430,14 @@ export default function ContactClient() {
               </div>
 
               <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="absolute -left-[10000px] h-px w-px opacity-0"
+                />
                 {/* Interactive Service Pills (No Pricing / No Budget) */}
                 <div>
                   <p className="text-xs font-bold uppercase tracking-[0.12em] text-slate-500 mb-3">
@@ -544,12 +570,19 @@ export default function ContactClient() {
 
                 {/* Submit + Instant WhatsApp Action Row */}
                 <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                  {formError && (
+                    <p role="alert" className="w-full rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 sm:basis-full">
+                      {formError}
+                    </p>
+                  )}
                   <button
                     type="submit"
-                    disabled={submitted}
+                    disabled={submitted || saving}
                     className="flex-1 inline-flex items-center justify-center gap-2.5 py-4 px-7 rounded-full bg-[#EF2326] hover:bg-[#DC2626] text-white text-sm font-bold transition-all duration-200 shadow-[0_10px_25px_rgba(239,35,38,0.3)] disabled:opacity-80 cursor-pointer"
                   >
-                    {submitted ? (
+                    {saving ? (
+                      <span>Sending your inquiry…</span>
+                    ) : submitted ? (
                       <>
                         <FiCheck className="text-lg" />
                         <span>Inquiry Sent! Yash Will Reach Out Soon</span>
@@ -605,13 +638,13 @@ export default function ContactClient() {
                   Yash Digital Studio Location
                 </h2>
                 <p className="text-xs text-slate-500">
-                  Hari Om Apartment, Ranipur, Railway Colony
+                  {settings.address}
                 </p>
               </div>
             </div>
 
             <a
-              href="https://www.google.com/maps/search/?api=1&query=Hari+Om+Apartment+Ranipur+Railway+Colony"
+              href={addressMapUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-xs font-bold text-[#EF2326] hover:text-[#0F172A] transition-colors"
@@ -623,8 +656,8 @@ export default function ContactClient() {
 
           <div className="relative w-full h-64 sm:h-72 bg-slate-100">
             <iframe
-              title="Yash Digital Agency — Hari Om Apartment, Ranipur, Railway Colony"
-              src="https://maps.google.com/maps?q=Hari%20Om%20Apartment%2C%20Ranipur%2C%20Railway%20Colony&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              title={`Yash Digital Agency — ${settings.address}`}
+              src={`https://maps.google.com/maps?q=${encodeURIComponent(settings.address)}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               className="w-full h-full border-0"

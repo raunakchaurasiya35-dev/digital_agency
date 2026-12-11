@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Yash Digital
 
-## Getting Started
+Agency website and private admin workspace built with Next.js, MongoDB, and ImageKit.
 
-First, run the development server:
+## Configure environment
+
+Keep credentials in the ignored `.env` file at the project root:
+
+```env
+MONGO_URI=your_mongodb_connection_string
+IMAGEKIT_URL_ENDPOINT=https://ik.imagekit.io/your_imagekit_id
+IMAGEKIT_PRIVATE_KEY=your_imagekit_private_key
+IMAGEKIT_PUBLIC_KEY=your_imagekit_public_key
+NEXT_PUBLIC_SITE_URL=https://your-domain.example
+```
+
+Never commit `.env` or expose these values to client-side code.
+
+Production first-admin registration requires `ADMIN_SETUP_SECRET`. Generate a unique random value of at least 32 characters, add it to the server environment, and securely share it with the admin for the first setup screen. Remove it from the deployment environment after the admin account is created; registration is then permanently closed.
+
+## Run the app
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) and visit `/admin` for one-time admin setup. In development, the first admin must use a password with at least 12 characters. In production, also configure and enter `ADMIN_SETUP_SECRET`. After setup, registration is disabled and the same page becomes the login entry.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The dashboard manages leads, services, blog posts, reviews, clients, portfolio projects, FAQs, and site-content records with labeled form fields. Public inquiries are saved to MongoDB. Services and blog posts are rendered from database content. To change an image, choose **Replace image**, select the new file, and save the record.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Admin sign-in and first-time setup are limited to five attempts per address every 15 minutes. After creating the admin account, remove the one-time setup code from the server environment.
 
-## Learn More
+## Checks
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run lint
+npm run build
+```

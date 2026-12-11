@@ -9,85 +9,27 @@ import {
   FiClock,
 } from "react-icons/fi";
 
-const trustedBrands = [
-  { name: "NEXA STUDIO", sub: "MEDIA & FILMS" },
-  { name: "VELOX TECH", sub: "SAAS SOLUTIONS" },
-  { name: "KASHI LOGISTICS", sub: "SUPPLY CHAIN" },
-  { name: "AURA D2C", sub: "LIFESTYLE BRAND" },
-  { name: "APEX FINTECH", sub: "FINANCIAL SERVICES" },
-  { name: "PRIME MEDIA", sub: "DIGITAL NETWORK" },
-  { name: "LUXE LIVING", sub: "INTERIOR & DECOR" },
-  { name: "HERITAGE CARE", sub: "HEALTHCARE" },
-  { name: "URBAN CRAFT", sub: "E-COMMERCE" },
-  { name: "SOLARIS ENERGY", sub: "CLEAN TECH" },
-  { name: "KASHI STEEL", sub: "MANUFACTURING" },
-  { name: "ROYAL JEWELS", sub: "LUXURY RETAIL" },
-];
+type ReviewItem = {
+  id: string;
+  name: string;
+  role: string;
+  service: string;
+  result: string;
+  quote: string;
+  initials: string;
+};
 
-const testimonials = [
-  {
-    id: 1,
-    name: "Rohan Kapoor",
-    role: "Founder, Aura D2C",
-    service: "Video Editing & Reels",
-    result: "4.2M+ Views in 60 Days",
-    quote:
-      "Inke video editors ne hamare Instagram Reels aur YouTube Shorts ka retention 32% se seedha 70%+ pahuncha diya. Sound design aur pacing bilkul top-tier hai.",
-    initials: "RK",
-  },
-  {
-    id: 2,
-    name: "Ananya Mehta",
-    role: "Marketing Head, Velox Tech",
-    service: "Software & Technical SEO",
-    result: "280% Organic Traffic",
-    quote:
-      "Yash Digital ne hamari purani slow website ko Next.js aur MongoDB par rebuild kiya. 99/100 Core Web Vitals aur proper Technical SEO ke baad 3 mahine mein leads triple ho gayi.",
-    initials: "AM",
-  },
-  {
-    id: 3,
-    name: "Siddharth Tiwari",
-    role: "Director, Apex Fintech",
-    service: "Graphic Designing & Ads",
-    result: "3.4x Higher Ad CTR",
-    quote:
-      "Brand identity aur Meta ad creatives itne clean aur luxury lagte hain ki hamara cost-per-lead 40% kam ho gaya. Zero generic templates, har design custom hai.",
-    initials: "ST",
-  },
-  {
-    id: 4,
-    name: "Vikram Malhotra",
-    role: "CEO, Prime Media House",
-    service: "Social Media Management",
-    result: "+45K Targeted Followers",
-    quote:
-      "Scripting se lekar daily posting aur analytics tak sab kuch smooth chalta hai. Ab humein content ki tension nahi rehti aur har hafte inbound client calls aati hain.",
-    initials: "VM",
-  },
-  {
-    id: 5,
-    name: "Neha Sharma",
-    role: "Co-Founder, Luxe Living",
-    service: "Digital Marketing & SEO",
-    result: "4.6x Paid ROAS",
-    quote:
-      "Performance marketing aur On-Page SEO dono ek hi team handle karti hai, isliye funnel mein koi gap nahi rehta. Har rupee ka clear ROI report milta hai.",
-    initials: "NS",
-  },
-  {
-    id: 6,
-    name: "Arjun Verma",
-    role: "Operations Lead, Kashi Logistics",
-    service: "Custom Software Dev",
-    result: "60% Faster Workflows",
-    quote:
-      "Hamara custom MERN dashboard aur automated lead portal time par deliver hua. Clean code, zero bugs, aur post-launch support bhi bahut responsive hai.",
-    initials: "AV",
-  },
-];
+type ClientItem = { name: string; sub: string };
 
-export default function TestimonialsTrustSection() {
+export default function TestimonialsTrustSection({
+  reviews,
+  clients,
+}: {
+  reviews: ReviewItem[];
+  clients: ClientItem[];
+}) {
+  const testimonials = reviews;
+  const trustedBrands = clients;
   return (
     <section
       id="testimonials"
@@ -181,7 +123,7 @@ export default function TestimonialsTrustSection() {
                     ))}
                   </div>
                   <p className="text-[11px] font-medium text-slate-500 mt-0.5">
-                    150+ Client Reviews
+                    {reviews.length || testimonials.length} Client Reviews
                   </p>
                 </div>
               </div>

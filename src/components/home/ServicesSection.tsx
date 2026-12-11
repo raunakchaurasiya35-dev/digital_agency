@@ -19,6 +19,7 @@ import {
   FiAward,
   FiLayers,
 } from "react-icons/fi";
+import type { ServiceDetail } from "@/data/servicesData";
 
 type FilterTab = "All" | "Creative" | "Engineering" | "Growth";
 
@@ -37,7 +38,7 @@ interface ServiceItem {
   href: string;
 }
 
-const services: ServiceItem[] = [
+const fallbackServices: ServiceItem[] = [
   {
     id: "video-editing",
     badge: "POST-PRODUCTION",
@@ -162,8 +163,48 @@ const services: ServiceItem[] = [
 
 const filterTabs: FilterTab[] = ["All", "Creative", "Engineering", "Growth"];
 
-export default function ServicesSection() {
+function iconForService(slug: string): React.ElementType {
+  if (slug.includes("video")) return FiVideo;
+  if (slug.includes("graphic") || slug.includes("design")) return FiPenTool;
+  if (slug.includes("software") || slug.includes("website")) return FiCode;
+  if (slug.includes("seo") || slug.includes("search")) return FiSearch;
+  if (slug.includes("social")) return FiShare2;
+  return FiTrendingUp;
+}
+
+function filterForService(slug: string): ServiceItem["filter"] {
+  if (slug.includes("software") || slug.includes("website")) return "Engineering";
+  if (slug.includes("video") || slug.includes("graphic") || slug.includes("design")) {
+    return "Creative";
+  }
+  return "Growth";
+}
+
+export default function ServicesSection({
+  serviceRecords,
+}: {
+  serviceRecords: ServiceDetail[];
+}) {
   const [activeTab, setActiveTab] = useState<FilterTab>("All");
+  const services: ServiceItem[] = serviceRecords.length
+    ? serviceRecords.map((service) => {
+    const Icon = iconForService(service.slug);
+    return {
+      id: service.slug,
+      badge: service.badge,
+      filter: filterForService(service.slug),
+      title: service.shortTitle,
+      description: service.wheelDesc,
+      deliverables: service.deliverables.map((item) => item.title),
+      outcome: `${service.topStatValue} ${service.topStatLabel}`,
+      outcomeIcon: FiAward,
+      icon: Icon,
+      image: service.image,
+      alt: service.alt,
+      href: `/services/${service.slug}`,
+    };
+  })
+    : fallbackServices;
 
   const visibleServices =
     activeTab === "All"
@@ -237,7 +278,7 @@ export default function ServicesSection() {
                       : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
                   }`}
                 >
-                  {tab === "All" ? "All Services (6)" : tab}
+                  {tab === "All" ? `All Services (${services.length})` : tab}
                 </button>
               );
             })}

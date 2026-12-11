@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import BlogClient from "@/components/blog/BlogClient";
-import { blogPosts } from "@/data/blogPosts";
+import { getContentRecords, isBlogPost } from "@/lib/content";
+import { serializeJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Blog & Growth Playbooks | Yash Digital Agency",
@@ -18,7 +20,11 @@ export const metadata: Metadata = {
   },
 };
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  await connection();
+  const blogPosts = (await getContentRecords("blog"))
+    .map((record) => record.data)
+    .filter(isBlogPost);
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://yashdigital.com";
 
   const structuredData = [
@@ -62,9 +68,9 @@ export default function BlogPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
       />
-      <BlogClient />
+      <BlogClient posts={blogPosts} />
     </>
   );
 }
